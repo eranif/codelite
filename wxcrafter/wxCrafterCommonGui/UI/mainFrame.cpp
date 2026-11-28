@@ -934,7 +934,9 @@ void MainFrame::OpenSettingsDialog()
     dlg.ShowModal();
 
     if (dlg.IsRestartRequired()) {
-        ::wxMessageBox(_("In order for the change to take place, you need to restart CodeLite"), _("wxCrafter"));
+        const auto& message = standAlone ? _("In order for the change to take place, you need to restart wxCrafter")
+                                        : _("In order for the change to take place, you need to restart CodeLite");
+        ::wxMessageBox(message, _("wxCrafter"));
     }
 }
 

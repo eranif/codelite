@@ -6,16 +6,30 @@
 #include <wx/filename.h>
 
 wxcSettings::wxcSettings()
-    : m_flags(0)
-    , m_initCompleted(false)
 {
+    if (auto* translations = wxTranslations::Get()) {
+        m_language = translations->GetBestTranslation("codelite");
+    }
+    if (m_language.empty()) {
+        m_language = "en";
+    }
     Load();
 }
 
-wxcSettings& wxcSettings::Get()
+/*static*/ wxcSettings& wxcSettings::Get()
 {
     static wxcSettings _settings;
     return _settings;
+}
+
+/*static*/ wxArrayString wxcSettings::GetAvailableLanguages()
+{
+    wxArrayString languages;
+    if (auto* translations = wxTranslations::Get()) {
+        languages = translations->GetAvailableTranslations(wxT("codelite"));
+    }
+    languages.Insert("en", 0);
+    return languages;
 }
 
 void wxcSettings::Load()
@@ -33,6 +47,7 @@ void wxcSettings::Load()
         m_frameRect.y = root.toElement().namedObject("m_frameY").toInt(-1);
         m_frameRect.width = root.toElement().namedObject("m_frameWidth").toInt(-1);
         m_frameRect.height = root.toElement().namedObject("m_frameHeight").toInt(-1);
+        m_language = root.toElement().namedObject("language").toString(m_language);
         m_history = root.toElement().namedObject("recentFiles").toArrayString();
 
         JSONItem arr = root.toElement().namedObject("m_templateClasses");
@@ -62,6 +77,7 @@ void wxcSettings::Save()
     root.toElement().addProperty("m_frameWidth", m_frameRect.width);
     root.toElement().addProperty("m_frameHeight", m_frameRect.height);
     root.toElement().addProperty("recentFiles", m_history);
+    root.toElement().addProperty("language", m_language);
 
     JSONItem arr = JSONItem::createArray();
 

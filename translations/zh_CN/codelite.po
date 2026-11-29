@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: CodeLite-zh_CN\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-23 16:05+0200\n"
-"PO-Revision-Date: 2026-07-11 16:42+0800\n"
+"PO-Revision-Date: 2026-11-29 14:54+0800\n"
 "Last-Translator: tuwulin <tuwulin365@126.com>\n"
 "Language-Team: Chinese (simplified)\n"
 "Language: zh_CN\n"
@@ -68,6 +68,8 @@ msgid ""
 "Error from language server %s:\n"
 "%s"
 msgstr ""
+"错误来自语言服务器 %s:\n"
+"%s"
 
 #: CodeLite/LSP/RenameRequest.cpp:59
 #, c-format
@@ -824,32 +826,32 @@ msgstr "到达文档结尾"
 #: LiteEditor/FindResultsStatusLine.cpp:72
 #, c-format
 msgid "%s Searching for '%s'..."
-msgstr ""
+msgstr "%s 搜索 '%s'..."
 
 #: LiteEditor/FindResultsStatusLine.cpp:82
 #, c-format
 msgid "Files scanned: %d"
-msgstr ""
+msgstr "已扫描文件：%d"
 
 #: LiteEditor/FindResultsStatusLine.cpp:84
 #: LiteEditor/FindResultsStatusLine.cpp:107
 #, c-format
 msgid "Matches: %d"
-msgstr ""
+msgstr "匹配数：%d"
 
 #: LiteEditor/FindResultsStatusLine.cpp:85
 #, c-format
 msgid "Time: %.2f seconds"
-msgstr ""
+msgstr "时间：%.2f 秒"
 
 #: LiteEditor/FindResultsStatusLine.cpp:93
 #, c-format
 msgid "Failed to open %d files"
-msgstr ""
+msgstr "打开 %d 个文件失败"
 
 #: LiteEditor/FindResultsStatusLine.cpp:102
 msgid "Search cancelled by user"
-msgstr ""
+msgstr "用户取消搜索"
 
 #: LiteEditor/ImportFilesDialogNew.cpp:299 LiteEditor/debugcoredump.cpp:191
 #: LiteEditor/ps_custom_build_page.cpp:92 LiteEditor/quickdebugdlg.cpp:249
@@ -3045,7 +3047,7 @@ msgstr "查找引用"
 
 #: LiteEditor/frame.cpp:1177
 msgid "Code Actions..."
-msgstr ""
+msgstr "代码动作..."
 
 #: LiteEditor/frame.cpp:1178
 msgid "Search | Bookmarks"
@@ -4004,7 +4006,7 @@ msgstr "排序"
 
 #: LiteEditor/openwindowspanel.cpp:74
 msgid "Sort Items"
-msgstr ""
+msgstr "排序项目"
 
 #: LiteEditor/options_dlg2.cpp:85
 msgid "Guides"
@@ -4815,7 +4817,7 @@ msgstr "显示鸟瞰栏"
 
 #: Plugin/Diff/clDiffFrame.cpp:17
 msgid "Diff View"
-msgstr ""
+msgstr "差异视图"
 
 #: Plugin/EnvironmentVariablesDlg.cpp:113
 #, c-format
@@ -4862,15 +4864,15 @@ msgstr "选择文件夹"
 
 #: Plugin/FileSystemWorkspace/clFileSystemWorkspace.cpp:280
 msgid "Failed to convert the PHP workspace:\n"
-msgstr ""
+msgstr "转换 PHP 工作区失败：\n"
 
 #: Plugin/FileSystemWorkspace/clFileSystemWorkspace.cpp:285
 msgid "This PHP workspace was converted to a File System Workspace, with XDebug as its debugger.\n"
-msgstr ""
+msgstr "该 PHP 工作区被转化为文件系统工作区，XDebug 作为调试器。\n"
 
 #: Plugin/FileSystemWorkspace/clFileSystemWorkspace.cpp:286
 msgid "The old workspace file was renamed to: "
-msgstr ""
+msgstr "旧工作区被重命名为："
 
 #: Plugin/FileSystemWorkspace/clFileSystemWorkspace.cpp:476
 msgid "File system scan completed"
@@ -4948,35 +4950,35 @@ msgstr "排除该文件夹"
 
 #: Plugin/FileSystemWorkspace/clPHPWorkspaceConverter.cpp:70
 msgid "Could not read the workspace file"
-msgstr ""
+msgstr "无法读取工作区文件"
 
 #: Plugin/FileSystemWorkspace/clPHPWorkspaceConverter.cpp:87
 #, c-format
 msgid "Could not read the project file %s"
-msgstr ""
+msgstr "无法读取项目文件 %s"
 
 #: Plugin/FileSystemWorkspace/clPHPWorkspaceConverter.cpp:95
 #, c-format
 msgid "Project %s is outside of the workspace folder and was left out: %s"
-msgstr ""
+msgstr "项目 %s 位于工作区文件夹之外，已被排除：%s"
 
 #: Plugin/FileSystemWorkspace/clPHPWorkspaceConverter.cpp:116
 msgid "Could not create the workspace configuration"
-msgstr ""
+msgstr "无法创建工作区配置"
 
 #: Plugin/FileSystemWorkspace/clPHPWorkspaceConverter.cpp:147
 #, c-format
 msgid "Could not rename the workspace file to %s"
-msgstr ""
+msgstr "无法重命名工作区文件为 %s"
 
 #: Plugin/FileSystemWorkspace/clPHPWorkspaceConverter.cpp:153
 msgid "Could not write the new workspace file"
-msgstr ""
+msgstr "无法写入新工作区文件"
 
 #: Plugin/FileSystemWorkspace/clPHPWorkspaceConverter.cpp:165
 #, c-format
 msgid "The Xdebug settings were not changed, because %s already exists"
-msgstr ""
+msgstr "Xdebug 设置没有被修改，因为已经存在 %s"
 
 #: Plugin/Keyboard/newkeyshortcutdlg.cpp:35
 #: Plugin/Keyboard/newkeyshortcutdlg.cpp:87
@@ -5228,15 +5230,15 @@ msgstr "重启语言服务..."
 
 #: Plugin/LSP/LSPManager.cpp:1602
 msgid "No code actions available"
-msgstr ""
+msgstr "没有可用的代码动作"
 
 #: Plugin/LSP/LSPManager.cpp:1620
 msgid "Choose a code action to apply:"
-msgstr ""
+msgstr "选择要应用的代码动作："
 
 #: Plugin/LSP/LSPManager.cpp:1631
 msgid "A code action is available"
-msgstr ""
+msgstr "有可用的代码操作"
 
 #: Plugin/LSP/LSPManager.cpp:1635 build/LiteEditor/buildorderbasepage.cpp:167
 #: build/LiteEditor/options_base_dlg2.cpp:122
@@ -5246,66 +5248,66 @@ msgstr "应用"
 #: Plugin/LSP/LSPManager.cpp:1733
 #, c-format
 msgid "Could not open file: %s"
-msgstr ""
+msgstr "无法打开文件：%s"
 
 #: Plugin/LSP/LSPManager.cpp:1759
 #, c-format
 msgid "File already exists: %s"
-msgstr ""
+msgstr "文件已经存在：%s"
 
 #: Plugin/LSP/LSPManager.cpp:1768
 #, c-format
 msgid "Could not write file: %s"
-msgstr ""
+msgstr "无法写文件：%s"
 
 #: Plugin/LSP/LSPManager.cpp:1777
 #, c-format
 msgid "Could not create file: %s"
-msgstr ""
+msgstr "无法创建文件：%s"
 
 #: Plugin/LSP/LSPManager.cpp:1797
 #, c-format
 msgid "Can not rename %s: it does not exist"
-msgstr ""
+msgstr "无法重命名 %s：它已经存在"
 
 #: Plugin/LSP/LSPManager.cpp:1807
 #, c-format
 msgid "Can not rename %s: %s already exists"
-msgstr ""
+msgstr "无法重命名 %s：%s 已经存在"
 
 #: Plugin/LSP/LSPManager.cpp:1811
 #, c-format
 msgid "Can not rename %s: folder %s already exists"
-msgstr ""
+msgstr "无法重命名 %s：文件夹 %s 已经存在"
 
 #: Plugin/LSP/LSPManager.cpp:1833
 #, c-format
 msgid "Can not rename %s: could not save %s"
-msgstr ""
+msgstr "无法重命名 %s：无法保存 %s"
 
 #: Plugin/LSP/LSPManager.cpp:1859
 #, c-format
 msgid "Could not rename %s to %s"
-msgstr ""
+msgstr "无法重命名 %s 为 %s"
 
 #: Plugin/LSP/LSPManager.cpp:1981
 msgid "This change creates or renames files. This is not supported in a remote workspace"
-msgstr ""
+msgstr "此更改涉及创建或重命名文件。远程工作区不支持此操作"
 
 #: Plugin/LSP/LSPManager.cpp:1987
 #, c-format
 msgid "This will update %zu file. Continue?"
 msgid_plural "This will update %zu files. Continue?"
-msgstr[0] ""
+msgstr[0] "这将更新 %zu 个文件。继续？"
 
 #: Plugin/LSP/LSPManager.cpp:2035
 #, c-format
 msgid "Deleting files is not supported: %s"
-msgstr ""
+msgstr "不支持删除文件：%s"
 
 #: Plugin/LSP/LSPManager.cpp:2042
 msgid "The remaining changes were not applied"
-msgstr ""
+msgstr "其余更改未应用"
 
 #: Plugin/LSP/LSPOutlineViewDlg.cpp:39 Plugins/Outline/outline_tab.cpp:81
 msgid "Language Server is still not ready... "
@@ -5317,11 +5319,11 @@ msgstr "（按 ESC 键解散）"
 
 #: Plugin/LSP/LanguageServerLogView.cpp:85
 msgid "Server"
-msgstr ""
+msgstr "服务器"
 
 #: Plugin/LSP/LanguageServerLogView.cpp:87 build/Plugin/LSP/lsp_UI.cpp:535
 msgid "Progress"
-msgstr ""
+msgstr "处理"
 
 #: Plugin/LSP/LanguageServerLogView.cpp:89 Plugin/clTerminalViewCtrl.cpp:99
 #: build/Plugins/UnitTestCPP/unittestreport.cpp:158
@@ -5366,27 +5368,27 @@ msgstr ""
 
 #: Plugin/MarkdownEditor.cpp:112
 msgid "Show the document"
-msgstr ""
+msgstr "显示文档"
 
 #: Plugin/MarkdownEditor.cpp:118
 msgid "Edit the text of the file"
-msgstr ""
+msgstr "编辑文件的文本"
 
 #: Plugin/MarkdownEditor.cpp:123
 msgid "Contents"
-msgstr ""
+msgstr "目录"
 
 #: Plugin/MarkdownEditor.cpp:125
 msgid "Show or hide the table of contents"
-msgstr ""
+msgstr "显示或隐藏目录"
 
 #: Plugin/MarkdownEditor.cpp:182
 msgid "Rendering Markdown..."
-msgstr ""
+msgstr "正在渲染 Markdown..."
 
 #: Plugin/MarkdownViewCtrl.cpp:14
 msgid "Table of Contents"
-msgstr ""
+msgstr "目录"
 
 #: Plugin/NewProjectDialog.cpp:222
 msgid "Project name must not contain spaces"
@@ -5493,7 +5495,7 @@ msgstr "选项"
 
 #: Plugin/ai/ChatAIWindow.cpp:167
 msgid "Jump to latest"
-msgstr ""
+msgstr "跳转到最新"
 
 #: Plugin/ai/ChatAIWindow.cpp:170
 msgid "Clear the chat history"
@@ -6182,15 +6184,15 @@ msgstr "无法设置新根目录："
 
 #: Plugin/clRemoteHost.cpp:206
 msgid "Invalid SSH session"
-msgstr ""
+msgstr "无效 SSH 会话"
 
 #: Plugin/clSFTPManager.cpp:669
 msgid "Failed to connect to the remote machine"
-msgstr ""
+msgstr "连接远程设备失败"
 
 #: Plugin/clSFTPManager.cpp:681
 msgid "Failed to create remote folder"
-msgstr ""
+msgstr "创建远程文件夹失败"
 
 #: Plugin/clSFTPManager.cpp:920
 msgid " saved"
@@ -6791,11 +6793,11 @@ msgstr "终端设置"
 
 #: Plugin/wxTerminalCtrl/clBuiltinTerminalPane.cpp:530
 msgid "Available Shells"
-msgstr ""
+msgstr "可用 Shell"
 
 #: Plugin/wxTerminalCtrl/clBuiltinTerminalPane.cpp:530
 msgid "Choose a shell to Launch"
-msgstr ""
+msgstr "选择启动一个 Shell"
 
 #: Plugin/wxTerminalCtrl/wxTerminalCtrl.cpp:88
 msgid "Unable to find "
@@ -6831,39 +6833,39 @@ msgstr ""
 
 #: Plugins/AgentHost/AgentHost.cpp:24
 msgid "Integrate Claude Code & Kiro CLI into CodeLite."
-msgstr ""
+msgstr "将 Claude Code 和 Kiro CLI 集成到 CodeLite 中。"
 
 #: Plugins/AgentHost/AgentHost.cpp:36
 msgid "Launch an AI Agent for the Current Workspace"
-msgstr ""
+msgstr "为当前工作区启动 AI 智能体"
 
 #: Plugins/AgentHost/AgentHost.cpp:56
 msgid "Launch an AI Agent...\tCtrl-Shift-C"
-msgstr ""
+msgstr "启动 AI 智能体...\tCtrl-Shift-C"
 
 #: Plugins/AgentHost/AgentHost.cpp:57 Plugins/AgentHost/AgentHost.cpp:126
 msgid "Select the agent to launch for the current workspace"
-msgstr ""
+msgstr "选择要在当前工作区中启动的智能体"
 
 #: Plugins/AgentHost/AgentHost.cpp:62 Plugins/AgentHost/AgentHost.cpp:83
 msgid "Launch Claude Code"
-msgstr ""
+msgstr "启动 Claude Code"
 
 #: Plugins/AgentHost/AgentHost.cpp:64 Plugins/AgentHost/AgentHost.cpp:84
 msgid "Launch Kiro Cli"
-msgstr ""
+msgstr "启动 Kiro Cli"
 
 #: Plugins/AgentHost/AgentHost.cpp:67 Plugins/AgentHost/AgentHost.cpp:85
 msgid "Launch OpenCode"
-msgstr ""
+msgstr "启动 OpenCode"
 
 #: Plugins/AgentHost/AgentHost.cpp:73 Plugins/AgentHost/AgentHost.cpp:80
 msgid "Agent Host"
-msgstr ""
+msgstr "智能体主机"
 
 #: Plugins/AgentHost/AgentHost.cpp:82
 msgid "Launch an AI Agent..."
-msgstr ""
+msgstr "启动 AI 智能体..."
 
 #: Plugins/AgentHost/AgentHost.cpp:86
 #: Plugins/CodeFormatter/codeformatter.cpp:151
@@ -6875,41 +6877,41 @@ msgstr "选项..."
 #: Plugins/AgentHost/AgentHost.cpp:103 Plugins/AgentHost/AgentHost.cpp:250
 #: Plugins/AgentHost/AgentHostPage.cpp:163
 msgid "Claude Code"
-msgstr ""
+msgstr "Claude Code"
 
 #: Plugins/AgentHost/AgentHost.cpp:104
 msgid "Kiro CLI"
-msgstr ""
+msgstr "Kiro CLI"
 
 #: Plugins/AgentHost/AgentHost.cpp:105 Plugins/AgentHost/AgentHost.cpp:256
 msgid "OpenCode"
-msgstr ""
+msgstr "OpenCode"
 
 #: Plugins/AgentHost/AgentHost.cpp:116
 msgid "running"
-msgstr ""
+msgstr "正在运行"
 
 #: Plugins/AgentHost/AgentHost.cpp:118
 msgid "not found"
-msgstr ""
+msgstr "未找到"
 
 #: Plugins/AgentHost/AgentHost.cpp:127
 msgid "Launch an AI Agent"
-msgstr ""
+msgstr "启动 AI 智能体"
 
 #: Plugins/AgentHost/AgentHost.cpp:193
 #, c-format
 msgid "Could not locate '%s' executable"
-msgstr ""
+msgstr "无法定位可执行文件 '%s'"
 
 #: Plugins/AgentHost/AgentHost.cpp:223
 #, c-format
 msgid "Launching %s requires a workspace"
-msgstr ""
+msgstr "启动 %s 需要一个工作区"
 
 #: Plugins/AgentHost/AgentHost.cpp:253
 msgid "Kiro"
-msgstr ""
+msgstr "Kiro"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:597
 #: Plugins/Docker/DockerOutputPane.cpp:220
@@ -6918,28 +6920,28 @@ msgstr "重启"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:597
 msgid "Restart the agent"
-msgstr ""
+msgstr "重启智能体"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:601
 #: build/Plugins/AgentHost/AgentHostUI.cpp:134
 msgid "Review Buddy"
-msgstr ""
+msgstr "Review Buddy"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:603
 msgid "Run Review Buddy"
-msgstr ""
+msgstr "运行 Review Buddy"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:610
 msgid "Copy the selected text"
-msgstr ""
+msgstr "复制所选文本"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:615
 msgid "Paste the clipboard text"
-msgstr ""
+msgstr "粘贴剪贴板文本"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:621
 msgid "Find In Files: search for the selected text"
-msgstr ""
+msgstr "在文件中查找：搜索所选文本"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:625
 #: build/Plugin/openresourcedialogbase.hpp:68
@@ -6948,127 +6950,127 @@ msgstr "打开资源"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:627
 msgid "Open Resource: find a file or a symbol with the selected text"
-msgstr ""
+msgstr "打开资源：根据所选文本查找文件或符号"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:659
 msgid "Review Buddy is not available"
-msgstr ""
+msgstr "Review Buddy 不可用"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:664
 msgid "Review with Claude Code"
-msgstr ""
+msgstr "用 Claude Code 审查"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:665
 msgid "Review with Kiro CLI"
-msgstr ""
+msgstr "用 Kiro CLI 审查"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:769
 msgid "Review Buddy: "
-msgstr ""
+msgstr "Review Buddy："
 
 #: Plugins/AgentHost/AgentHostPage.cpp:773
 msgid "Send the Request Again"
-msgstr ""
+msgstr "再次发送请求"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:775
 msgid "Stop the Review"
-msgstr ""
+msgstr "停止审查"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:780
 msgid "Open the Latest Review"
-msgstr ""
+msgstr "打开最后的审查"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:782
 msgid "Close Review Buddy"
-msgstr ""
+msgstr "关闭 Review Buddy"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:789
 msgid "no working directory"
-msgstr ""
+msgstr "非工作目录"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:793
 msgid "not a git repository"
-msgstr ""
+msgstr "不是 Git 库"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:824
 msgid "Cannot find the working directory of the agent"
-msgstr ""
+msgstr "无法找到智能体的工作目录"
 
 #: Plugins/AgentHost/AgentHostPage.cpp:963
 msgid "The review is not ready yet"
-msgstr ""
+msgstr "审查还未就绪"
 
 #: Plugins/AgentHost/ReviewBuddy.cpp:166
 msgid "Starting"
-msgstr ""
+msgstr "正在开始"
 
 #: Plugins/AgentHost/ReviewBuddy.cpp:243
 msgid "Could not write "
-msgstr ""
+msgstr "无法写入 "
 
 #: Plugins/AgentHost/ReviewBuddy.cpp:253
 msgid "Could not start the reviewer"
-msgstr ""
+msgstr "无法开启审查"
 
 #: Plugins/AgentHost/ReviewBuddy.cpp:273 Plugins/AgentHost/ReviewBuddy.cpp:311
 msgid "Review needs your attention"
-msgstr ""
+msgstr "审查需要你的关注"
 
 #: Plugins/AgentHost/ReviewBuddy.cpp:311
 msgid "Review finished"
-msgstr ""
+msgstr "审查完成"
 
 #: Plugins/AgentHost/ReviewBuddy.cpp:355
 msgid "Ok"
-msgstr ""
+msgstr "确认"
 
 #: Plugins/AgentHost/ReviewBuddy.cpp:355
 msgid "Ok && Close Review Buddy"
-msgstr ""
+msgstr "确认并关闭 Review Buddy"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:50
 msgid "Not started"
-msgstr ""
+msgstr "未开始"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:52
 #, c-format
 msgid "Round %d of %d: waiting for the review%s"
-msgstr ""
+msgstr "第 %d 轮（共 %d 轮）：等待审查 %s"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:55 Plugins/AgentHost/ReviewLoop.cpp:60
 msgid " (for a long time)"
-msgstr ""
+msgstr "（许久）"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:57
 #, c-format
 msgid "Round %d of %d: waiting for the fixes%s"
-msgstr ""
+msgstr "第 %d 轮（共 %d 轮）：等待修复 %s"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:66
 msgid "Stopped"
-msgstr ""
+msgstr "停止"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:127
 msgid "The review marker exists but review-comments.md is missing or empty"
-msgstr ""
+msgstr "存在审查标记，但 review-comments.md 文件缺失或为空"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:131
 #, c-format
 msgid "Review is clean after %d round(s)"
-msgstr ""
+msgstr "经过 %d 轮后，审查结果已无问题"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:147
 #, c-format
 msgid "Round limit (%d) reached. The last fixes were not reviewed"
-msgstr ""
+msgstr "已达到轮次上限 (%d)。最后几项修正未经过审核"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:166
 msgid "No review for a long time. Is the reviewer waiting for you?"
-msgstr ""
+msgstr "很久没有审查意见了。审查者是在等你吗？"
 
 #: Plugins/AgentHost/ReviewLoop.cpp:168
 msgid "No fixes for a long time. Is the main agent waiting for you?"
-msgstr ""
+msgstr "很长一段时间都没有修复。主智能体是在等你吗？"
 
 #: Plugins/AutoSave/autosave.cpp:18 Plugins/AutoSave/autosave.cpp:29
 msgid "Automatically save modified source files"
@@ -7312,11 +7314,11 @@ msgstr "源文件格式化器选项..."
 
 #: Plugins/CodeFormatter/codeformatter.cpp:277
 msgid "The language server can not format a selection"
-msgstr ""
+msgstr "语言服务器无法格式化所选内容"
 
 #: Plugins/CodeFormatter/codeformatter.cpp:295
 msgid "Formatting..."
-msgstr ""
+msgstr "正在格式化..."
 
 #: Plugins/CodeFormatter/codeformatter.cpp:419
 msgid "Code Formatter: scanning for files..."
@@ -7355,11 +7357,11 @@ msgstr "完成"
 
 #: Plugins/CodeFormatter/codeformatter.cpp:642
 msgid " format error: "
-msgstr ""
+msgstr " 格式化错误："
 
 #: Plugins/CodeFormatter/codeformatter.cpp:652
 msgid "The file was changed while it was formatted, the changes were not applied"
-msgstr ""
+msgstr "文件在格式化时被更改，但未应用更改"
 
 #: Plugins/CodeFormatter/codeformatterdlg.cpp:83
 msgid "Lose all your modifications and restore default settings?"
@@ -7420,11 +7422,11 @@ msgstr "jq - 一个 json 格式化器"
 
 #: Plugins/CodeFormatter/fmtLSP.cpp:7
 msgid "Format with the language server of the file"
-msgstr ""
+msgstr "使用该文件的语言服务器进行格式化"
 
 #: Plugins/CodeFormatter/fmtLSP.cpp:8
 msgid "Language server formatter"
-msgstr ""
+msgstr "语言服务格式化器"
 
 #: Plugins/CodeFormatter/fmtRustfmt.cpp:9
 msgid "Format Rust code"
@@ -7955,7 +7957,7 @@ msgstr "数据库浏览器"
 
 #: Plugins/DatabaseExplorer/databaseexplorer.cpp:185
 msgid "https://fai.utb.cz/"
-msgstr ""
+msgstr "https://fai.utb.cz/"
 
 #: Plugins/DebugAdapterClient/DAPBreakpointsView.cpp:19
 msgid "New source breakpoint"
@@ -8532,7 +8534,7 @@ msgstr "重启语言服务"
 
 #: Plugins/LanguageServer/languageserver.cpp:222
 msgid "Code actions..."
-msgstr ""
+msgstr "代码动作..."
 
 #: Plugins/LanguageServer/languageserver.cpp:227
 msgid "Find references"
@@ -9033,28 +9035,28 @@ msgstr "无法定位环境变量 PATH 里的 cargo"
 
 #: Plugins/SFTP/SFTPStatusPage.cpp:93
 msgid "Preparing..."
-msgstr ""
+msgstr "正在准备..."
 
 #: Plugins/SFTP/SFTPStatusPage.cpp:105
 #, c-format
 msgid "Uploading (%d/%d): %s"
-msgstr ""
+msgstr "正在上传（%d/%d）:%s"
 
 #: Plugins/SFTP/SFTPStatusPage.cpp:119
 msgid "Cancelling..."
-msgstr ""
+msgstr "正在取消..."
 
 #: Plugins/SFTP/SFTPSyncFolderDlg.cpp:28
 msgid "Sync with Remote"
-msgstr ""
+msgstr "远程同步"
 
 #: Plugins/SFTP/SFTPSyncFolderDlg.cpp:37
 msgid "Local Path"
-msgstr ""
+msgstr "本地路径"
 
 #: Plugins/SFTP/SFTPSyncFolderDlg.cpp:38
 msgid "Remote Path"
-msgstr ""
+msgstr "远程路径"
 
 #: Plugins/SFTP/SFTPSyncFolderDlg.cpp:39 build/Plugin/sftp_ui.cpp:416
 #: build/Plugins/Docker/UI.cpp:496
@@ -9065,55 +9067,55 @@ msgstr "尺寸"
 #: Plugins/SFTP/SFTPSyncFolderDlg.cpp:158
 #, c-format
 msgid "Syncing %s"
-msgstr ""
+msgstr "正在同步 %s"
 
 #: Plugins/SFTP/SFTPSyncFolderDlg.cpp:160
 #, c-format
 msgid "Syncing %s -> %s"
-msgstr ""
+msgstr "正在同步 %s -> %s"
 
 #: Plugins/SFTP/SFTPSyncFolderDlg.cpp:251
 msgid "Select the remote folder"
-msgstr ""
+msgstr "选择远程文件夹"
 
 #: Plugins/SFTP/SFTPSyncJob.cpp:47
 #, c-format
 msgid "Syncing %d file(s) using account %s"
-msgstr ""
+msgstr "正在同步 %d 个文件，使用账户 %s"
 
 #: Plugins/SFTP/SFTPSyncJob.cpp:77
 msgid "Cancelling... the next files will not be uploaded"
-msgstr ""
+msgstr "正在取消……后续文件将不会被上传"
 
 #: Plugins/SFTP/SFTPSyncJob.cpp:91
 #, c-format
 msgid "Failed to create remote folder %s. %s"
-msgstr ""
+msgstr "无法创建远程文件夹 %s。%s"
 
 #: Plugins/SFTP/SFTPSyncJob.cpp:104
 #, c-format
 msgid "Failed to upload: %s. The remote folder was not created"
-msgstr ""
+msgstr "上传失败：%s。未能创建远程文件夹"
 
 #: Plugins/SFTP/SFTPSyncJob.cpp:123
 #, c-format
 msgid "Uploaded: %s"
-msgstr ""
+msgstr "上传：%s"
 
 #: Plugins/SFTP/SFTPSyncJob.cpp:132
 #, c-format
 msgid "Failed to upload: %s. %s"
-msgstr ""
+msgstr "上传失败：%s。%s"
 
 #: Plugins/SFTP/SFTPSyncJob.cpp:146
 #, c-format
 msgid "Sync finished: %d uploaded, %d failed"
-msgstr ""
+msgstr "同步完成：上传 %d 个，失败 %d 个"
 
 #: Plugins/SFTP/SFTPSyncJob.cpp:148
 #, c-format
 msgid ", %d skipped"
-msgstr ""
+msgstr "，跳过 %d 个"
 
 #: Plugins/SFTP/SFTPTreeView.cpp:67 Plugins/SFTP/SFTPTreeView.cpp:69
 msgid "Open account manager..."
@@ -9125,11 +9127,11 @@ msgstr "连接断开。单击去连接"
 
 #: Plugins/SFTP/SFTPTreeView.cpp:75
 msgid "Goto Folder"
-msgstr ""
+msgstr "跳转文件夹"
 
 #: Plugins/SFTP/SFTPTreeView.cpp:122
 msgid "Goto Location:"
-msgstr ""
+msgstr "跳转位置："
 
 #: Plugins/SFTP/sftp.cpp:86 Plugins/SFTP/sftp.cpp:96
 msgid "SFTP plugin for CodeLite IDE"
@@ -9207,37 +9209,39 @@ msgstr "删除远程文件失败："
 
 #: Plugins/SFTP/sftp.cpp:747
 msgid "Sync Folder with Remote"
-msgstr ""
+msgstr "同步远程文件夹"
 
 #: Plugins/SFTP/sftp.cpp:788
 msgid "Sync File with Remote"
-msgstr ""
+msgstr "同步远程文件"
 
 #: Plugins/SFTP/sftp.cpp:788
 msgid "Sync Files with Remote"
-msgstr ""
+msgstr "同步远程文件"
 
 #: Plugins/SFTP/sftp.cpp:807
 msgid "A sync is already running"
-msgstr ""
+msgstr "一个同步正在执行"
 
 #: Plugins/SFTP/sftp.cpp:819
 msgid ""
 "There are no files to upload in this folder.\n"
 "Nested folders are not included."
 msgstr ""
+"此文件夹中没有可供上传的文件。\n"
+"不包含嵌套文件夹。"
 
 #: Plugins/SFTP/sftp.cpp:820 Plugins/SFTP/sftp.cpp:845
 msgid "Nothing to Sync"
-msgstr ""
+msgstr "无须同步"
 
 #: Plugins/SFTP/sftp.cpp:835
 msgid "The files must be on the same drive"
-msgstr ""
+msgstr "这些文件必须位于同一个驱动器上"
 
 #: Plugins/SFTP/sftp.cpp:845
 msgid "There are no files to upload"
-msgstr ""
+msgstr "没有可上传的文件"
 
 #: Plugins/SFTP/sftp_worker_thread.cpp:90
 msgid "Uploading file: "
@@ -10103,11 +10107,11 @@ msgstr "另一个进程已在运行"
 
 #: Plugins/codelitephp/PHPParser/phpexecutor.cpp:151
 msgid "No file to run was selected"
-msgstr ""
+msgstr "未选择要运行的文件"
 
 #: Plugins/codelitephp/PHPParser/phpexecutor.cpp:158
 msgid "Could not find any PHP binary to execute. Please set one in: PHP -> PHP Settings..."
-msgstr ""
+msgstr "未找到可执行的 PHP 二进制文件。请在“PHP -> PHP 设置...”中进行配置。"
 
 #: Plugins/codelitephp/php-plugin/PHPDebugPane.cpp:30
 msgid "Console"
@@ -10124,11 +10128,11 @@ msgstr "删除所有断点"
 
 #: Plugins/codelitephp/php-plugin/XDebugManager.cpp:150
 msgid "No file mapping is defined. This may result in breakpoints not applied\n"
-msgstr ""
+msgstr "未定义文件映射。这可能导致断点无法生效\n"
 
 #: Plugins/codelitephp/php-plugin/XDebugManager.cpp:151
 msgid "To fix this, set file mapping in PHP -> XDebug Settings... -> Debug"
-msgstr ""
+msgstr "要解决此问题，请在 PHP -> XDebug 设置... -> 调试 中设置文件映射"
 
 #: Plugins/codelitephp/php-plugin/XDebugManager.cpp:155
 msgid "Remember my answer and don't show this message again"
@@ -10160,7 +10164,7 @@ msgstr "确定"
 
 #: Plugins/codelitephp/php-plugin/XDebugManager.cpp:752
 msgid "Run XDebug Setup Wizard"
-msgstr ""
+msgstr "运行 XDebug 设置向导"
 
 #: Plugins/codelitephp/php-plugin/XDebugManager.cpp:766
 msgid "Error evaluating expression "
@@ -10172,7 +10176,7 @@ msgstr "未能映射远程文件："
 
 #: Plugins/codelitephp/php-plugin/XDebugRunCmdHandler.cpp:49
 msgid "Define folder mapping in PHP -> XDebug Settings... -> Debug"
-msgstr ""
+msgstr "在 PHP -> XDebug 设置... -> 调试 (Debug) 中定义文件夹映射"
 
 #: Plugins/codelitephp/php-plugin/XDebugSettingsDlg.cpp:104
 msgid "Select folder"
@@ -10194,7 +10198,7 @@ msgstr "复制值"
 #: Plugins/codelitephp/php-plugin/php.cpp:29
 #: Plugins/codelitephp/php-plugin/php.cpp:42
 msgid "XDebug support for PHP"
-msgstr ""
+msgstr "XDebug 支持 PHP"
 
 #: Plugins/codelitephp/php-plugin/php.cpp:142
 msgid "PHP Settings..."
@@ -10202,19 +10206,19 @@ msgstr "PHP 设置..."
 
 #: Plugins/codelitephp/php-plugin/php.cpp:143
 msgid "XDebug Settings..."
-msgstr ""
+msgstr "XDebug 设置..."
 
 #: Plugins/codelitephp/php-plugin/php.cpp:143
 msgid "XDebug settings of the open workspace"
-msgstr ""
+msgstr "当前工作区中的 XDebug 设置"
 
 #: Plugins/codelitephp/php-plugin/php.cpp:145
 msgid "Wait for XDebug to Connect"
-msgstr ""
+msgstr "等待 XDebug 连接"
 
 #: Plugins/codelitephp/php-plugin/php.cpp:146
 msgid "Start a debug session when XDebug connects, for example from a web browser"
-msgstr ""
+msgstr "当 Xdebug 建立连接时（例如从 Web 浏览器发起连接），启动调试会话"
 
 #: Plugins/codelitephp/php-plugin/php.cpp:148
 msgid "Run XDebug Setup Wizard..."
@@ -11244,7 +11248,7 @@ msgstr "显示空白"
 
 #: Runtime/rc/menu.xrc:322
 msgid "Open Terminal..."
-msgstr ""
+msgstr "打开终端..."
 
 #: Runtime/rc/menu.xrc:326
 msgid "&Output Pane"
@@ -11561,7 +11565,7 @@ msgstr "打开提示编辑器(&E)"
 
 #: Runtime/rc/menu.xrc:713
 msgid "Edit &System Prompt..."
-msgstr ""
+msgstr "编辑系统提示词(&S)..."
 
 #: Runtime/rc/menu.xrc:716
 msgid "Add New &Endpoint..."
@@ -14958,11 +14962,11 @@ msgstr "在远程设备上执行构建命令"
 
 #: build/Plugin/FileSystemWorkspace/clFileSystemWorkspaceDlgBase.cpp:817
 msgid "Sync File On Save"
-msgstr ""
+msgstr "保存时同步文件"
 
 #: build/Plugin/FileSystemWorkspace/clFileSystemWorkspaceDlgBase.cpp:819
 msgid "When checked, any file saved locally is synchronized with the remote target machine."
-msgstr ""
+msgstr "勾选此项后，本地保存的任何文件都会与远程目标机器进行同步。"
 
 #: build/Plugin/FileSystemWorkspace/clFileSystemWorkspaceDlgBase.cpp:893
 msgid "Workspace path:"
@@ -15328,7 +15332,7 @@ msgstr "选择一个选项"
 
 #: build/Plugin/ai/ai_UI.hpp:324
 msgid "System Prompt"
-msgstr ""
+msgstr "系统提示词"
 
 #: build/Plugin/clAboutDialogBase.cpp:97 build/Plugin/clAboutDialogBase.hpp:81
 #: build/Plugins/SnipWiz/SnippetSettings.cpp:176
@@ -15447,7 +15451,7 @@ msgstr "主题："
 
 #: build/Plugin/clBoostrapWizardBase.cpp:197
 msgid "Default (OS settings)"
-msgstr ""
+msgstr "默认（系统设置）"
 
 #: build/Plugin/clBoostrapWizardBase.cpp:201
 msgid ""
@@ -15715,20 +15719,20 @@ msgstr "在远程主机上运行工具"
 
 #: build/Plugin/wxTerminalCtrl/wxTerminalCtrlUI.cpp:105
 msgid "Default Shell:"
-msgstr ""
+msgstr "默认 Shell："
 
 #: build/Plugin/wxTerminalCtrl/wxTerminalCtrlUI.cpp:115
 msgid "ScrollBack Lines:"
-msgstr ""
+msgstr "回滚行数："
 
 #: build/Plugin/wxTerminalCtrl/wxTerminalCtrlUI.cpp:125
 msgid "Optimized Drawings"
-msgstr ""
+msgstr "优化后的图纸"
 
 #: build/Plugin/wxTerminalCtrl/wxTerminalCtrlUI.cpp:126
 #: build/Plugin/wxTerminalCtrl/wxTerminalCtrlUI.cpp:132
 msgid "Enable drawing optimizations for faster rendering when OpenGL is unavailable"
-msgstr ""
+msgstr "当 OpenGL 不可用时启用绘图优化以加快渲染速度"
 
 #: build/Plugin/wxcrafter_plugin.cpp:179
 #: wxcrafter/wxCrafterCommon/aui/aui_manager_wrapper.cpp:41
@@ -15739,7 +15743,7 @@ msgstr "标题"
 
 #: build/Plugin/wxcrafter_plugin.cpp:288
 msgid "Icon"
-msgstr ""
+msgstr "图标"
 
 #: build/Plugin/wxcrafter_plugin.cpp:289
 #: build/wxcrafter/wxCrafterCommonGui/UI/wxcrafter.cpp:3303
@@ -15760,33 +15764,33 @@ msgstr "文本视图"
 
 #: build/Plugins/AgentHost/AgentHostUI.cpp:109
 msgid "Local Claude Executable:"
-msgstr ""
+msgstr "本地 Claude 可执行文件："
 
 #: build/Plugins/AgentHost/AgentHostUI.cpp:117
 msgid "Local Kiro CLI Executable:"
-msgstr ""
+msgstr "本地 Kiro CLI 可执行文件："
 
 #: build/Plugins/AgentHost/AgentHostUI.cpp:125
 msgid "Local OpenCode Executable:"
-msgstr ""
+msgstr "本地 OpenCode 可执行文件："
 
 #: build/Plugins/AgentHost/AgentHostUI.cpp:146
 msgid "Claude Code Review Args:"
-msgstr ""
+msgstr "Claude Code 审查参数："
 
 #: build/Plugins/AgentHost/AgentHostUI.cpp:152
 #: build/Plugins/AgentHost/AgentHostUI.cpp:163
 #: build/Plugins/AgentHost/AgentHostUI.cpp:174
 msgid "--agent my-review-agent"
-msgstr ""
+msgstr "--agent my-review-agent"
 
 #: build/Plugins/AgentHost/AgentHostUI.cpp:157
 msgid "Kiro CLI Review Args:"
-msgstr ""
+msgstr "Kiro CLI 审查参数："
 
 #: build/Plugins/AgentHost/AgentHostUI.cpp:168
 msgid "OpenCode Review Args:"
-msgstr ""
+msgstr "OpenCode 审查参数："
 
 #: build/Plugins/AutoSave/AutoSaveUI.cpp:102
 msgid "Enable Auto Save"
@@ -15923,7 +15927,7 @@ msgstr "负载级别颜色数量节点(最大值 10)"
 
 #: build/Plugins/CallGraph/uisettings.cpp:205
 msgid "Strip parameters"
-msgstr ""
+msgstr "去除参数"
 
 #: build/Plugins/CallGraph/uisettings.cpp:210
 msgid "Number of edge load level colors (max 10):"
@@ -16734,7 +16738,7 @@ msgstr "此时(2014 年 1 季度)只有 valgrind 在支持-开发状态。"
 
 #: build/Plugins/MemCheck/memcheckui.cpp:2098
 msgid "Valgrind"
-msgstr ""
+msgstr "Valgrind"
 
 #: build/Plugins/MemCheck/memcheckui.cpp:2104
 msgid "Errors on page:"
@@ -16926,7 +16930,7 @@ msgstr "设置远程文件夹路径"
 
 #: build/Plugins/SFTP/UI.cpp:474
 msgid "Choose Account:"
-msgstr ""
+msgstr "选择账户："
 
 #: build/Plugins/SFTP/UI.cpp:484
 msgid "Choose an account to connect to"
@@ -16934,7 +16938,7 @@ msgstr "选择连接一个账户"
 
 #: build/Plugins/SFTP/UI.cpp:489
 msgid "Manual"
-msgstr ""
+msgstr "手动"
 
 #: build/Plugins/SFTP/UI.cpp:494 build/Plugins/SFTP/UI.cpp:505
 msgid "Host:"
@@ -16970,19 +16974,19 @@ msgstr "忽略情况"
 
 #: build/Plugins/SFTP/UI.cpp:736
 msgid "Remote Account:"
-msgstr ""
+msgstr "远程账户："
 
 #: build/Plugins/SFTP/UI.cpp:747
 msgid "Local Folder:"
-msgstr ""
+msgstr "本地文件夹："
 
 #: build/Plugins/SFTP/UI.cpp:760
 msgid "Remote Folder:"
-msgstr ""
+msgstr "远程文件夹："
 
 #: build/Plugins/SFTP/UI.cpp:801
 msgid "Unselect All"
-msgstr ""
+msgstr "取消选择全部"
 
 #: build/Plugins/SFTP/UI.hpp:140
 msgid "Manage Bookmarks"
@@ -16998,7 +17002,7 @@ msgstr "SFTP 上传文件"
 
 #: build/Plugins/SFTP/UI.hpp:223
 msgid "Connect"
-msgstr ""
+msgstr "连接"
 
 #: build/Plugins/SFTP/UI.hpp:251
 msgid "Remote Grep"
@@ -17035,6 +17039,10 @@ msgid ""
 "NOTE:\n"
 "If your snippet contains @ or $, you can escape the placeholders with a backslash: \\@ OR \\$"
 msgstr ""
+"使用 `$` 作为选中内容的占位符，使用 `@` 来设定光标位置。\n"
+"例如：`for($ = 0; $ < @; $++)`\n"
+"注意：\n"
+"如果你的代码片段中包含 `@` 或 `$`，可以使用反斜杠对这些占位符进行转义，即写作 `\\@` 或 `\\$`"
 
 #: build/Plugins/SnipWiz/SnippetSettings.cpp:167
 #: build/Plugins/SnipWiz/templateclassbasedlg.cpp:249
@@ -17641,6 +17649,9 @@ msgid ""
 "This value must be the same as the value set in the 'xdebug.client_port'\n"
 "directive"
 msgstr ""
+"CodeLite 用于接收来自 XDebug 调试会话的端口。\n"
+"此值必须与 'xdebug.client_port' 指令中设置的值\n"
+"保持一致"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:240
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:917
@@ -17738,7 +17749,7 @@ msgstr "端口号："
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:856
 msgid "Set the port on which CodeLite will be listening for new connections from XDebug. The default port is 9003"
-msgstr ""
+msgstr "设置 CodeLite 用于监听来自 XDebug 的新连接的端口。默认端口为 9003"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:871
 msgid "CodeLite IP address"
@@ -17783,11 +17794,11 @@ msgstr "复制下面的文本，并将其粘贴在你的 php.ini 文件中："
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1020
 msgid "Select how to run the code:"
-msgstr ""
+msgstr "选择运行代码的方式："
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1033
 msgid "Run as a command line script"
-msgstr ""
+msgstr "作为命令行脚本运行"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1046
 msgid "PHP executable:"
@@ -17795,7 +17806,7 @@ msgstr "PHP 可执行文件："
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1051
 msgid "Select the PHP interpreter that runs the code"
-msgstr ""
+msgstr "选择用于运行代码的 PHP 解释器"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1056
 msgid "Select PHP INI file:"
@@ -17812,7 +17823,7 @@ msgstr "索引文件："
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1071
 msgid "Select the file to run"
-msgstr ""
+msgstr "选择要运行的文件"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1083
 msgid "Program arguments"
@@ -17829,7 +17840,7 @@ msgstr ""
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1110
 msgid "Run as a web site"
-msgstr ""
+msgstr "作为网页运行"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1130
 msgid "Include path"
@@ -17839,7 +17850,7 @@ msgstr "包含路径"
 msgid ""
 "When running a script with the PHP CLI, pass these\n"
 "include paths"
-msgstr ""
+msgstr "通过 PHP CLI 运行脚本时，请传入这些包含路径"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1169
 msgid "File mapping"
@@ -17847,11 +17858,11 @@ msgstr "正在映射文件"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1180
 msgid "Source folder44"
-msgstr ""
+msgstr "源文件夹44"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.cpp:1181
 msgid "Target folder45"
-msgstr ""
+msgstr "目标文件夹45"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.hpp:103
 msgid "PHP General Settings"
@@ -17871,7 +17882,7 @@ msgstr "XDebug 设置"
 
 #: build/Plugins/codelitephp/php-plugin/php_ui.hpp:359
 msgid "XDebug Settings"
-msgstr ""
+msgstr "Xdebug 设置"
 
 #: build/Plugins/cppchecker/cppchecksettingsdlgbase.cpp:91
 msgid "Configure cppcheck command here:"
@@ -18707,11 +18718,11 @@ msgstr "例如，当添加一个新的事件处理程序时，wxCrafter 会在�
 
 #: build/wxcrafter/wxCrafterCommonGui/UI/gui.cpp:1108
 msgid "Generate .h files instead of .hpp"
-msgstr ""
+msgstr "生成 .h 文件，而非 .hpp 文件"
 
 #: build/wxcrafter/wxCrafterCommonGui/UI/gui.cpp:1113
 msgid "Generate the bitmaps code inside the base class source file"
-msgstr ""
+msgstr "在基类源文件中生成位图代码"
 
 #: build/wxcrafter/wxCrafterCommonGui/UI/gui.cpp:1118
 msgid "Duplicating and Pasting:"
@@ -20260,172 +20271,172 @@ msgstr "可加载扩展支持不可用"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:313
 msgid "Set Label..."
-msgstr ""
+msgstr "设置标签..."
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:314
 msgid "Reset Label..."
-msgstr ""
+msgstr "重置标签..."
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:320
 msgid "Set Footer..."
-msgstr ""
+msgstr "设置页脚..."
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:320
 msgid "Set Header..."
-msgstr ""
+msgstr "设置页眉..."
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:321
 msgid "Remove Footer"
-msgstr ""
+msgstr "删除页脚"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:321
 msgid "Remove Header"
-msgstr ""
+msgstr "删除页眉"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:356
 msgid "New Tab Name:"
-msgstr ""
+msgstr "新标签页名称："
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:392
 msgid "Footer text:"
-msgstr ""
+msgstr "页脚文本："
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:392
 msgid "Header text:"
-msgstr ""
+msgstr "页眉文本："
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:393
 msgid "Set Footer"
-msgstr ""
+msgstr "设置页脚"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:393
 msgid "Set Header"
-msgstr ""
+msgstr "设置页眉"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:427
 msgid "New Terminal\tCtrl-T"
-msgstr ""
+msgstr "新建终端\tCtrl-T"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:428
 msgid "Close Terminal"
-msgstr ""
+msgstr "关闭终端"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:443
 msgid "Next Tab\tCtrl-RIGHT"
-msgstr ""
+msgstr "下一标签页\tCtrl-RIGHT"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:444
 msgid "Previous Tab\tCtrl-LEFT"
-msgstr ""
+msgstr "上一标签页\tCtrl-LEFT"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:448
 msgid "Switch Tab\tRawCtrl-TAB"
-msgstr ""
+msgstr "标签页\tRawCtrl-TAB"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:450
 msgid "Switch Tab Backwards\tRawCtrl-Shift-TAB"
-msgstr ""
+msgstr "向后切换标签页\tRawCtrl-Shift-TAB"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:463
 msgid "Copy All Text"
-msgstr ""
+msgstr "复制全部文本"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:727
 msgid "Configured shell"
-msgstr ""
+msgstr "已配置的 Shell"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:745
 msgid "Available shells"
-msgstr ""
+msgstr "可用 Shell"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:746
 msgid "Choose a shell to launch"
-msgstr ""
+msgstr "选择要启动的 Shell"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:912
 msgid "Find Text"
-msgstr ""
+msgstr "搜索文本"
 
 #: submodules/wxTerminalEmulator/src/glypht/MainFrame.cpp:1050
 #, c-format
 msgid "App Selection: %s"
-msgstr ""
+msgstr "应用选择：%s"
 
 #: submodules/wxTerminalEmulator/src/glypht/TabSwitcherDlg.cpp:8
 msgid "Switch Tab"
-msgstr ""
+msgstr "切换标签页"
 
 #: submodules/wxTerminalEmulator/src/glypht/TabSwitcherDlg.cpp:14
 msgid "Directory"
-msgstr ""
+msgstr "目录"
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:128
 msgid "Shell Command:"
-msgstr ""
+msgstr "Shell 命令："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:145
 msgid "Shell Arguments:"
-msgstr ""
+msgstr "Shell 参数："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:162
 msgid "New Tab Title:"
-msgstr ""
+msgstr "新建标签页标题："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:196
 msgid "Show Close Button on Tab"
-msgstr ""
+msgstr "在标签页上显示关闭按钮"
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:206
 msgid "Use Block Cursor"
-msgstr ""
+msgstr "使用块状光标"
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:215
 msgid "Colours"
-msgstr ""
+msgstr "颜色"
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:262
 msgid "Text Colour:"
-msgstr ""
+msgstr "文本颜色："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:277
 msgid "Colours:"
-msgstr ""
+msgstr "颜色："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:291
 msgid "Black:"
-msgstr ""
+msgstr "黑色："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:305
 msgid "Red:"
-msgstr ""
+msgstr "红色："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:319
 msgid "Green:"
-msgstr ""
+msgstr "绿色："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:333
 msgid "Yellow:"
-msgstr ""
+msgstr "黄色："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:347
 msgid "Blue"
-msgstr ""
+msgstr "蓝色"
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:361
 msgid "Magenta:"
-msgstr ""
+msgstr "品红："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:375
 msgid "Cyan:"
-msgstr ""
+msgstr "青色："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:389
 msgid "White:"
-msgstr ""
+msgstr "白色："
 
 #: submodules/wxTerminalEmulator/src/glypht/wxTerminalUI.cpp:409
 msgid "Show Bright Colours"
-msgstr ""
+msgstr "展示鲜艳色彩"
 
 #: submodules/wxTerminalEmulator/src/lib/terminal_view.cpp:2715
 msgid "Clear buffer"
@@ -21118,7 +21129,7 @@ msgstr "响应 wxEVT_PG_CHANGING 事件，该事件在用户即将更改属性�
 
 #: wxcrafter/wxCrafterCommon/controls/PropertyGrid/property_grid_manager_wrapper.cpp:40
 msgid "Respond to wxEVT_PG_HIGHLIGHTED event, which occurs when mouse moves over a property. Event's property is nullptr if hovered area does not belong to any property."
-msgstr ""
+msgstr "响应 `wxEVT_PG_HIGHLIGHTED` 事件；当鼠标悬停在某个属性上时，会触发此事件。如果鼠标悬停的区域不属于任何属性，则事件所关联的属性为 `nullptr`。"
 
 #: wxcrafter/wxCrafterCommon/controls/PropertyGrid/property_grid_manager_wrapper.cpp:45
 msgid "Respond to wxEVT_PG_RIGHT_CLICK event, which occurs when property is clicked on with right mouse button."
@@ -21306,7 +21317,7 @@ msgstr "与 EVT_RIBBONGALLERY_SELECTED 类似，但每次点击图库项目时�
 
 #: wxcrafter/wxCrafterCommon/controls/RibbonBar/ribbon_gallery_wrapper.cpp:18
 msgid "Triggered when the item being hovered over by the user changes. The item in the event will be the new item being hovered, or nullptr if there is no longer an item being hovered. Note that the ID is that of the gallery, not of the item."
-msgstr ""
+msgstr "当用户鼠标悬停的对象发生变化时触发。事件中所指的对象即为当前鼠标悬停的新对象；若鼠标不再悬停于任何对象之上，则该值为 `nullptr`。请注意，此处的 ID 指的是图库（gallery）的 ID，而非具体对象的 ID。"
 
 #: wxcrafter/wxCrafterCommon/controls/RibbonBar/ribbon_gallery_wrapper.cpp:22
 msgid "Triggered when the \"extension\" button of the gallery is pressed"
@@ -23371,7 +23382,7 @@ msgstr "处理 wxEVT_MOUSEWHEEL 事件"
 
 #: wxcrafter/wxCrafterCommon/src/events_database.cpp:153
 msgid "A mouse capture lost event is sent to a window that had obtained mouse capture, which was subsequently lost due to an \"external\" event (for example, when a dialog box is shown or if another application captures the mouse)"
-msgstr ""
+msgstr "当某个窗口原本拥有鼠标捕获权，却因“外部”事件（例如弹出对话框，或由另一个应用程序获取了鼠标捕获权）而导致该权限丢失时，系统会向该窗口发送“鼠标捕获丢失”事件。"
 
 #: wxcrafter/wxCrafterCommon/src/events_database.cpp:159
 msgid "Process a wxEVT_SET_FOCUS event"
@@ -24856,6 +24867,9 @@ msgid ""
 "This can be done by selecting the root item of the tree and edit the properties.\n"
 "Current value: '"
 msgstr ""
+"请设置基类生成的文件输出目录\n"
+"这可以通过选择树的根项并编辑属性来完成。\n"
+"当前值：'"
 
 #: wxcrafter/wxCrafterCommonGui/UI/wxguicraft_main_view.cpp:3832
 msgid "Select wxCrafter files:"

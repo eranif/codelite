@@ -307,6 +307,11 @@ public:
      */
     virtual wxString CppCtorCode() const = 0;
 
+    /**
+     * @brief return C++ statements to retranslate this widget's text
+     */
+    virtual wxString DoGenereateTranslationCode() const;
+
     virtual void Serialize(JSONItem& json) const;
     virtual void UnSerialize(const JSONItem& json);
 

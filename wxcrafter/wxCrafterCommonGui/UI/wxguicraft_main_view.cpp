@@ -63,6 +63,42 @@ GUICraftMainPanel* GUICraftMainPanel::m_MainPanel = nullptr;
 
 namespace
 {
+struct MainPanelTool {
+    int id;
+    const char* bitmap;
+    const char* label;
+    const char* help = nullptr;
+    wxItemKind kind = wxITEM_NORMAL;
+    bool separatorAfter = false;
+};
+
+constexpr MainPanelTool MAIN_PANEL_TOOLS[] = {
+    {ID_GENERATE_CODE, "generate-code", wxTRANSLATE("Generate Code"), nullptr, wxITEM_NORMAL, true},
+    {ID_SHOW_PREVIEW, "preview", wxTRANSLATE("Show Preview..."), wxTRANSLATE("Show Preview")},
+    {ID_CANCEL_PREVIEW, "cancel", wxTRANSLATE("Close Preview..."), wxTRANSLATE("Close Preview"), wxITEM_NORMAL, true},
+    {ID_DELETE_NODE, "delete", wxTRANSLATE("Delete Item"), nullptr, wxITEM_NORMAL, true},
+    {ID_TOOL_ALIGN_LEFT, "align-left", wxTRANSLATE("Align Left"), nullptr, wxITEM_CHECK},
+    {ID_TOOL_ALIGN_HCENTER, "align-center-horizontal", wxTRANSLATE("Align Center"),
+     wxTRANSLATE("Align Center Horizontally"), wxITEM_CHECK},
+    {ID_TOOL_ALIGN_RIGHT, "align-right", wxTRANSLATE("Align Right"), nullptr, wxITEM_CHECK, true},
+    {ID_TOOL_ALIGN_TOP, "align-top", wxTRANSLATE("Align Top"), nullptr, wxITEM_CHECK},
+    {ID_TOOL_ALIGN_VCENTER, "align-center-vertical", wxTRANSLATE("Align Middle"), wxTRANSLATE("Align Center Vertically"),
+     wxITEM_CHECK},
+    {ID_TOOL_ALIGN_BOTTOM, "align-bottom", wxTRANSLATE("Align Bottom"), nullptr, wxITEM_CHECK, true},
+    {ID_TOOL_BORDER_ALL, "wxall", wxTRANSLATE("All Borders"), nullptr, wxITEM_CHECK},
+    {ID_TOOL_BORDER_LEFT, "border-left", wxTRANSLATE("Left Border"), nullptr, wxITEM_CHECK},
+    {ID_TOOL_BORDER_TOP, "border-top", wxTRANSLATE("Top Border"), nullptr, wxITEM_CHECK},
+    {ID_TOOL_BORDER_RIGHT, "border-right", wxTRANSLATE("Right Border"), nullptr, wxITEM_CHECK},
+    {ID_TOOL_BORDER_BOTTOM, "border-bottom", wxTRANSLATE("Bottom Border"), nullptr, wxITEM_CHECK, true},
+    {ID_TOOL_PROP1, "proportion-1", wxTRANSLATE("Set Sizer Proportion to 1"), nullptr, wxITEM_CHECK},
+    {ID_TOOL_WXEXPAND, "expand", wxTRANSLATE("Expand Item"), nullptr, wxITEM_CHECK, true},
+    {ID_MOVE_NODE_UP, "move-up", wxTRANSLATE("Move Up")},
+    {ID_MOVE_NODE_DOWN, "move-down", wxTRANSLATE("Move Down")},
+    {ID_MOVE_NODE_INTO_SIZER, "move-left", wxTRANSLATE("Move Left"), wxTRANSLATE("Move Left into parent sizer")},
+    {ID_MOVE_NODE_INTO_SIBLING, "move-upper-right", wxTRANSLATE("Move Right"),
+     wxTRANSLATE("Move Right into a sibling sizer")},
+};
+
 struct OutputDirectoryLocker {
     wxString m_oldPath;
     bool m_enabled{false};
@@ -786,7 +822,8 @@ GUICraftMainPanel::GUICraftMainPanel(wxWindow* parent, MainFrame* mainFrame, clT
     wxCrafter::ResourceLoader bmps;
     wxLog::EnableLogging(false);
 
-    m_panelToolBox->GetSizer()->Add(new ToolBoxPanel(m_panelToolBox, this), 0, wxEXPAND);
+    m_toolBox = new ToolBoxPanel(m_panelToolBox, this);
+    m_panelToolBox->GetSizer()->Add(m_toolBox, 0, wxEXPAND);
 
     clAuiToolBarArt::AddTool(
         m_toolbar, ID_GENERATE_CODE, _("Generate Code"), bmps.Bitmap("generate-code"), _("Generate Code"));
@@ -982,6 +1019,22 @@ GUICraftMainPanel::GUICraftMainPanel(wxWindow* parent, MainFrame* mainFrame, clT
         clCommandEvent focus_event{wxEVT_STC_GOT_FOCUS};
         EventNotifier::Get()->AddPendingEvent(focus_event);
     });
+}
+
+void GUICraftMainPanel::Retranslate()
+{
+    GUICraftMainPanelBase::Retranslate();
+    m_propertiesPage->Retranslate();
+    m_toolBox->Retranslate();
+
+    for (const auto& tool : MAIN_PANEL_TOOLS) {
+        const auto help = wxGetTranslation(tool.help ? tool.help : tool.label);
+        m_toolbar->SetToolLabel(tool.id, wxGetTranslation(tool.label));
+        m_toolbar->SetToolShortHelp(tool.id, help);
+        m_toolbar->SetToolLongHelp(tool.id, help);
+    }
+    m_toolbar->Realize();
+    Layout();
 }
 
 GUICraftMainPanel::~GUICraftMainPanel()

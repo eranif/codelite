@@ -343,6 +343,7 @@ MainFrame::MainFrame(wxWindow* parent, IManager* manager)
     Bind(wxEVT_ACTIVATE, &MainFrame::OnActivate, this);
     wxTheApp->Bind(wxEVT_ACTIVATE_APP, &MainFrame::OnActivate, this);
     Bind(wxEVT_FILE_MODIFIED, &MainFrame::OnFileModified, this);
+    Bind(wxEVT_WXC_LANGUAGE_CHANGED, [this](wxCommandEvent&) { Retranslate(); });
 
     wxTheApp->Connect(
         XRCID("wxc_settings"), wxEVT_COMMAND_MENU_SELECTED, wxCommandEventHandler(MainFrame::OnSettings), nullptr, this);
@@ -938,6 +939,14 @@ void MainFrame::OpenSettingsDialog()
                                         : _("In order for the change to take place, you need to restart CodeLite");
         ::wxMessageBox(message, _("wxCrafter"));
     }
+}
+
+void MainFrame::Retranslate()
+{
+    MainFrameBase::Retranslate();
+    m_wxcView->Retranslate();
+    m_treeView->Retranslate();
+    m_mainToolbar->Realize();
 }
 
 void MainFrame::OpenAboutDialog()

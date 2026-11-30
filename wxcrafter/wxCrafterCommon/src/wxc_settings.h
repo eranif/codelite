@@ -138,4 +138,6 @@ public:
     static wxArrayString GetAvailableLanguages();
     void SetLanguage(const wxString& language) { this->m_language = language; }
     const wxString& GetLanguage() const { return m_language; }
+
+    void LoadTranslationsForSelectedLanguage();
 };

@@ -16,6 +16,7 @@ class EventsEditorPane;
 class EventsEditorDlg;
 class MainFrame;
 class PropertiesSheet;
+class ToolBoxPanel;
 
 extern const wxEventType wxEVT_UPDATE_PREVIEW;
 extern const wxEventType wxEVT_UPDATE_EVENTSEDITORPANE;
@@ -72,6 +73,7 @@ class GUICraftMainPanel : public GUICraftMainPanelBase
     friend class wxcEditManager;
 
     PropertiesSheet* m_propertiesPage;
+    ToolBoxPanel* m_toolBox;
     wxAuiToolBar* m_mainToolBar;
     wxcWidget* m_clipboardItem;
     wxTreeItemId m_draggedItem;
@@ -161,6 +163,7 @@ public:
 
     GUICraftMainPanel(wxWindow* parent, MainFrame* mainFrame, clTreeCtrl* treeView);
     ~GUICraftMainPanel() override;
+    void Retranslate() override;
     /**
      * @brief batch generate the code for a list of wxC files
      * @param files

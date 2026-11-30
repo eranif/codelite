@@ -58,6 +58,12 @@ wxcTreeView::~wxcTreeView()
     EventNotifier::Get()->Unbind(wxEVT_WORKSPACE_CLOSED, &wxcTreeView::OnWorkspaceClosed, this);
 }
 
+void wxcTreeView::Retranslate()
+{
+    wxcTreeViewBaseClass::Retranslate();
+    m_eventsPane->Retranslate();
+}
+
 void wxcTreeView::OnItemSelected(wxTreeEvent& event) { event.Skip(); }
 
 void wxcTreeView::OnOpen(wxCommandEvent& e)

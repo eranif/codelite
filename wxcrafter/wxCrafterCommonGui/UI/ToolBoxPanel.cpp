@@ -293,6 +293,31 @@ ToolBoxPanel::~ToolBoxPanel()
     EventNotifier::Get()->Unbind(wxEVT_CMD_COLOURS_FONTS_UPDATED, &ToolBoxPanel::OnEditorColoursUpdated, this);
 }
 
+void ToolBoxPanel::Retranslate()
+{
+    const auto& toolBoxPageConfigs = GetToolBoxPages();
+    for (size_t i = 0; i < m_notebook->GetPageCount(); ++i) {
+        m_notebook->SetPageText(i, wxGetTranslation(toolBoxPageConfigs[i].title));
+        auto* page = static_cast<wxPanel*>(m_notebook->GetPage(i));
+        for (auto* child : page->GetChildren()) {
+            if (auto* grid = dynamic_cast<wxFlexGridSizer*>(child->GetSizer())) {
+                for (auto* button : grid->GetChildren()) {
+                    if (auto* bitmapButton = dynamic_cast<wxBitmapButton*>(button->GetWindow())) {
+                        const int buttonId = bitmapButton->GetId();
+                        for (const auto& group : toolBoxPageConfigs[i].groups) {
+                            auto it = std::ranges::find_if(group.tools, [buttonId](const ToolBoxTool& tool) { return tool.id == buttonId; });
+                            if (it != group.tools.end()) {
+                                bitmapButton->SetToolTip(wxGetTranslation(it->tooltip));
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 void ToolBoxPanel::OnEditorColoursUpdated(clCommandEvent& event)
 {
     event.Skip();

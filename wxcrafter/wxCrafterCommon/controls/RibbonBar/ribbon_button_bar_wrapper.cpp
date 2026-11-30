@@ -19,6 +19,7 @@ wxString RibbonButtonBarWrapper::CppCtorCode() const
 
 void RibbonButtonBarWrapper::GetIncludeFile(wxArrayString& headers) const
 {
+    headers.Add("#include <wx/log.h>");
     headers.Add("#include <wx/ribbon/buttonbar.h>");
 }
 

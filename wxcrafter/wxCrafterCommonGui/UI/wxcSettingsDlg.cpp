@@ -2,6 +2,10 @@
 
 #include "wxc_settings.h"
 
+#include <wx/app.h>
+
+wxDEFINE_EVENT(wxEVT_WXC_LANGUAGE_CHANGED, wxCommandEvent);
+
 wxcSettingsDlg::wxcSettingsDlg(wxWindow* parent, bool standAlone)
     : wxcSettingsDlgBase(parent)
     , m_useTabModeStart(wxcSettings::Get().HasFlag(wxcSettings::USE_TABBED_MODE))
@@ -44,11 +48,14 @@ void wxcSettingsDlg::OnOk(wxCommandEvent& event)
     }
     wxcSettings::Get().Save();
 
+    if (m_languageStart != wxcSettings::Get().GetLanguage()) {
+        wxcSettings::Get().LoadTranslationsForSelectedLanguage();
+        wxPostEvent(wxTheApp->GetTopWindow(), wxCommandEvent(wxEVT_WXC_LANGUAGE_CHANGED));
+    }
     EndModal(wxID_OK);
 }
 
 bool wxcSettingsDlg::IsRestartRequired() const
 {
-    return m_useTabModeStart != wxcSettings::Get().HasFlag(wxcSettings::USE_TABBED_MODE) ||
-           m_languageStart != wxcSettings::Get().GetLanguage();
+    return m_useTabModeStart != wxcSettings::Get().HasFlag(wxcSettings::USE_TABBED_MODE);
 }

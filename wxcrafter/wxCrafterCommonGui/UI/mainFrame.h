@@ -118,6 +118,7 @@ protected:
 public:
     MainFrame(wxWindow* parent, IManager* manager);
     ~MainFrame() override;
+    void Retranslate() override;
 
     void AddForm(const NewFormDetails& fd) { m_treeView->AddForm(fd); }
 

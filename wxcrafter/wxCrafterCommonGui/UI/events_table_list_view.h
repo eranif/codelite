@@ -22,6 +22,7 @@ public:
     explicit EventsTableListView(wxWindow* parent);
     ~EventsTableListView() override;
 
+    void Retranslate();
     void Construct(EventsEditorPane* dlg, wxcWidget* control, const EventsDatabase& events);
     void Save();
 };

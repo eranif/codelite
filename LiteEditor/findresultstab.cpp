@@ -53,6 +53,50 @@
 #include <wx/wupdlock.h>
 #include <wx/xrc/xmlres.h>
 
+namespace
+{
+/// The search options, for example: " | Match-Case: ✔ | Whole-Word: ✖ | Regex: ✖"
+wxString FormatSearchOptions(const SearchData& data)
+{
+    std::vector<wxString> opts;
+    if (data.IsMatchCase()) {
+        opts.push_back(_("Match-Case"));
+    }
+    if (data.IsMatchWholeWord()) {
+        opts.push_back(_("Whole-Word"));
+    }
+    if (data.IsRegularExpression()) {
+        opts.push_back(_("Regex-Enabled"));
+    }
+
+    return StringUtils::Join(opts, ", ");
+}
+
+/// The text of the last line of the results (without the "===" marks)
+wxString FormatStatusText(const SearchSummary& summary, const SearchData& data, bool cancelled)
+{
+    std::vector<wxString> parts;
+    if (cancelled) {
+        parts.push_back(_("Note: search cancelled by user"));
+    }
+    parts.push_back(_("Find: '") + data.GetFindString() + "'");
+    parts.push_back(wxString::Format(_("Number of Files Scanned: %d"), summary.GetNumFileScanned()));
+
+    parts.push_back(wxString::Format(_("Matches Found: %d"), summary.GetNumMatchesFound()));
+    parts.push_back(wxString::Format(_("Duration: %.2f Seconds"), summary.GetElapsedTime() / 1000.0));
+
+    wxString options = FormatSearchOptions(data);
+    if (!options.empty())
+        parts.push_back(wxString::Format(_("Options: (%s)"), options));
+
+    const wxArrayString& failedFiles = summary.GetFailedFiles();
+    if (!failedFiles.empty()) {
+        parts.push_back(wxString::Format(_("Failed to Open %d Files"), static_cast<int>(failedFiles.size())));
+    }
+    return StringUtils::Join(parts, ". ");
+}
+} // namespace
+
 BEGIN_EVENT_TABLE(FindResultsTab, OutputTabWindow)
 EVT_UPDATE_UI(XRCID("hold_pane_open"), FindResultsTab::OnHoldOpenUpdateUI)
 END_EVENT_TABLE()
@@ -61,11 +105,6 @@ FindResultsTab::FindResultsTab(wxWindow* parent, wxWindowID id, const wxString& 
     : OutputTabWindow(parent, id, name)
     , m_searchInProgress(false)
 {
-    // A line that describes the search (and, when it ends, its summary), below the toolbar
-    m_statusLine = new FindResultsStatusLine(this);
-    m_vSizer->Insert(1, m_statusLine, 0, wxEXPAND, 0);
-    m_statusLine->ApplyTheme(m_sci->StyleGetFont(0));
-
     // The width of the horizontal scrollbar is calculated once, when the search ends (see OnSearchEnded). Do not
     // let the control update it for every line that is added
     m_sci->SetScrollWidthTracking(false);
@@ -144,7 +183,6 @@ void FindResultsTab::Clear()
     m_searchTitle.clear();
     OutputTabWindow::Clear();
     m_styler->Reset();
-    m_statusLine->Clear();
 }
 
 void FindResultsTab::OnFindInFiles(wxCommandEvent& e)
@@ -162,15 +200,24 @@ void FindResultsTab::OnFindInFiles(wxCommandEvent& e)
 void FindResultsTab::InitSearch(wxCommandEvent& event)
 {
     m_searchInProgress = true;
+    m_searchCancelled = false;
     Clear();
     SetStyles(m_sci);
     SearchData* data = static_cast<SearchData*>(event.GetClientData());
-    if (data) {
-        m_searchData = *data;
-        m_searchTitle = data->GetFindString();
-        m_statusLine->ShowSearching(m_searchData);
-        event.SetClientData(nullptr);
-    }
+    CHECK_PTR_RET(data);
+
+    m_searchData = *data;
+    m_searchTitle = data->GetFindString();
+    event.SetClientData(nullptr);
+    std::vector<wxString> parts;
+    parts.push_back(_("Find: '") + data->GetFindString() + "'");
+    wxString options = FormatSearchOptions(*data);
+    if (!options.empty())
+        parts.push_back(_("Options: ") + options);
+
+    wxString line;
+    line << "=== " << StringUtils::Join(parts, ". ") << " ===\n";
+    AppendLine(line);
     wxDELETE(data);
 }
 
@@ -218,11 +265,21 @@ void FindResultsTab::OnSearchEnded(wxCommandEvent& e)
 {
     m_searchInProgress = false;
     SearchSummary* summary = (SearchSummary*)e.GetClientData();
-    if (!summary)
-        return;
+    CHECK_PTR_RET(summary);
 
-    m_statusLine->ShowSummary(*summary, m_searchData);
-
+    // Replace the first line with this summary line
+    wxString lineText = wxT("=== ") + FormatStatusText(*summary, m_searchData, m_searchCancelled) + wxT(" ===");
+    if (m_sci) {
+        m_sci->SetReadOnly(false);
+        int line = m_sci->LineFromPosition(0); // the first line
+        int lineEnd = m_sci->GetLineEndPosition(line);
+        int lineStart = m_sci->PositionFromLine(line);
+        wxString lineText = wxT("=== ") + FormatStatusText(*summary, m_searchData, m_searchCancelled) + wxT(" ===");
+        m_sci->Replace(lineStart, lineEnd, lineText);
+        m_sci->SetReadOnly(true);
+    }
+    // And also append this line
+    AppendLine(lineText + "\n", true);
     if (m_outputScrolls) {
         m_sci->GotoLine(0);
     }
@@ -261,7 +318,7 @@ void FindResultsTab::OnSearchEnded(wxCommandEvent& e)
 void FindResultsTab::OnSearchCancel(wxCommandEvent& e)
 {
     wxUnusedVar(e);
-    m_statusLine->ShowCancelled();
+    m_searchCancelled = true;
     clSTCHelper::UpdateScrollbarWidth(m_sci);
 }
 
@@ -473,7 +530,6 @@ void FindResultsTab::OnThemeChanged(wxCommandEvent& e)
 {
     e.Skip();
     SetStyles(m_sci);
-    m_statusLine->ApplyTheme(m_sci->StyleGetFont(0));
 }
 
 void FindResultsTab::OnRecentSearches(wxAuiToolBarEvent& e)
@@ -543,7 +599,6 @@ void FindResultsTab::LoadSearch(const History& h)
     m_sci->SetFirstVisibleLine(0);
     m_sci->SetEditable(false);
     clSTCHelper::UpdateScrollbarWidth(m_sci);
-    m_statusLine->ShowHistory(m_searchData, m_matchInfo.size());
 }
 
 void FindResultsTab::OnRecentSearchesUI(wxUpdateUIEvent& e) { e.Enable(!m_history.IsEmpty() && !m_searchInProgress); }

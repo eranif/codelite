@@ -24,7 +24,6 @@
 //////////////////////////////////////////////////////////////////////////////
 #pragma once
 
-#include "FindResultsStatusLine.hpp"
 #include "Notebook.h"
 #include "clWorkspaceEvent.hpp"
 #include "findinfilesdlg.h"
@@ -50,7 +49,7 @@ protected:
     std::vector<int> m_indicators;
     bool m_searchInProgress;
     bool m_searchEventsConnected = false;
-    FindResultsStatusLine* m_statusLine = nullptr;
+    bool m_searchCancelled = false;
 
     struct History {
         wxString title;

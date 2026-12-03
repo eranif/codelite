@@ -25,8 +25,6 @@
 
 #include "findusagetab.h"
 
-#include "ColoursAndFontsManager.h"
-#include "LineSyntaxStyler.hpp"
 #include "aui/clAuiToolBarArt.h"
 #include "clFindResultsStyler.h"
 #include "clSTCHelper.hpp"
@@ -39,12 +37,10 @@
 #include "file_logger.h"
 #include "globals.h"
 #include "imanager.h"
-#include "lexer_configuration.h"
 #include "macros.h"
 #include "optionsconfig.h"
 
 #include <algorithm>
-#include <unordered_map>
 #include <wx/filename.h>
 #include <wx/msgdlg.h>
 #include <wx/srchctrl.h>
@@ -53,12 +49,6 @@
 #include <wx/wupdlock.h>
 #include <wx/xrc/xmlres.h>
 
-/// A part of a matched line, with the colour that the lexer of its file gives it
-struct FindUsageColourRun {
-    int length = 0; // in bytes of UTF-8, as the positions of wxStyledTextCtrl
-    wxColour colour;
-};
-
 /// A match: a line of the view
 struct FindUsageEntry {
     const LSP::Location* location = nullptr;
@@ -66,8 +56,7 @@ struct FindUsageEntry {
     wxString text;             // the matched line (empty if it could not be read)
     size_t highlightStart = 0; // the range of `text` to highlight
     size_t highlightLength = 0;
-    std::vector<FindUsageColourRun> colours; // the syntax highlight of `text`. Together the runs cover `text`
-    bool visible = true;                     // does it pass the filter?
+    bool visible = true; // does it pass the filter?
 };
 
 /// A file: a header line of the view, and its matches
@@ -84,79 +73,10 @@ namespace
 {
 // The toolbar button (the name is turned into an ID with XRCID)
 constexpr const char* kToolHideBuildFolders = "find_usage_hide_build_folders";
-// The indicator that underlines the matched text, so the text keeps its syntax colours. The indicators from 8 are for
-// the application (the ones before are for the lexers)
-constexpr int kMatchIndicator = 8;
+// The indicator that highlights the matched text. It is set up by clFindResultsStyler, as in the "Search" tab
+constexpr int kMatchIndicator = 1;
 // The marker of the match that was opened last (its style is set by clFindResultsStyler)
 constexpr int kCurrentMatchMarker = 7;
-// The first style of the syntax highlight of the matched lines: a style for each colour. The styles before it are the
-// styles of clFindResultsStyler (LEX_FIF_*) and the predefined styles (wxSTC_STYLE_DEFAULT ... 39)
-constexpr int kFirstSyntaxStyle = 40;
-
-/// Join `words` with spaces, as the keywords of a lexer
-wxString JoinWords(const wxStringSet_t& words)
-{
-    wxString joined;
-    for (const wxString& word : words) {
-        joined << word << " ";
-    }
-    return joined.Trim();
-}
-
-/// Give `ctrl` the classes, the functions and the variables of a line, as the editor does with the semantic tokens of
-/// the language server (see clEditor::SetSemanticTokens). The lexer then colours them as in the editor. An empty set
-/// gets back the keywords of the lexer, so the words of the previous line do not stay
-void ApplySemanticWords(wxStyledTextCtrl* ctrl,
-                        LexerConf& lexer,
-                        const wxString& classes,
-                        const wxString& functions,
-                        const wxString& variables)
-{
-    auto set_words = [&](int keywords_set, const wxString& words) {
-        if (keywords_set != wxNOT_FOUND) {
-            ctrl->SetKeyWords(keywords_set, words.empty() ? lexer.GetKeyWords(keywords_set) : words);
-        }
-    };
-
-    if (lexer.GetWordSet(LexerConf::WS_CLASS).is_ok()) {
-        const std::pair<LexerConf::eWordSetIndex, const wxString*> word_sets[] = {
-            {LexerConf::WS_CLASS, &classes},
-            {LexerConf::WS_FUNCTIONS, &functions},
-            {LexerConf::WS_VARIABLES, &variables},
-        };
-        for (const auto& [index, words] : word_sets) {
-            const WordSetIndex& word_set = lexer.GetWordSet(index);
-            if (word_set.is_substyle) {
-                lexer.ApplyWordSet(ctrl, index, *words);
-            } else if (word_set.is_ok()) {
-                set_words(word_set.index, *words);
-            }
-        }
-        return;
-    }
-
-    // The lexers without word sets: the same keyword sets as the editor
-    int keywords_class = wxNOT_FOUND;
-    int keywords_variables = wxNOT_FOUND;
-    switch (lexer.GetLexerId()) {
-    case wxSTC_LEX_CPP:
-        keywords_class = 1;
-        keywords_variables = 3;
-        break;
-    case wxSTC_LEX_RUST:
-        keywords_class = 3;
-        keywords_variables = 4;
-        break;
-    case wxSTC_LEX_PYTHON:
-        keywords_variables = 1;
-        break;
-    default:
-        break;
-    }
-    set_words(keywords_class, classes);
-    set_words(keywords_variables, variables);
-}
-
 /// The prefix of a match line: its line number. clFindResultsStyler expects a space at the start of the line, and a
 /// ':' after the number
 wxString FormatLineNumber(int lineNumber) { return wxString::Format(" %5d: ", lineNumber); }
@@ -226,6 +146,8 @@ int Utf8Length(const wxString& text) { return static_cast<int>(text.ToUTF8().len
 FindUsageTab::FindUsageTab(wxWindow* parent)
     : OutputTabWindow(parent, wxID_ANY, SHOW_USAGE)
 {
+    SetBackgroundColour(wxSystemSettings::GetColour(wxSYS_COLOUR_3DFACE));
+
     // The width of the horizontal scrollbar is calculated once, when the view is filled
     m_sci->SetScrollWidthTracking(false);
     SetStyles();
@@ -384,7 +306,6 @@ void FindUsageTab::DoAddFileEntries(const wxString& filename, const std::vector<
         file->entries.push_back(entry.get());
         m_entries.push_back(std::move(entry));
     }
-    ColourFile(*file);
     m_files.push_back(std::move(file));
 }
 
@@ -457,7 +378,7 @@ void FindUsageTab::ApplyFilter()
     m_sci->AppendText("=== " + summary + " ===\n" + text);
     m_sci->SetReadOnly(true);
 
-    // Underline the matched text of each line
+    // Highlight the matched text of each line
     m_sci->SetIndicatorCurrent(kMatchIndicator);
     for (const auto& [match_line, entry] : m_matchInfo) {
         if (entry->highlightLength == 0) {
@@ -470,149 +391,11 @@ void FindUsageTab::ApplyFilter()
 
     // The fold levels are set by the styler: style the whole text now, so the files can be folded at once
     m_sci->Colourise(0, -1);
-    ApplySyntaxStyles();
     m_sci->SetFirstVisibleLine(0);
     clSTCHelper::UpdateScrollbarWidth(m_sci);
 }
 
-void FindUsageTab::SetStyles()
-{
-    m_styler->SetStyles(m_sci);
-
-    // The matched text is underlined. The colour is the one that the "Search" tab uses for its matches
-    const bool dark = DrawingUtils::IsDark(m_sci->StyleGetBackground(clFindResultsStyler::LEX_FIF_MATCH));
-    m_sci->IndicatorSetStyle(kMatchIndicator, wxSTC_INDIC_COMPOSITIONTHICK);
-    m_sci->IndicatorSetForeground(kMatchIndicator, wxColour(dark ? "#FFD700" : "#FF4500"));
-
-    // The colours of the lexers changed too: set the lexer of the hidden control again
-    m_lexerCtrlName.clear();
-}
-
-void FindUsageTab::PrepareLexerCtrl(LexerConf::Ptr_t lexer)
-{
-    if (m_lexerCtrl == nullptr) {
-        // Never shown: the lexer of a file styles its matched lines in this control
-        m_lexerCtrl = new wxStyledTextCtrl(this, wxID_ANY, wxDefaultPosition, wxSize(0, 0));
-        m_lexerCtrl->Hide();
-        m_lexerCtrl->SetUndoCollection(false);
-    }
-    const wxString name = lexer->GetName() + "/" + lexer->GetThemeName();
-    if (name != m_lexerCtrlName) {
-        lexer->Apply(m_lexerCtrl, true);
-        m_lexerCtrlName = name;
-    }
-}
-
-void FindUsageTab::ColourFile(FindUsageFile& file)
-{
-    for (FindUsageEntry* entry : file.entries) {
-        entry->colours.clear();
-    }
-    auto lexer = ColoursAndFontsManager::Get().GetLexerForFile(file.path);
-    if (!lexer) {
-        return;
-    }
-    PrepareLexerCtrl(lexer);
-
-    // The colour of each style of the lexer
-    std::unordered_map<int, wxColour> style_colours;
-
-    // Finds the classes, the functions and the variables of a line, by the rules of the language
-    LineSyntaxStyler styler{lexer->GetKeyWords(0)};
-    styler.SetLanguage(lexer->GetName());
-
-    for (FindUsageEntry* entry : file.entries) {
-        if (entry->text.empty()) {
-            continue;
-        }
-        wxStringSet_t classes;
-        wxStringSet_t functions;
-        wxStringSet_t variables;
-        for (const LineSyntaxStyler::Part& part : styler.Split(entry->text)) {
-            const wxString word = entry->text.Mid(part.start, part.length);
-            switch (part.style) {
-            case LineSyntaxStyler::Style::Class:
-                classes.insert(word);
-                break;
-            case LineSyntaxStyler::Style::Function:
-                functions.insert(word);
-                break;
-            case LineSyntaxStyler::Style::Variable:
-                variables.insert(word);
-                break;
-            default:
-                break;
-            }
-        }
-        ApplySemanticWords(m_lexerCtrl, *lexer, JoinWords(classes), JoinWords(functions), JoinWords(variables));
-
-        // Style the line with the lexer, and keep the colour of each byte
-        m_lexerCtrl->SetText(entry->text);
-        m_lexerCtrl->Colourise(0, -1);
-        const int length = m_lexerCtrl->GetLength();
-        int last_style = wxNOT_FOUND;
-        for (int pos = 0; pos < length; ++pos) {
-            // Ask for the colour only when the style changes, a style keeps its colour
-            const int style = m_lexerCtrl->GetStyleAt(pos);
-            if (style == last_style) {
-                ++entry->colours.back().length;
-                continue;
-            }
-            last_style = style;
-            auto iter = style_colours.find(style);
-            if (iter == style_colours.end()) {
-                iter = style_colours.insert({style, m_lexerCtrl->StyleGetForeground(style)}).first;
-            }
-            if (!entry->colours.empty() && entry->colours.back().colour == iter->second) {
-                ++entry->colours.back().length;
-            } else {
-                entry->colours.push_back({1, iter->second});
-            }
-        }
-    }
-    m_lexerCtrl->ClearAll();
-}
-
-void FindUsageTab::ApplySyntaxStyles()
-{
-    // A style of the view for each colour. A new style has the font and the background of a match
-    std::unordered_map<unsigned long, int> styles;
-    int next_style = kFirstSyntaxStyle;
-    const wxColour background = m_sci->StyleGetBackground(clFindResultsStyler::LEX_FIF_MATCH);
-    const wxFont font = m_sci->StyleGetFont(clFindResultsStyler::LEX_FIF_MATCH);
-    auto style_for = [&](const wxColour& colour) -> int {
-        auto iter = styles.find(colour.GetRGB());
-        if (iter != styles.end()) {
-            return iter->second;
-        }
-        if (next_style > wxSTC_STYLE_MAX) {
-            // no more styles: use the colour of a match
-            return clFindResultsStyler::LEX_FIF_MATCH;
-        }
-        const int style = next_style++;
-        m_sci->StyleSetForeground(style, colour);
-        m_sci->StyleSetBackground(style, background);
-        m_sci->StyleSetFont(style, font);
-        // A click on any part of a matched line opens the match
-        m_sci->StyleSetHotSpot(style, true);
-        styles.insert({colour.GetRGB(), style});
-        return style;
-    };
-
-    // The styler gives the text after the line number of a match one style. Style its parts again. The whole text is
-    // styled by now (see ApplyFilter)
-    for (const auto& [line, entry] : m_matchInfo) {
-        int pos = m_sci->PositionFromLine(line) + Utf8Length(FormatLineNumber(entry->lineNumber));
-        for (const FindUsageColourRun& run : entry->colours) {
-            m_sci->StartStyling(pos);
-            m_sci->SetStyling(run.length, style_for(run.colour));
-            pos += run.length;
-        }
-    }
-    // StartStyling() moved the end of the styled text back: the control would ask the styler to style the text after
-    // it again, from the middle of a line. Mark the whole text as styled
-    m_sci->StartStyling(m_sci->GetLength());
-}
+void FindUsageTab::SetStyles() { m_styler->SetStyles(m_sci); }
 
 void FindUsageTab::FoldResults()
 {
@@ -711,22 +494,16 @@ void FindUsageTab::OnFilter(wxCommandEvent& event)
 
 void FindUsageTab::RestyleView()
 {
-    // The text does not change: the folds, the marker of the current match, the underline of the matches and the
-    // scroll position stay. The styler styles the whole text again (with the same fold levels), then the matched lines
-    // get their syntax colours again: SetStyles() gave the styles of the syntax colours the default colour
+    // The text does not change: the folds, the marker of the current match, the highlight of the matches and the
+    // scroll position stay. The styler styles the whole text again (with the same fold levels)
     m_styler->Reset();
     m_sci->Colourise(0, -1);
-    ApplySyntaxStyles();
 }
 
 void FindUsageTab::OnThemeChanged(wxCommandEvent& e)
 {
     e.Skip();
     SetStyles();
-    // The colours of the matched lines come from the theme: colour them again
-    for (const auto& file : m_files) {
-        ColourFile(*file);
-    }
     RestyleView();
 }
 

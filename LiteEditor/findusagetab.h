@@ -28,7 +28,6 @@
 #include "LSP/LSPEvent.h"
 #include "LSP/basic_types.h"
 #include "clWorkspaceEvent.hpp"
-#include "lexer_configuration.h"
 #include "outputtabwindow.h"
 
 #include <map>
@@ -49,9 +48,6 @@ class FindUsageTab : public OutputTabWindow
     std::map<int, const FindUsageEntry*> m_matchInfo;       // a line of the view -> the match shown on it
     wxSearchCtrl* m_filter = nullptr;
     bool m_hideBuildFolders = true; // hide the results from the build folders (.build-release, ...)
-    // A hidden control: the lexer of a file styles its matched lines in it, so they have the colours of the editor
-    wxStyledTextCtrl* m_lexerCtrl = nullptr;
-    wxString m_lexerCtrlName; // the lexer and the theme of m_lexerCtrl
 
 private:
     void DoAddFileEntries(const wxString& filename, const std::vector<const LSP::Location*>& matches);
@@ -64,12 +60,6 @@ private:
     void FoldResults();
     /// Set the styles of the view: the styles of the "Search" tab
     void SetStyles();
-    /// Give the hidden control `m_lexerCtrl` the lexer `lexer` (it is created the first time)
-    void PrepareLexerCtrl(LexerConf::Ptr_t lexer);
-    /// Find the colours of the matched lines of `file` with the lexer of the file
-    void ColourFile(FindUsageFile& file);
-    /// Give the matched lines their syntax highlight. Called after the view is styled by the find results styler
-    void ApplySyntaxStyles();
     /// Style the text of the view again, without writing it again (after the styles changed)
     void RestyleView();
     /// Open the match shown on `line` of the view

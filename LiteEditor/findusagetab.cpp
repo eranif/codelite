@@ -27,6 +27,7 @@
 
 #include "aui/clAuiToolBarArt.h"
 #include "clFindResultsStyler.h"
+#include "clSFTPManager.hpp"
 #include "clSTCHelper.hpp"
 #include "clStrings.h"
 #include "clWorkspaceManager.h"
@@ -39,6 +40,7 @@
 #include "imanager.h"
 #include "macros.h"
 #include "optionsconfig.h"
+#include "ssh/clSFTPEvent.h"
 
 #include <algorithm>
 #include <wx/filename.h>
@@ -52,20 +54,25 @@
 /// A match: a line of the view
 struct FindUsageEntry {
     const LSP::Location* location = nullptr;
-    int lineNumber = 0;        // the line of the match, starting at 1
-    wxString text;             // the matched line (empty if it could not be read)
-    size_t highlightStart = 0; // the range of `text` to highlight
+    FindUsageFile* file = nullptr; // the file of the match
+    int lineNumber = 0;            // the line of the match, starting at 1
+    wxString text;                 // the matched line (empty until the file is read)
+    size_t highlightStart = 0;     // the range of `text` to highlight
     size_t highlightLength = 0;
-    bool visible = true; // does it pass the filter?
 };
 
 /// A file: a header line of the view, and its matches
 struct FindUsageFile {
+    /// The state of the matched lines. The file is read when it is expanded for the first time
+    enum class Content { NotRead, Reading, Read };
+
     wxString path; // the full path, as given by the language server. It is shown in the view
     // The path that the filter uses: relative to the workspace folder when it is inside it, so the folders above the
     // workspace do not match the filter
     wxString filterPath;
     bool inBuildFolder = false; // is the file in a build folder of the workspace (.build-release, ...)?
+    Content content = Content::NotRead;
+    bool expanded = false; // is the file expanded? Kept when the view is written again
     std::vector<FindUsageEntry*> entries;
 };
 
@@ -123,20 +130,38 @@ bool IsInBuildFolder(const wxString& path)
     return false;
 }
 
-/// The path of a local copy of `path`: `path` itself, or the file downloaded from the remote machine. Empty on error
-wxString GetLocalFile(const wxString& path)
+/// The SSH account of the workspace, or empty if the workspace is not remote
+wxString GetRemoteAccount()
 {
-    if (wxFileName::Exists(path)) {
-        return path;
-    }
-    // not a local file, request for file download
-    clCommandEvent event_download{wxEVT_DOWNLOAD_FILE};
-    event_download.SetFileName(path);
-    clDEBUG() << "Sending event wxEVT_DOWNLOAD_FILE" << endl;
-    if (!EventNotifier::Get()->ProcessEvent(event_download)) {
+    if (!clWorkspaceManager::Get().IsWorkspaceOpened() || !clWorkspaceManager::Get().GetWorkspace()->IsRemote()) {
         return wxEmptyString;
     }
-    return event_download.GetFileName();
+    return clWorkspaceManager::Get().GetWorkspace()->GetSshAccount();
+}
+
+/// The lines of `content`, without their end of line characters
+wxArrayString SplitLines(const wxString& content)
+{
+    wxArrayString lines = ::wxStringTokenize(content, "\n", wxTOKEN_RET_EMPTY_ALL);
+    for (wxString& line : lines) {
+        if (line.EndsWith("\r")) {
+            line.RemoveLast();
+        }
+    }
+    return lines;
+}
+
+/// Read the lines of a local file
+bool ReadLocalLines(const wxString& path, wxArrayString& lines)
+{
+    wxTextFile text_buffer;
+    if (!wxFileName::Exists(path) || !text_buffer.Open(path)) {
+        return false;
+    }
+    for (size_t i = 0; i < text_buffer.GetLineCount(); ++i) {
+        lines.Add(text_buffer.GetLine(i));
+    }
+    return true;
 }
 
 /// The length of `text` in the control: the positions of wxStyledTextCtrl are in bytes of UTF-8
@@ -152,6 +177,10 @@ FindUsageTab::FindUsageTab(wxWindow* parent)
     m_sci->SetScrollWidthTracking(false);
     SetStyles();
     m_sci->Bind(wxEVT_STC_STYLENEEDED, &FindUsageTab::OnStyleNeeded, this);
+
+    // The answers to the requests to read the remote files
+    Bind(wxEVT_SFTP_FILE_READ, &FindUsageTab::OnRemoteFileRead, this);
+    Bind(wxEVT_SFTP_FILE_READ_ERROR, &FindUsageTab::OnRemoteFileReadError, this);
 
     // The results cannot be repeated, and the view always shows its first line when it is filled
     m_auiTb->DeleteTool(XRCID("repeat_output"));
@@ -182,10 +211,9 @@ FindUsageTab::FindUsageTab(wxWindow* parent)
         XRCID(kToolHideBuildFolders));
     Bind(wxEVT_UPDATE_UI, &FindUsageTab::OnHoldOpenUpdateUI, this, XRCID("hold_pane_open"));
 
-    // The filter, between the toolbar and the results: a match is shown when its file or its matched line contains the
-    // text
+    // The filter, between the toolbar and the results: a file is shown when its path contains the text
     m_filter = new wxSearchCtrl(this, wxID_ANY);
-    m_filter->SetHint(_("Filter results. Prefix a string with a minus sign (-) to exclude matches."));
+    m_filter->SetHint(_("Filter by file path. Prefix a string with a minus sign (-) to exclude files."));
     m_filter->ShowCancelButton(true);
     m_filter->Bind(wxEVT_SEARCH, &FindUsageTab::OnFilter, this);
     m_filter->Bind(wxEVT_SEARCH_CANCEL, [this](wxCommandEvent& event) {
@@ -214,8 +242,9 @@ FindUsageTab::~FindUsageTab()
 
 void FindUsageTab::ClearView()
 {
-    // The lines point to the entries: forget them first
+    // The lines point to the entries and the files: forget them first
     m_matchInfo.clear();
+    m_fileLines.clear();
     m_styler->Reset();
     OutputTabWindow::Clear();
 }
@@ -242,6 +271,10 @@ void FindUsageTab::InitialiseView(const std::vector<LSP::Location>& locations)
     Clear();
     SetStyles();
 
+    // For a remote workspace the button only collapses, see OnCollapseAll()
+    m_auiTb->SetToolShortHelp(
+        XRCID("collapse_all"), GetRemoteAccount().empty() ? _("Fold All Results") : _("Collapse All"));
+
     m_locations = locations;
     // sort by file / location
     std::map<wxString, std::vector<const LSP::Location*>> sorted_entries;
@@ -249,8 +282,6 @@ void FindUsageTab::InitialiseView(const std::vector<LSP::Location>& locations)
         sorted_entries[location.GetPath()].push_back(&location);
     }
 
-    // The lines are read now: the filter needs them
-    wxBusyCursor bc;
     for (const auto& [filename, file_matches] : sorted_entries) {
         DoAddFileEntries(filename, file_matches);
     }
@@ -258,55 +289,138 @@ void FindUsageTab::InitialiseView(const std::vector<LSP::Location>& locations)
     // A new search: show all its results
     m_filter->ChangeValue(wxEmptyString);
     ApplyFilter();
-    if (!EditorConfigST::Get()->GetOptions()->GetDontAutoFoldResults()) {
-        FoldResults();
-    }
 }
 
 void FindUsageTab::DoAddFileEntries(const wxString& filename, const std::vector<const LSP::Location*>& matches)
 {
-    // The file is shown with its full path, from the language server: a remote file is read from a local copy. The
-    // build folders are looked for in the path relative to the workspace, so the folders above the workspace do not
-    // count
+    // The file is shown with its full path, from the language server. The build folders are looked for in the path
+    // relative to the workspace, so the folders above the workspace do not count. The file is not read here, see
+    // LoadFile()
     auto file = std::make_unique<FindUsageFile>();
     file->path = filename;
     file->filterPath = MakeRelativeToWorkspace(filename);
     file->inBuildFolder = IsInBuildFolder(file->filterPath);
 
-    wxTextFile text_buffer;
-    const wxString local_file = GetLocalFile(filename);
-    if (local_file.empty() || !text_buffer.Open(local_file)) {
-        clWARNING() << "Find Usage: failed to read file:" << filename << endl;
-    }
-
     for (const LSP::Location* location : matches) {
         auto entry = std::make_unique<FindUsageEntry>();
         entry->location = location;
+        entry->file = file.get();
         // The numbers of the lines of the locations start at 0
         entry->lineNumber = static_cast<int>(location->GetRange().GetStart().GetLine()) + 1;
-
-        // in case this was a remote file, open the local copy
-        if (!local_file.empty()) {
-            const_cast<LSP::Location*>(location)->SetPath(local_file);
-        }
-
-        const auto& start = location->GetRange().GetStart();
-        const auto& end = location->GetRange().GetEnd();
-        const size_t line_number = start.GetLine();
-        if (text_buffer.IsOpened() && line_number < text_buffer.GetLineCount()) {
-            entry->text = text_buffer.GetLine(line_number);
-            // a match that spans several lines is not highlighted
-            const bool single_line = start.GetLine() == end.GetLine() && end.GetCharacter() >= start.GetCharacter();
-            if (single_line && static_cast<size_t>(start.GetCharacter()) < entry->text.length()) {
-                entry->highlightStart = start.GetCharacter();
-                entry->highlightLength = std::min<size_t>(
-                    end.GetCharacter() - start.GetCharacter(), entry->text.length() - entry->highlightStart);
-            }
-        }
         file->entries.push_back(entry.get());
         m_entries.push_back(std::move(entry));
     }
     m_files.push_back(std::move(file));
+}
+
+void FindUsageTab::LoadExpandedFiles()
+{
+    for (const auto& [line, file] : m_fileLines) {
+        if (file->content == FindUsageFile::Content::NotRead && m_sci->GetFoldExpanded(line)) {
+            LoadFile(*file);
+        }
+    }
+}
+
+void FindUsageTab::LoadFile(FindUsageFile& file)
+{
+#if USE_SFTP
+    const wxString account = GetRemoteAccount();
+    if (!account.empty()) {
+        // Read in the background, without opening the file: see OnRemoteFileRead
+        file.content = FindUsageFile::Content::Reading;
+        UpdateFileLines(file, _("Loading..."));
+        clSFTPManager::Get().AsyncReadFile(file.path, account, this);
+        return;
+    }
+#endif
+    wxArrayString lines;
+    if (!ReadLocalLines(file.path, lines)) {
+        clWARNING() << "Find Usage: failed to read file:" << file.path << endl;
+        UpdateFileLines(file, _("Failed to read the file"));
+        return;
+    }
+    SetFileContent(file, lines);
+}
+
+void FindUsageTab::SetFileContent(FindUsageFile& file, const wxArrayString& lines)
+{
+    for (FindUsageEntry* entry : file.entries) {
+        const auto& start = entry->location->GetRange().GetStart();
+        const auto& end = entry->location->GetRange().GetEnd();
+        const size_t line_number = start.GetLine();
+        if (line_number >= lines.size()) {
+            continue;
+        }
+        entry->text = lines[line_number];
+        // a match that spans several lines is not highlighted
+        const bool single_line = start.GetLine() == end.GetLine() && end.GetCharacter() >= start.GetCharacter();
+        if (single_line && static_cast<size_t>(start.GetCharacter()) < entry->text.length()) {
+            entry->highlightStart = start.GetCharacter();
+            entry->highlightLength = std::min<size_t>(
+                end.GetCharacter() - start.GetCharacter(), entry->text.length() - entry->highlightStart);
+        }
+    }
+    file.content = FindUsageFile::Content::Read;
+    UpdateFileLines(file);
+}
+
+void FindUsageTab::UpdateFileLines(const FindUsageFile& file, const wxString& message)
+{
+    m_sci->SetReadOnly(false);
+    for (const auto& [line, entry] : m_matchInfo) {
+        if (entry->file != &file) {
+            continue;
+        }
+        m_sci->SetTargetStart(m_sci->PositionFromLine(line));
+        m_sci->SetTargetEnd(m_sci->GetLineEndPosition(line));
+        m_sci->ReplaceTarget(FormatLineNumber(entry->lineNumber) + (message.empty() ? entry->text : message));
+        if (message.empty()) {
+            HighlightMatch(line, *entry);
+        }
+    }
+    m_sci->SetReadOnly(true);
+    RestyleView();
+    clSTCHelper::UpdateScrollbarWidth(m_sci);
+}
+
+void FindUsageTab::HighlightMatch(int line, const FindUsageEntry& entry)
+{
+    if (entry.highlightLength == 0) {
+        return;
+    }
+    const wxString prefix = FormatLineNumber(entry.lineNumber) + entry.text.Left(entry.highlightStart);
+    const int start = m_sci->PositionFromLine(line) + Utf8Length(prefix);
+    m_sci->SetIndicatorCurrent(kMatchIndicator);
+    m_sci->IndicatorFillRange(start, Utf8Length(entry.text.Mid(entry.highlightStart, entry.highlightLength)));
+}
+
+FindUsageFile* FindUsageTab::FindReadingFile(const wxString& path) const
+{
+    for (const auto& file : m_files) {
+        if (file->content == FindUsageFile::Content::Reading && file->path == path) {
+            return file.get();
+        }
+    }
+    return nullptr;
+}
+
+void FindUsageTab::OnRemoteFileRead(clSFTPEvent& event)
+{
+    // The results may be gone, or replaced, by now
+    if (FindUsageFile* file = FindReadingFile(event.GetRemoteFile())) {
+        SetFileContent(*file, SplitLines(event.GetContent()));
+    }
+}
+
+void FindUsageTab::OnRemoteFileReadError(clSFTPEvent& event)
+{
+    if (FindUsageFile* file = FindReadingFile(event.GetRemoteFile())) {
+        clWARNING() << "Find Usage: failed to read file:" << file->path << "." << event.GetString() << endl;
+        // Read it again the next time that it is expanded
+        file->content = FindUsageFile::Content::NotRead;
+        UpdateFileLines(*file, _("Failed to read the file"));
+    }
 }
 
 void FindUsageTab::ApplyFilter()
@@ -320,6 +434,9 @@ void FindUsageTab::ApplyFilter()
     }
 
     wxWindowUpdateLocker locker{m_sci};
+    for (const auto& [file_line, file] : m_fileLines) {
+        file->expanded = m_sci->GetFoldExpanded(file_line);
+    }
     ClearView();
 
     // The first line is the summary, the files and their matches follow. The files are separated by an empty line
@@ -328,15 +445,9 @@ void FindUsageTab::ApplyFilter()
     size_t shownMatches = 0;
     size_t shownFiles = 0;
     for (const auto& file : m_files) {
-        const wxString fileLower = file->filterPath.Lower();
         const bool hidden_folder = m_hideBuildFolders && file->inBuildFolder;
-        bool any_visible = false;
-        for (FindUsageEntry* entry : file->entries) {
-            const bool matches = fileLower.Contains(filter) || entry->text.Lower().Contains(filter);
-            entry->visible = !hidden_folder && (!hasFilter || matches != isExcludePattern);
-            any_visible = any_visible || entry->visible;
-        }
-        if (!any_visible) {
+        const bool filtered_out = hasFilter && file->filterPath.Lower().Contains(filter) == isExcludePattern;
+        if (hidden_folder || filtered_out) {
             continue;
         }
 
@@ -344,14 +455,13 @@ void FindUsageTab::ApplyFilter()
             text << "\n";
             ++line;
         }
+        m_fileLines.insert({line, file.get()});
         text << file->path << "\n";
         ++line;
         ++shownFiles;
         for (const FindUsageEntry* entry : file->entries) {
-            if (!entry->visible) {
-                continue;
-            }
-            text << FormatLineNumber(entry->lineNumber) << entry->text << "\n";
+            const bool reading = file->content == FindUsageFile::Content::Reading;
+            text << FormatLineNumber(entry->lineNumber) << (reading ? _("Loading...") : entry->text) << "\n";
             m_matchInfo.insert({line, entry});
             ++line;
             ++shownMatches;
@@ -379,42 +489,23 @@ void FindUsageTab::ApplyFilter()
     m_sci->SetReadOnly(true);
 
     // Highlight the matched text of each line
-    m_sci->SetIndicatorCurrent(kMatchIndicator);
     for (const auto& [match_line, entry] : m_matchInfo) {
-        if (entry->highlightLength == 0) {
-            continue;
-        }
-        const wxString prefix = FormatLineNumber(entry->lineNumber) + entry->text.Left(entry->highlightStart);
-        const int start = m_sci->PositionFromLine(match_line) + Utf8Length(prefix);
-        m_sci->IndicatorFillRange(start, Utf8Length(entry->text.Mid(entry->highlightStart, entry->highlightLength)));
+        HighlightMatch(match_line, *entry);
     }
 
     // The fold levels are set by the styler: style the whole text now, so the files can be folded at once
     m_sci->Colourise(0, -1);
+    for (const auto& [file_line, file] : m_fileLines) {
+        if (!file->expanded && m_sci->GetFoldExpanded(file_line)) {
+            m_sci->ToggleFold(file_line);
+        }
+    }
+    LoadExpandedFiles();
     m_sci->SetFirstVisibleLine(0);
     clSTCHelper::UpdateScrollbarWidth(m_sci);
 }
 
 void FindUsageTab::SetStyles() { m_styler->SetStyles(m_sci); }
-
-void FindUsageTab::FoldResults()
-{
-    // A file is a fold header with the level 2 (see clFindResultsStyler)
-    bool first = true;
-    for (int line = 0; line < m_sci->GetLineCount(); ++line) {
-        const int level = m_sci->GetFoldLevel(line);
-        if (!(level & wxSTC_FOLDLEVELHEADERFLAG) || (level & wxSTC_FOLDLEVELNUMBERMASK) != 2) {
-            continue;
-        }
-        if (first) {
-            first = false;
-            continue;
-        }
-        if (m_sci->GetFoldExpanded(line)) {
-            m_sci->ToggleFold(line);
-        }
-    }
-}
 
 void FindUsageTab::OnStyleNeeded(wxStyledTextEvent& e) { m_styler->StyleText(m_sci, e, false); }
 
@@ -427,8 +518,32 @@ void FindUsageTab::OnMouseDClick(wxStyledTextEvent& e)
     const int toggleLine = m_styler->TestToggle(m_sci, e);
     if (toggleLine != wxNOT_FOUND) {
         m_sci->ToggleFold(toggleLine);
+        CallAfter(&FindUsageTab::LoadExpandedFiles);
     } else {
         OpenMatch(clickedLine);
+    }
+}
+
+void FindUsageTab::OnMarginClick(wxStyledTextEvent& e)
+{
+    OutputTabWindow::OnMarginClick(e);
+    CallAfter(&FindUsageTab::LoadExpandedFiles);
+}
+
+void FindUsageTab::OnCollapseAll(wxCommandEvent& e)
+{
+    if (GetRemoteAccount().empty()) {
+        // This expands all the files when they are all collapsed
+        OutputTabWindow::OnCollapseAll(e);
+        LoadExpandedFiles();
+        return;
+    }
+
+    // A remote workspace: only collapse, expanding all the files would read all of them
+    for (const auto& [line, file] : m_fileLines) {
+        if (m_sci->GetFoldExpanded(line)) {
+            m_sci->ToggleFold(line);
+        }
     }
 }
 
@@ -445,9 +560,25 @@ void FindUsageTab::OpenMatch(int line)
     m_sci->MarkerAdd(line, kCurrentMatchMarker);
     m_sci->EnsureVisible(line);
 
+    auto range = entry->location->GetRange();
+#if USE_SFTP
+    const wxString account = GetRemoteAccount();
+    if (!account.empty()) {
+        CallAfter([path = entry->location->GetPath(), account, range]() {
+            IEditor* editor = clSFTPManager::Get().OpenFile(path, account);
+            if (editor == nullptr) {
+                ::wxMessageBox(_("Failed to open file: ") + path, "CodeLite", wxOK | wxOK_DEFAULT | wxICON_ERROR);
+                return;
+            }
+            editor->GetCtrl()->ClearSelections();
+            editor->SelectRangeAfter(range);
+        });
+        return;
+    }
+#endif
+
     // prepare the "after-file-is-loaded" callback
     const wxFileName fn(entry->location->GetPath());
-    auto range = entry->location->GetRange();
     auto callback = [=](IEditor* editor) {
         editor->GetCtrl()->ClearSelections();
         editor->SelectRangeAfter(range);

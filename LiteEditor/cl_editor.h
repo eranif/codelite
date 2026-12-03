@@ -578,6 +578,7 @@ public:
 
     bool SelectRangeAfter(const LSP::Range& range) override;
     void SelectRange(const LSP::Range& range) override;
+    void ApplyTextEdits(const std::vector<LSP::TextEdit>& edits) override;
     bool SelectLocation(const LSP::Location& range) override;
     bool FindAndSelect(const wxString& pattern, const wxString& name);
     void FindAndSelectV(const wxString& pattern,

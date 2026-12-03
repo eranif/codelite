@@ -66,6 +66,11 @@ private:
     std::unordered_map<wxString, TabInfo> m_sessionPendingFiles;
     /// Session restore: the remote path of the tab to select once all the files are open
     wxString m_sessionActiveFile;
+    /// Session restore: the workspace that we open once we are connected to its account
+    wxString m_restoreAccount;
+    wxString m_restoreWorkspace;
+    /// Session restore: our connection request (see clSFTPManager::AsyncAddConnection), 0 if there is none
+    std::optional<uint64_t> m_restoreRequestId{std::nullopt};
 
 public:
     RemotyWorkspace();
@@ -231,6 +236,8 @@ protected:
     wxString GetSessionName() const;
     /// On startup: if the last session is of a remote workspace, open that workspace
     void OnRestoreSession(clCommandEvent& event);
+    void OnRestoreConnected(clSFTPEvent& event);
+    void OnRestoreConnectError(clSFTPEvent& event);
     /// Session: save the remote files that are open in the editors
     void SaveSession();
     void RestoreSession();

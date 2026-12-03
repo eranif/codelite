@@ -27,6 +27,8 @@
 
 #include "cl_command_event.h" // Base class: clCommandEvent
 
+#include <cstdint>
+
 class WXDLLIMPEXP_CL clSFTPEvent : public clCommandEvent
 {
 protected:
@@ -37,6 +39,7 @@ protected:
     int m_selectionStart = wxNOT_FOUND;
     int m_selectionEnd = wxNOT_FOUND;
     wxString m_content;
+    uint64_t m_requestId = 0;
 
 public:
     clSFTPEvent(wxEventType commandType = wxEVT_NULL, int winid = 0);
@@ -60,6 +63,9 @@ public:
     int GetSelectionStart() const { return m_selectionStart; }
     void SetContent(const wxString& content) { this->m_content = content; }
     const wxString& GetContent() const { return m_content; }
+    /// The ID of the request that this event answers, so a receiver can tell its own requests apart
+    void SetRequestId(uint64_t requestId) { this->m_requestId = requestId; }
+    uint64_t GetRequestId() const { return m_requestId; }
 };
 
 using clSFTPEventFunction = void (wxEvtHandler::*)(clSFTPEvent&);
@@ -85,6 +91,15 @@ wxDECLARE_EXPORTED_EVENT(WXDLLIMPEXP_CL, wxEVT_SFTP_FILE_DOWNLOADED, clSFTPEvent
 // Failed to download a remote file (clSFTPManager::AsyncDownload). Fired on the EventNotifier.
 // GetAccount() -> the account, GetRemoteFile() -> the remote file path, GetString() -> the error message
 wxDECLARE_EXPORTED_EVENT(WXDLLIMPEXP_CL, wxEVT_SFTP_FILE_DOWNLOAD_ERROR, clSFTPEvent);
+
+// A connection is ready (clSFTPManager::AsyncAddConnection). Fired on the EventNotifier.
+// GetRequestId() -> the value returned by AsyncAddConnection, GetAccount() -> the account
+wxDECLARE_EXPORTED_EVENT(WXDLLIMPEXP_CL, wxEVT_SFTP_CONNECTED, clSFTPEvent);
+
+// Failed to connect (clSFTPManager::AsyncAddConnection). Fired on the EventNotifier.
+// GetRequestId() -> the value returned by AsyncAddConnection, GetAccount() -> the account,
+// GetString() -> the error message
+wxDECLARE_EXPORTED_EVENT(WXDLLIMPEXP_CL, wxEVT_SFTP_CONNECT_ERROR, clSFTPEvent);
 
 // A remote folder was created (or already exists).
 // GetAccount() -> the account, GetRemoteFile() -> the folder path

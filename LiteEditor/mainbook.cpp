@@ -257,13 +257,13 @@ void MainBook::ConnectEvents()
     EventNotifier::Get()->Bind(wxEVT_SESSION_LOADED, &MainBook::OnSessionLoaded, this);
     Bind(wxEVT_IDLE, &MainBook::OnIdle, this);
     clFileSystemWatcher::Get().Start();
-    clINFO() << "File System Watcher Started" << endl;
+    clDEBUG() << "File System Watcher Started" << endl;
 }
 
 MainBook::~MainBook()
 {
     clFileSystemWatcher::Get().Clear();
-    clINFO() << "File System Watcher Stopped" << endl;
+    clDEBUG() << "File System Watcher Stopped" << endl;
 
     wxDELETE(m_filesModifiedDlg);
     m_book->Unbind(wxEVT_BOOK_PAGE_CLOSING, &MainBook::OnPageClosing, this);

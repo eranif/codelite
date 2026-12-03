@@ -42,9 +42,7 @@
 
 #include <algorithm>
 #include <functional>
-#include <numeric>
 #include <thread>
-#include <utility>
 #include <wx/filename.h>
 #include <wx/menu.h>
 #include <wx/msgdlg.h>
@@ -672,22 +670,9 @@ void CodeFormatter::OnLSPFormatCompleted(LSPEvent& event)
     }
 
     if (!edits.empty()) {
-        // Apply the edits from the end of the file to the start, so an edit does not move the ranges of the edits that
-        // are applied after it. Edits that start at the same position are applied last one first, so they end up in
-        // the order the server sent them
-        std::vector<size_t> order(edits.size());
-        std::iota(order.begin(), order.end(), 0);
-        std::ranges::sort(
-            order, std::greater<>{}, [&edits](size_t a) { return std::pair{edits[a].GetRange().GetStart(), a}; });
-
         wxWindowUpdateLocker window_locker{editor->GetCtrl()->GetParent()};
         clEditorStateLocker locker{editor->GetCtrl()};
-        editor->GetCtrl()->BeginUndoAction();
-        for (size_t index : order) {
-            editor->SelectRange(edits[index].GetRange());
-            editor->ReplaceSelection(edits[index].GetNewText());
-        }
-        editor->GetCtrl()->EndUndoAction();
+        editor->ApplyTextEdits(edits);
         editor->NotifyTextUpdated();
     }
     m_mgr->SetStatusMessage(_("Done"), 0);

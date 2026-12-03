@@ -83,7 +83,10 @@
 #include "wxCodeCompletionBoxManager.h"
 
 #include <algorithm>
+#include <functional>
+#include <numeric>
 #include <optional>
+#include <tuple>
 #include <wx/dataobj.h>
 #include <wx/display.h>
 #include <wx/ffile.h>
@@ -4782,6 +4785,26 @@ bool clEditor::SelectRangeAfter(const LSP::Range& range)
 }
 
 void clEditor::SelectRange(const LSP::Range& range) { DoSelectRange(range, false); }
+
+void clEditor::ApplyTextEdits(const std::vector<LSP::TextEdit>& edits)
+{
+    // Apply the edits from the end of the file to the start, so an edit does not move the ranges of the edits that are
+    // applied after it. At the same start position, a replace goes before an insert, and inserts are applied last one
+    // first, so they end up in the order they were given
+    std::vector<size_t> order(edits.size());
+    std::iota(order.begin(), order.end(), 0);
+    std::ranges::sort(order, std::greater<>{}, [&edits](size_t a) {
+        const auto& range = edits[a].GetRange();
+        return std::tuple{range.GetStart(), range.GetEnd(), a};
+    });
+
+    BeginUndoAction();
+    for (size_t index : order) {
+        SelectRange(edits[index].GetRange());
+        ReplaceSelection(edits[index].GetNewText());
+    }
+    EndUndoAction();
+}
 
 bool clEditor::DoFindAndSelect(const wxString& _pattern, const wxString& what, int start_pos, NavMgr* navmgr)
 {

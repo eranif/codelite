@@ -134,6 +134,8 @@ void RemotyWorkspace::BindEvents()
     EventNotifier::Get()->Bind(wxEVT_SFTP_ASYNC_SAVE_ERROR, &RemotyWorkspace::OnSftpSaveError, this);
     EventNotifier::Get()->Bind(wxEVT_SAVE_SESSION_NEEDED, &RemotyWorkspace::OnSaveSession, this);
     EventNotifier::Get()->Bind(wxEVT_RESTORE_SESSION_NEEDED, &RemotyWorkspace::OnRestoreSession, this);
+    EventNotifier::Get()->Bind(wxEVT_SFTP_CONNECTED, &RemotyWorkspace::OnRestoreConnected, this);
+    EventNotifier::Get()->Bind(wxEVT_SFTP_CONNECT_ERROR, &RemotyWorkspace::OnRestoreConnectError, this);
     EventNotifier::Get()->Bind(wxEVT_SFTP_FILE_DOWNLOADED, &RemotyWorkspace::OnSessionFileDownloaded, this);
     EventNotifier::Get()->Bind(wxEVT_SFTP_FILE_DOWNLOAD_ERROR, &RemotyWorkspace::OnSessionFileDownloadError, this);
     EventNotifier::Get()->Bind(wxEVT_CL_FRAME_TITLE, &RemotyWorkspace::OnFrameTitle, this);
@@ -183,6 +185,8 @@ void RemotyWorkspace::UnbindEvents()
     EventNotifier::Get()->Unbind(wxEVT_SFTP_ASYNC_SAVE_ERROR, &RemotyWorkspace::OnSftpSaveError, this);
     EventNotifier::Get()->Unbind(wxEVT_SAVE_SESSION_NEEDED, &RemotyWorkspace::OnSaveSession, this);
     EventNotifier::Get()->Unbind(wxEVT_RESTORE_SESSION_NEEDED, &RemotyWorkspace::OnRestoreSession, this);
+    EventNotifier::Get()->Unbind(wxEVT_SFTP_CONNECTED, &RemotyWorkspace::OnRestoreConnected, this);
+    EventNotifier::Get()->Unbind(wxEVT_SFTP_CONNECT_ERROR, &RemotyWorkspace::OnRestoreConnectError, this);
     EventNotifier::Get()->Unbind(wxEVT_SFTP_FILE_DOWNLOADED, &RemotyWorkspace::OnSessionFileDownloaded, this);
     EventNotifier::Get()->Unbind(wxEVT_SFTP_FILE_DOWNLOAD_ERROR, &RemotyWorkspace::OnSessionFileDownloadError, this);
 
@@ -1221,10 +1225,47 @@ void RemotyWorkspace::OnRestoreSession(clCommandEvent& event)
         return;
     }
 
-    // Our session: open the workspace (this also restores its files)
+    // Our session. The remote machine may not respond, so connect in the background first. The workspace is opened
+    // (and its files are restored) once we are connected, see OnRestoreConnected()
     event.Skip(false);
-    clDEBUG() << "Remoty: restoring last session, opening remote workspace:" << last_workspace.path << endl;
-    CallAfter(&RemotyWorkspace::OpenWorkspace, last_workspace.path, last_workspace.account);
+    clDEBUG() << "Remoty: restoring last session, connecting for workspace:" << last_workspace.path << endl;
+    m_restoreAccount = last_workspace.account;
+    m_restoreWorkspace = last_workspace.path;
+    clGetManager()->SetStatusMessage(_("Connecting to the remote machine: ") + m_restoreAccount);
+    m_restoreRequestId = clSFTPManager::Get().AsyncAddConnection(m_restoreAccount);
+}
+
+void RemotyWorkspace::OnRestoreConnected(clSFTPEvent& event)
+{
+    if (event.GetRequestId() != m_restoreRequestId) {
+        // Not our request
+        event.Skip();
+        return;
+    }
+    m_restoreRequestId.reset();
+
+    // The user may have opened another workspace while we were connecting
+    if (clWorkspaceManager::Get().IsWorkspaceOpened()) {
+        return;
+    }
+    OpenWorkspace(m_restoreWorkspace, m_restoreAccount);
+}
+
+void RemotyWorkspace::OnRestoreConnectError(clSFTPEvent& event)
+{
+    if (event.GetRequestId() != m_restoreRequestId) {
+        // Not our request
+        event.Skip();
+        return;
+    }
+    m_restoreRequestId.reset();
+
+    clWARNING() << "Remoty: could not restore workspace:" << m_restoreWorkspace << "." << event.GetString() << endl;
+    if (!clWorkspaceManager::Get().IsWorkspaceOpened()) {
+        ::clMessageBox(_("Failed to open the remote workspace: ") + m_restoreWorkspace + "\n" + event.GetString(),
+                       "CodeLite",
+                       wxICON_WARNING | wxCENTER);
+    }
 }
 
 void RemotyWorkspace::SaveSession()

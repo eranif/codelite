@@ -80,6 +80,12 @@ clSSH::~clSSH() { Close(); }
 
 void clSSH::Open(int seconds)
 {
+    CreateSession();
+    Connect(seconds);
+}
+
+void clSSH::CreateSession()
+{
     // Start ssh-agent before we attempt to connect
     // m_sshAgent.reset(new clSSHAgent(m_keyFiles));
 
@@ -134,6 +140,13 @@ void clSSH::Open(int seconds)
     // Use this environment variable to pass a custom SSH key file
     if (::wxGetEnv("SSH_OPTIONS_ADD_IDENTITY", &ssh_options_add_identity)) {
         ssh_options_set(m_session, SSH_OPTIONS_ADD_IDENTITY, ssh_options_add_identity.mb_str(wxConvUTF8).data());
+    }
+}
+
+void clSSH::Connect(int seconds)
+{
+    if (!m_session) {
+        throw clException("Session not opened");
     }
 
     // Connect the session
@@ -276,50 +289,6 @@ bool clSSH::LoginPassword(bool throwExc)
     return false;
 }
 
-bool clSSH::LoginInteractiveKBD(bool throwExc)
-{
-    if (!m_session) {
-        THROW_OR_FALSE("nullptr SSH session");
-    }
-
-    int rc;
-    rc = ssh_userauth_kbdint(m_session, nullptr, nullptr);
-    if (rc == SSH_AUTH_INFO) {
-        while (rc == SSH_AUTH_INFO) {
-            const char *name, *instruction;
-            int nprompts, iprompt;
-            name = ssh_userauth_kbdint_getname(m_session);
-            instruction = ssh_userauth_kbdint_getinstruction(m_session);
-            nprompts = ssh_userauth_kbdint_getnprompts(m_session);
-            wxUnusedVar(name);
-            wxUnusedVar(instruction);
-            for (iprompt = 0; iprompt < nprompts; iprompt++) {
-                const char* prompt;
-                char echo;
-                prompt = ssh_userauth_kbdint_getprompt(m_session, iprompt, &echo);
-                if (echo) {
-                    wxString answer = ::wxGetTextFromUser(prompt, "SSH");
-                    if (answer.IsEmpty()) {
-                        THROW_OR_FALSE(wxString() << "Login error: " << ssh_get_error(m_session));
-                    }
-                    if (ssh_userauth_kbdint_setanswer(m_session, iprompt, answer.mb_str(wxConvUTF8).data()) < 0) {
-                        THROW_OR_FALSE(wxString() << "Login error: " << ssh_get_error(m_session));
-                    }
-                } else {
-                    if (ssh_userauth_kbdint_setanswer(m_session, iprompt, GetPassword().mb_str(wxConvUTF8).data()) <
-                        0) {
-                        THROW_OR_FALSE(wxString() << "Login error: " << ssh_get_error(m_session));
-                    }
-                }
-            }
-            rc = ssh_userauth_kbdint(m_session, nullptr, nullptr);
-        }
-        return true; // success
-    }
-    THROW_OR_FALSE(_("Interactive Keyboard is not enabled for this server"));
-    return false;
-}
-
 #include <functional>
 #include <future>
 
@@ -359,6 +328,53 @@ wxString RunOnMain(std::function<wxString()> callback)
 }
 
 } // namespace
+
+bool clSSH::LoginInteractiveKBD(bool throwExc)
+{
+    if (!m_session) {
+        THROW_OR_FALSE("nullptr SSH session");
+    }
+
+    int rc;
+    rc = ssh_userauth_kbdint(m_session, nullptr, nullptr);
+    if (rc == SSH_AUTH_INFO) {
+        while (rc == SSH_AUTH_INFO) {
+            const char *name, *instruction;
+            int nprompts, iprompt;
+            name = ssh_userauth_kbdint_getname(m_session);
+            instruction = ssh_userauth_kbdint_getinstruction(m_session);
+            nprompts = ssh_userauth_kbdint_getnprompts(m_session);
+            wxUnusedVar(name);
+            wxUnusedVar(instruction);
+            for (iprompt = 0; iprompt < nprompts; iprompt++) {
+                const char* prompt;
+                char echo;
+                prompt = ssh_userauth_kbdint_getprompt(m_session, iprompt, &echo);
+                if (echo) {
+                    // Login() can run in a background thread: show the dialog from the main thread
+                    const wxString message = wxString::FromUTF8(prompt);
+                    wxString answer =
+                        RunOnMain([message]() -> wxString { return ::wxGetTextFromUser(message, "SSH"); });
+                    if (answer.IsEmpty()) {
+                        THROW_OR_FALSE(wxString() << "Login error: " << ssh_get_error(m_session));
+                    }
+                    if (ssh_userauth_kbdint_setanswer(m_session, iprompt, answer.mb_str(wxConvUTF8).data()) < 0) {
+                        THROW_OR_FALSE(wxString() << "Login error: " << ssh_get_error(m_session));
+                    }
+                } else {
+                    if (ssh_userauth_kbdint_setanswer(m_session, iprompt, GetPassword().mb_str(wxConvUTF8).data()) <
+                        0) {
+                        THROW_OR_FALSE(wxString() << "Login error: " << ssh_get_error(m_session));
+                    }
+                }
+            }
+            rc = ssh_userauth_kbdint(m_session, nullptr, nullptr);
+        }
+        return true; // success
+    }
+    THROW_OR_FALSE(_("Interactive Keyboard is not enabled for this server"));
+    return false;
+}
 
 bool clSSH::LoginPublicKey(bool throwExc)
 {

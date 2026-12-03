@@ -101,9 +101,21 @@ public:
     void SendIgnore();
 
     /**
-     * @brief connect to the remote server
+     * @brief connect to the remote server. Same as calling CreateSession() followed by Connect()
      */
     void Open(int seconds = 3);
+
+    /**
+     * @brief create the session and set its options (this reads environment variables). It does not use the network
+     * @throw clException
+     */
+    void CreateSession();
+
+    /**
+     * @brief connect a session that was created by CreateSession(). This call can block
+     * @throw clException
+     */
+    void Connect(int seconds = 3);
 
     /**
      * @brief authenticate the server

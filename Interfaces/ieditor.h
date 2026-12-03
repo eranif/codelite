@@ -417,6 +417,12 @@ public:
     virtual void SelectRange(const LSP::Range& range) = 0;
 
     /**
+     * @brief apply LSP text edits as a single undo step. All the ranges refer to the document as it is before the
+     * call, they must not overlap, and they can be in any order. The file is not saved
+     */
+    virtual void ApplyTextEdits(const std::vector<LSP::TextEdit>& edits) = 0;
+
+    /**
      * @brief select range from a given location
      */
     virtual bool SelectLocation(const LSP::Location& location) = 0;

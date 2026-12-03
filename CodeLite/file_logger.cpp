@@ -182,21 +182,22 @@ wxString FileLogger::Prefix(int verbosity)
     case System:
         prefix << wxT(" SYS]");
         break;
-
     case Error:
         prefix << wxT(" ERR]");
         break;
-
     case Warning:
         prefix << wxT(" WRN]");
         break;
-
     case Dbg:
         prefix << wxT(" DBG]");
         break;
-
     case Trace:
         prefix << wxT(" DVL]");
+        break;
+    case Info:
+        prefix << wxT(" INF]");
+        break;
+    default:
         break;
     }
 

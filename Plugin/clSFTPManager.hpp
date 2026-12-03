@@ -12,7 +12,9 @@
 
 #include <atomic>
 #include <condition_variable>
+#include <cstdint>
 #include <functional>
+#include <memory>
 #include <mutex>
 #include <span>
 #include <thread>
@@ -57,6 +59,16 @@ public:
      * 'replace' is set to true, replace it
      */
     bool AddConnection(const wxString& account_name, bool replace = false);
+
+    /**
+     * @brief like AddConnection(), but the network work runs in a background thread, so the UI is not blocked when
+     * the remote machine does not respond. A server that is not known yet is reported as an error
+     * @param accountName the account name to use
+     * @return a unique request ID (never 0). The events below carry it, see clSFTPEvent::GetRequestId()
+     * @event wxEVT_SFTP_CONNECTED fired on the EventNotifier once the connection is ready
+     * @event wxEVT_SFTP_CONNECT_ERROR fired on the EventNotifier on failure, GetString() is the error message
+     */
+    uint64_t AsyncAddConnection(const wxString& accountName);
 
     /**
      * @brief open remote file in an editor and return a pointer to the editor
@@ -364,6 +376,9 @@ protected:
     void OnSaveCompleted(clCommandEvent& e);
     void OnSaveError(clCommandEvent& e);
     void OnAsyncDownloadDone(clSFTPEvent& e);
+    /// AsyncAddConnection(): called in the main thread when a connection thread is done
+    void OnAsyncConnectDone();
+    void FireConnectEvent(uint64_t requestId, const wxString& accountName, const wxString& error);
     void DoAsyncSaveFile(const wxString& localPath,
                          const wxString& remotePath,
                          const wxString& accountName,
@@ -393,6 +408,12 @@ protected:
     clSFTP::Ptr_t GetConnectionPtr(const wxString& account) const;
     size_t GetAllConnectionsPtr(std::vector<clSFTP::Ptr_t>& connections) const;
     clSFTP::Ptr_t GetConnectionPtrAddIfMissing(const wxString& account);
+
+    /// Data shared with the connection threads of AsyncAddConnection()
+    struct ConnectState;
+    std::shared_ptr<ConnectState> m_connectState;
+    /// The ID of the last AsyncAddConnection() request. Used by the main thread only
+    uint64_t m_lastRequestId = 0;
 };
 
 wxDECLARE_EXPORTED_EVENT(WXDLLIMPEXP_SDK, wxEVT_SFTP_ASYNC_SAVE_COMPLETED, clCommandEvent);

@@ -34,7 +34,6 @@
 #include "assistant/common/magic_enum.hpp"
 
 #include <algorithm>
-#include <numeric>
 #include <thread>
 #include <wx/app.h>
 #include <wx/arrstr.h>
@@ -1737,15 +1736,7 @@ bool ApplyTextEdits(const LSP::WorkspaceEditChange& change, wxString* error)
         return false;
     }
 
-    // Apply the changes
-    editor->GetCtrl()->BeginUndoAction();
-    for (auto iter = change.edits.rbegin(); iter != change.edits.rend(); ++iter) {
-        // apply the changes, in reverse order (to ensure that there is no skewing)
-        const LSP::TextEdit& text_edit = *iter;
-        editor->SelectRange(text_edit.GetRange());
-        editor->ReplaceSelection(text_edit.GetNewText());
-    }
-    editor->GetCtrl()->EndUndoAction();
+    editor->ApplyTextEdits(change.edits);
     editor->Save();
     return true;
 }
@@ -1917,35 +1908,21 @@ void Manager::OnTypeFormatted(LSPEvent& event)
         }
     }
 
-    // Apply the edits from the end of the file to the start, so an edit does not move the ranges of the edits that
-    // are applied after it. Edits that start at the same position are applied last one first, so they end up in the
-    // order the server sent them
-    std::vector<size_t> order(edits.size());
-    std::iota(order.begin(), order.end(), 0);
-    std::ranges::sort(order, [&edits](size_t a, size_t b) {
-        const auto& start_a = edits[a].GetRange().GetStart();
-        const auto& start_b = edits[b].GetRange().GetStart();
-        if (start_a != start_b) {
-            return start_b < start_a;
-        }
-        return b < a;
-    });
-
+    // Use the EOL of the editor, and count the lines that are added above the docblock
     int lines_added_above = 0;
-    ctrl->BeginUndoAction();
-    for (size_t index : order) {
-        const auto& range = edits[index].GetRange();
-        wxString text = edits[index].GetNewText();
+    std::vector<LSP::TextEdit> editor_edits = edits;
+    for (auto& edit : editor_edits) {
+        const auto& range = edit.GetRange();
+        wxString text = edit.GetNewText();
         text.Replace("\r\n", "\n");
         auto lines = ::wxStringTokenize(text, "\n", wxTOKEN_RET_EMPTY_ALL);
         if (block_line.has_value() && range.GetEnd().GetLine() < *block_line) {
             lines_added_above +=
                 static_cast<int>(lines.size()) - 1 - (range.GetEnd().GetLine() - range.GetStart().GetLine());
         }
-        editor->SelectRange(range);
-        editor->ReplaceSelection(StringUtils::clJoinLinesWithEOL(lines, editor->GetEOL()));
+        edit.SetNewText(StringUtils::clJoinLinesWithEOL(lines, editor->GetEOL()));
     }
-    ctrl->EndUndoAction();
+    editor->ApplyTextEdits(editor_edits);
     editor->NotifyTextUpdated();
 
     if (!block_line.has_value()) {

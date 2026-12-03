@@ -41,8 +41,26 @@ wxDEFINE_EVENT(wxEVT_SFTP_ASYNC_EXEC_STDOUT, clCommandEvent);
 wxDEFINE_EVENT(wxEVT_SFTP_ASYNC_EXEC_STDERR, clCommandEvent);
 wxDEFINE_EVENT(wxEVT_SFTP_ASYNC_EXEC_DONE, clCommandEvent);
 
+struct clSFTPManager::ConnectState {
+    struct Result {
+        uint64_t requestId = 0;
+        SSHAccountInfo account;
+        clSSH::Ptr_t ssh;
+        clSFTP::Ptr_t sftp;
+        wxString error;
+    };
+
+    std::mutex mutex;
+    /// nullptr once the manager is released
+    clSFTPManager* manager = nullptr;
+    std::vector<Result> results;
+};
+
 clSFTPManager::clSFTPManager()
 {
+    m_connectState = std::make_shared<ConnectState>();
+    m_connectState->manager = this;
+
     EventNotifier::Get()->Bind(wxEVT_GOING_DOWN, &clSFTPManager::OnGoingDown, this);
     EventNotifier::Get()->Bind(wxEVT_FILE_SAVED, &clSFTPManager::OnFileSaved, this);
     m_eventsConnected = true;
@@ -60,6 +78,10 @@ clSFTPManager::clSFTPManager()
 
 clSFTPManager::~clSFTPManager()
 {
+    {
+        std::lock_guard<std::mutex> lock{m_connectState->mutex};
+        m_connectState->manager = nullptr;
+    }
     StopWorkerThread();
     if (m_eventsConnected) {
         EventNotifier::Get()->Unbind(wxEVT_GOING_DOWN, &clSFTPManager::OnGoingDown, this);
@@ -86,6 +108,11 @@ clSFTPManager& clSFTPManager::Get()
 
 void clSFTPManager::Release()
 {
+    {
+        // From now on, the connection threads must not use us
+        std::lock_guard<std::mutex> lock{m_connectState->mutex};
+        m_connectState->manager = nullptr;
+    }
     StopWorkerThread();
     while (!m_connections.empty()) {
         const auto& conn_info = *(m_connections.begin());
@@ -162,6 +189,107 @@ bool clSFTPManager::AddConnection(const SSHAccountInfo& account, bool replace)
         return false;
     }
     return true;
+}
+
+uint64_t clSFTPManager::AsyncAddConnection(const wxString& accountName)
+{
+    // The events are queued, so the caller gets the ID before it gets the event
+    const uint64_t request_id = ++m_lastRequestId;
+    if (m_connections.count(accountName) > 0) {
+        FireConnectEvent(request_id, accountName, wxEmptyString);
+        return request_id;
+    }
+
+    auto account = SSHAccountInfo::LoadAccount(accountName);
+    if (account.GetAccountName().empty()) {
+        FireConnectEvent(request_id, accountName, _("Could not find the SSH account: ") + accountName);
+        return request_id;
+    }
+
+    // Create the session in the main thread: it creates a timer and reads the environment
+    clSSH::Ptr_t ssh;
+    try {
+        ssh = std::make_shared<clSSH>(
+            account.GetHost(), account.GetUsername(), account.GetPassword(), account.GetKeyFile(), account.GetPort());
+        EnvSetter env;
+        ssh->CreateSession();
+
+    } catch (const clException& e) {
+        clERROR() << "AsyncAddConnection() error:" << e.What() << endl;
+        FireConnectEvent(request_id, accountName, e.What());
+        return request_id;
+    }
+
+    clDEBUG() << "SFTP Manager: connecting (async) to account:" << accountName << endl;
+    std::thread connect_thread([state = m_connectState, request_id, account, ssh = std::move(ssh)]() mutable {
+        clSFTP::Ptr_t sftp;
+        wxString error;
+        try {
+            ssh->Connect();
+            wxString message;
+            if (!ssh->AuthenticateServer(message)) {
+                // We can not prompt the user from this thread
+                error = _("The server is not trusted yet. Open the workspace manually to accept it");
+            } else {
+                ssh->Login();
+                sftp = std::make_shared<clSFTP>(ssh);
+                sftp->Initialize();
+                sftp->SetAccount(account.GetAccountName());
+            }
+        } catch (const clException& e) {
+            error = e.What().empty() ? wxString{_("Failed to connect to the remote machine")} : e.What();
+        } catch (...) {
+            error = _("Failed to connect to the remote machine");
+        }
+
+        // Move the objects to the main thread: they must be destroyed there
+        std::lock_guard lock{state->mutex};
+        state->results.push_back({request_id, account, std::move(ssh), std::move(sftp), error});
+        if (state->manager) {
+            state->manager->CallAfter(&clSFTPManager::OnAsyncConnectDone);
+        }
+    });
+    // Do not wait for this thread: connecting to a machine that does not respond can take a long time
+    connect_thread.detach();
+    return request_id;
+}
+
+void clSFTPManager::OnAsyncConnectDone()
+{
+    std::vector<ConnectState::Result> results;
+    {
+        std::lock_guard<std::mutex> lock{m_connectState->mutex};
+        results.swap(m_connectState->results);
+    }
+
+    for (auto& result : results) {
+        const wxString account_name = result.account.GetAccountName();
+        if (!result.error.empty()) {
+            clERROR() << "Failed to connect to account:" << account_name << "." << result.error << endl;
+            FireConnectEvent(result.requestId, account_name, result.error);
+            continue;
+        }
+
+        // If a connection was added while we were connecting, keep it
+        if (m_connections.count(account_name) == 0) {
+            m_connections.insert({account_name, {result.account, result.sftp}});
+
+            // Notify that a session is established
+            clSFTPEvent event(wxEVT_SFTP_SESSION_OPENED);
+            event.SetAccount(account_name);
+            EventNotifier::Get()->AddPendingEvent(event);
+        }
+        FireConnectEvent(result.requestId, account_name, wxEmptyString);
+    }
+}
+
+void clSFTPManager::FireConnectEvent(uint64_t requestId, const wxString& accountName, const wxString& error)
+{
+    clSFTPEvent event{error.empty() ? wxEVT_SFTP_CONNECTED : wxEVT_SFTP_CONNECT_ERROR};
+    event.SetRequestId(requestId);
+    event.SetAccount(accountName);
+    event.SetString(error);
+    EventNotifier::Get()->AddPendingEvent(event);
 }
 
 std::pair<SSHAccountInfo, clSFTP::Ptr_t> clSFTPManager::GetConnectionPair(const wxString& account) const

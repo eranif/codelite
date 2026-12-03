@@ -22,6 +22,7 @@
 #include <condition_variable>
 #include <functional>
 #include <future>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <thread>
@@ -115,7 +116,7 @@ void clSFTPManager::Release()
     }
     StopWorkerThread();
     while (!m_connections.empty()) {
-        const auto& conn_info = *(m_connections.begin());
+        const auto& conn_info = *m_connections.begin();
         DeleteConnection(conn_info.first, false);
     }
     m_connections.clear();
@@ -161,8 +162,8 @@ bool clSFTPManager::AddConnection(const SSHAccountInfo& account, bool replace)
     }
 
     try {
-        clSSH::Ptr_t ssh(new clSSH(
-            account.GetHost(), account.GetUsername(), account.GetPassword(), account.GetKeyFile(), account.GetPort()));
+        clSSH::Ptr_t ssh = std::make_shared<clSSH>(
+            account.GetHost(), account.GetUsername(), account.GetPassword(), account.GetKeyFile(), account.GetPort());
         EnvSetter env;
         ssh->Open();
         wxString message;

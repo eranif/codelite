@@ -75,7 +75,7 @@ private:
 public:
     RemotyWorkspace();
     RemotyWorkspace(bool dummy);
-    virtual ~RemotyWorkspace();
+    ~RemotyWorkspace() override;
 
     // IWorkspace
     wxString GetActiveProjectName() const override { return wxEmptyString; }

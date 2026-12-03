@@ -106,9 +106,8 @@ wxCodeCompletionBox::wxCodeCompletionBox(wxWindow* parent, wxEvtHandler* eventOb
 
     SetBackgroundColour(colours.GetBorderColour());
     m_mainPanel->SetBackgroundColour(colours.GetBorderColour());
-    m_ccFont = ColoursAndFontsManager::Get().GetFixedFont(true);
+    m_ccFont = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT);
 
-    // m_ccFont.SetPointSize(m_ccFont.GetPointSize() - clGetSize(1, this));
     // The list is a native wxDataViewListCtrl: an icon and a text in one column. It has the colours of the editor
     m_list->SetBackgroundColour(colours.GetBgColour());
     m_list->SetForegroundColour(colours.GetItemTextColour());

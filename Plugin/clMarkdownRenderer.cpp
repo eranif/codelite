@@ -154,7 +154,7 @@ std::optional<HighlightedCode> HighlightCode(wxWindow* parent, const wxString& l
 
 void clMarkdownRenderer::UpdateFont(wxDC& dc, const mdparser::Style& style)
 {
-    // we always use code font, so we don't change it
+    // the font family is already set, only change the size and the style
     wxFont f = dc.GetFont();
     double point_size = f.GetPointSize();
     switch (style.font_size) {
@@ -192,18 +192,10 @@ wxSize clMarkdownRenderer::DoRender(wxWindow* win, wxDC& dc, const wxString& tex
     int xx = left;
     int yy = rect.GetTopLeft().y + Y_MARGIN;
 
-    // prose uses the GUI font, code uses the fixed font
-    wxFont text_font = ColoursAndFontsManager::Get().GetFixedFont(true);
-    wxFont code_font = ColoursAndFontsManager::Get().GetFixedFont(true);
-
-    text_font.SetFractionalPointSize(text_font.GetFractionalPointSize() * 0.8);
-    code_font.SetFractionalPointSize(code_font.GetFractionalPointSize() * 0.8);
-
-    // use the same line height for both fonts, so mixed lines line up
-    dc.SetFont(code_font);
-    int base_line_height = dc.GetTextExtent("Tp").GetHeight();
-    dc.SetFont(text_font);
-    base_line_height = wxMax(base_line_height, dc.GetTextExtent("Tp").GetHeight());
+    // prose and code use the same font: the system GUI font
+    const wxFont font = wxSystemSettings::GetFont(wxSYS_DEFAULT_GUI_FONT);
+    dc.SetFont(font);
+    const int base_line_height = dc.GetTextExtent("Tp").GetHeight();
 
     // clear the area
     wxColour pen_colour = wxSystemSettings::GetColour(wxSYS_COLOUR_3DSHADOW);
@@ -250,7 +242,7 @@ wxSize clMarkdownRenderer::DoRender(wxWindow* win, wxDC& dc, const wxString& tex
         wxColour default_colour = clSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT);
 
         DCFontLocker font_locker(dc);
-        dc.SetFont(code_font);
+        dc.SetFont(font);
         int code_height = dc.GetTextExtent("Tp").GetHeight();
         int row_height = wxMax(base_line_height, code_height);
         // centre the text vertically within the row
@@ -269,7 +261,7 @@ wxSize clMarkdownRenderer::DoRender(wxWindow* win, wxDC& dc, const wxString& tex
 
             xx = left;
             for (const auto& run : runs) {
-                wxFont f = code_font;
+                wxFont f = font;
                 f.SetWeight(run.bold ? wxFONTWEIGHT_BOLD : wxFONTWEIGHT_NORMAL);
                 f.SetStyle(run.italic ? wxFONTSTYLE_ITALIC : wxFONTSTYLE_NORMAL);
                 dc.SetFont(f);
@@ -324,7 +316,7 @@ wxSize clMarkdownRenderer::DoRender(wxWindow* win, wxDC& dc, const wxString& tex
             return;
         }
 
-        dc.SetFont(style.font_family == mdparser::Style::FONTFAMILY_CODE ? code_font : text_font);
+        dc.SetFont(font);
         UpdateFont(dc, style);
         wxSize text_size = dc.GetTextExtent(buffer);
 

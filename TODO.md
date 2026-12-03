@@ -1,14 +1,9 @@
 High:
 -----
 
-- [x] Replace the "Find References" view with `wxDataViewListCtrl` with custom renderer.
-- [x] Implement all function: change to use the native `wxDataViewListCtrl`
-- [x] Remove the TabGroups from CodeLite.
-- [x] While the review-buddy agent is working, the spinner should spin in the agent's tab
-- [x] Find references: include line number if possible.
-- [x] BUG: Markdown renderer, fails to render "task" (empty checkbox) if it is followed by code tags (inline like `code`)
-- [x] BUG: Markdown renderer, renders "checked task" incorrectly (checkbox with "V" inside it) if it is followed by code tags (inline like `code`) - it consumes some of the codetag background
-- [x] Change the way `Find References` gather entries. We should have 2 lists: left will hold the files, while the right will contain the matches.
+- [ ] Re-implement outline dialog (similar to Kennel)
+- [ ] Re-implement open resource dialog (similar to Kennel)
+- [ ] Agent Host: support for codex
 
 Medium:
 -----

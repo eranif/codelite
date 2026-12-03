@@ -161,6 +161,10 @@ protected:
     void OnSaveChanges(wxCommandEvent& event);
     void OnFind(wxCommandEvent& event);
     void OnSaveChangesUI(wxUpdateUIEvent& event);
+    // The main frame "Save File" command (Ctrl-S), received via the EventNotifier
+    void OnSaveFileCommand(wxCommandEvent& event);
+    void OnSaveFileCommandUI(wxUpdateUIEvent& event);
+    bool IsActivePage() const;
     void OnCopyLeftToRight(wxCommandEvent& event);
     void OnCopyRightToLeft(wxCommandEvent& event);
     void OnCopyLeftToRightUI(wxUpdateUIEvent& event);

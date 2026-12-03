@@ -134,6 +134,10 @@ DiffSideBySidePanel::DiffSideBySidePanel(wxWindow* parent)
     GetSizer()->Insert(0, m_toolbar, 0, wxEXPAND);
     GetSizer()->Add(m_findBar, 0, wxEXPAND);
 
+    EventNotifier::Get()->Connect(
+        XRCID("save_file"), wxCommandEventHandler(DiffSideBySidePanel::OnSaveFileCommand), nullptr, this);
+    EventNotifier::Get()->Bind(wxEVT_UPDATE_UI, &DiffSideBySidePanel::OnSaveFileCommandUI, this, XRCID("save_file"));
+
     m_toolbar->Bind(wxEVT_TOOL, &DiffSideBySidePanel::OnRefreshDiff, this, wxID_REFRESH);
     m_toolbar->Bind(wxEVT_UPDATE_UI, &DiffSideBySidePanel::OnRefreshDiffUI, this, wxID_REFRESH);
 
@@ -190,6 +194,10 @@ DiffSideBySidePanel::DiffSideBySidePanel(wxWindow* parent)
 
 DiffSideBySidePanel::~DiffSideBySidePanel()
 {
+    EventNotifier::Get()->Disconnect(
+        XRCID("save_file"), wxCommandEventHandler(DiffSideBySidePanel::OnSaveFileCommand), nullptr, this);
+    EventNotifier::Get()->Unbind(wxEVT_UPDATE_UI, &DiffSideBySidePanel::OnSaveFileCommandUI, this, XRCID("save_file"));
+
     if ((m_flags & kDeleteLeftOnExit)) {
         clRemoveFile(m_textCtrlLeftFile->GetValue());
     }
@@ -795,6 +803,26 @@ void DiffSideBySidePanel::OnSaveChanges(wxCommandEvent& event)
 void DiffSideBySidePanel::OnSaveChangesUI(wxUpdateUIEvent& event)
 {
     event.Enable((m_stcLeft->IsModified() || m_stcRight->IsModified()) && !m_config.IsSingleViewMode());
+}
+
+bool DiffSideBySidePanel::IsActivePage() const { return clGetManager()->GetActivePage() == GetParent(); }
+
+void DiffSideBySidePanel::OnSaveFileCommand(wxCommandEvent& event)
+{
+    if (!IsActivePage() || m_config.IsSingleViewMode()) {
+        event.Skip();
+        return;
+    }
+    OnSaveChanges(event);
+}
+
+void DiffSideBySidePanel::OnSaveFileCommandUI(wxUpdateUIEvent& event)
+{
+    if (!IsActivePage()) {
+        event.Skip();
+        return;
+    }
+    OnSaveChangesUI(event);
 }
 
 bool DiffSideBySidePanel::CanNextDiff()

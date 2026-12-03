@@ -5158,7 +5158,14 @@ void clMainFrame::OnWebSearchSelectionUI(wxUpdateUIEvent& e)
 void clMainFrame::OnFileSaveUI(wxUpdateUIEvent& event)
 {
     const auto editor = GetMainBook()->GetActiveEditor();
-    event.Enable(editor && editor->IsModified());
+    if (editor) {
+        event.Enable(editor->IsModified());
+        return;
+    }
+
+    // Not an editor: let the plugins decide (e.g. the diff view)
+    wxUpdateUIEvent plugins_event(XRCID("save_file"));
+    event.Enable(EventNotifier::Get()->ProcessEvent(plugins_event) && plugins_event.GetEnabled());
 }
 
 void clMainFrame::OnActivateEditor(wxCommandEvent& e)

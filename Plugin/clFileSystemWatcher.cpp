@@ -206,7 +206,7 @@ void clFileSystemWatcher::AddFile(clWatchedFile&& file)
 
     if (!file.IsRemote()) {
         // Local file
-        clDEBUG() << "Add file:" << file.m_filename << "to the watched list" << endl;
+        clTRACE() << "Add file:" << file.m_filename << "to the watched list" << endl;
 
         file.m_fileSize = FileUtils::GetFileSize(file.m_filename);
         file.m_lastModified = FileUtils::GetFileModificationTime(file.m_filename);
@@ -214,7 +214,7 @@ void clFileSystemWatcher::AddFile(clWatchedFile&& file)
         m_files.insert(std::make_pair(file.m_filename, std::move(file)));
     } else {
 #if USE_SFTP
-        clDEBUG() << "Adding remote file:" << file.m_filename << ". Account:" << file.m_remoteAccount << endl;
+        clTRACE() << "Adding remote file:" << file.m_filename << ". Account:" << file.m_remoteAccount << endl;
         // Remote file, read the file initial attributes and add it.
         clSFTPManager::Get().StatFile(
             file.m_filename,

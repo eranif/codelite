@@ -28,6 +28,7 @@
 #include "StackWalker/StackWalker.hpp"
 
 #include <algorithm>
+#include <thread>
 
 #ifdef __WXGTK__
 #include "exelocator.h"
@@ -91,6 +92,7 @@
 #include <DbgHelp.h>
 #include <io.h>
 #include <time.h>
+#include <wx/dir.h>
 #include <wx/msw/registry.h> //registry keys
 
 // Windows Unhandled Exception Filter (Last Exception Block)
@@ -533,6 +535,32 @@ bool CodeLiteApp::Initialize(int& argc, wxChar** argv)
 }
 #endif // __WXGTK__
 
+// Keep only the newest crash dumps in `dir`. The file names contain the date and time
+// (codelite_crash_YYYYMMDD_HHMMSS.dmp), so sorting the names sorts them by age.
+namespace
+{
+// The number of crash dumps (codelite_crash_*.dmp) that are kept in the user data folder
+static constexpr size_t kMaxCrashDumps = 5;
+void DeleteOldCrashDumps(const wxString& dir, size_t keep)
+{
+    wxLogNull NOLOG;
+    wxArrayString dumps;
+    wxDir::GetAllFiles(dir, &dumps, "codelite_crash_*.dmp", wxDIR_FILES);
+    if (dumps.size() <= keep) {
+        return;
+    }
+
+    dumps.Sort();
+    size_t nRemoved{0};
+    for (size_t i = 0; i < dumps.size() - keep; ++i) {
+        wxRemoveFile(dumps[i]);
+        nRemoved++;
+        clDEBUG() << "Removed old crash file:" << dumps[i] << endl;
+    }
+    clDEBUG() << "Successfully deleted" << nRemoved << "crash dump files" << endl;
+}
+} // namespace
+
 bool CodeLiteApp::OnInit()
 {
 #if defined(__WXOSX__)
@@ -762,6 +790,12 @@ bool CodeLiteApp::OnInit()
     }
     FileLogger::OpenLog("codelite.log", log_level);
     clDEBUG() << "Starting codelite..." << endl;
+
+    // Remove the old crash dumps left by earlier runs. Do it in the background, so the startup is not blocked
+    // (the thread is detached: it only deletes files, so it does not matter if it is still running at exit)
+    std::thread([dumpDir = wxStandardPaths::Get().GetUserDataDir()]() {
+        DeleteOldCrashDumps(dumpDir, kMaxCrashDumps);
+    }).detach();
 
     // The log is ready: load the bundled fonts (must be done before the main frame is created)
     LoadBundledFonts();

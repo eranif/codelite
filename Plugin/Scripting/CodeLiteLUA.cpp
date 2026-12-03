@@ -310,7 +310,7 @@ clStatus CodeLiteLUA::LoadScriptString(const wxString& script)
     }
 
     std::string script_content = script.ToStdString(wxConvUTF8);
-    clDEBUG() << "Loading LUA script:\n" << script << endl;
+    clTRACE() << "Loading LUA script:\n" << script << endl;
     if (luaL_loadstring(m_state, script.c_str()) != LUA_OK) {
         return StatusOther(wxString::FromUTF8(lua_tostring(m_state, -1)));
     }

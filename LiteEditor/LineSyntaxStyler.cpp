@@ -19,6 +19,8 @@ LineSyntaxStyler::LineSyntaxStyler(const wxString& keywords)
 void LineSyntaxStyler::SetLanguage(const wxString& lexerName)
 {
     const wxString name = lexerName.Lower();
+    // The "c++" lexer is used for C and C++
+    m_language = name == "c++" ? Language::Cpp : name == "java" ? Language::Java : Language::Other;
     if (name == "python" || name == "script" || name == "cmake" || name == "makefile" || name == "ruby" ||
         name == "yaml" || name == "dockerfile" || name == "properties" || name == "tcl") {
         m_lineComments = {"#"};
@@ -55,8 +57,72 @@ size_t LineSyntaxStyler::CommentAt(const wxString& line, size_t pos, wxString& b
     return 0;
 }
 
+LineSyntaxStyler::Style
+LineSyntaxStyler::WordStyle(const wxString& line, size_t start, size_t end, bool packageLine) const
+{
+    // The text after the word, after the white space
+    const size_t size = line.length();
+    size_t next = end;
+    while (next < size && (line[next] == ' ' || line[next] == '\t')) {
+        ++next;
+    }
+    if (next < size && line[next] == '(') {
+        return Style::Function;
+    }
+
+    const bool scope = line.compare(next, 2, "::") == 0;
+    const bool arrow = line.compare(next, 2, "->") == 0;
+    // A '.' that is a part of "..." (for example a C++ parameter pack) is a '.' too: the word before it is a variable
+    const bool dot = next < size && line[next] == '.';
+
+    switch (m_language) {
+    case Language::Cpp:
+        if (scope) {
+            return Style::Class;
+        }
+        if (dot || arrow) {
+            return Style::Variable;
+        }
+        break;
+    case Language::Java: {
+        const bool upper = wxIsupper(line[start]);
+        if (arrow) {
+            return Style::Variable;
+        }
+        if (dot && packageLine && !upper) {
+            return Style::Default;
+        }
+        if (dot || scope) {
+            return upper ? Style::Class : Style::Variable;
+        }
+        break;
+    }
+    case Language::Other: {
+        // Most languages (Python, JavaScript, Rust, PHP, Go, C#, ...): the classes start with an upper case letter
+        if (scope) {
+            return Style::Class;
+        }
+        if (arrow) {
+            return Style::Variable;
+        }
+        if (dot) {
+            return wxIsupper(line[start]) ? Style::Class : Style::Variable;
+        }
+        break;
+    }
+    }
+    return Style::Default;
+}
+
 std::vector<LineSyntaxStyler::Part> LineSyntaxStyler::Split(const wxString& line) const
 {
+    // Java: the words of an "import" or a "package" line are the parts of a package name
+    bool packageLine = false;
+    if (m_language == Language::Java) {
+        const wxString trimmed = wxString(line).Trim(false);
+        packageLine = trimmed.StartsWith("import ") || trimmed.StartsWith("package ");
+    }
+
     std::vector<Part> parts;
     // Add a part. The parts of the same style next to each other are merged
     auto add = [&parts](size_t start, size_t length, Style style) {
@@ -116,26 +182,14 @@ std::vector<LineSyntaxStyler::Part> LineSyntaxStyler::Split(const wxString& line
             continue;
         }
 
-        // A word: a keyword, a function (followed by '('), a class (followed by "::"), or a plain word
+        // A word: a keyword, a function, a class, a variable (see WordStyle), or a plain word
         if (IsWordStart(ch)) {
             size_t end = pos + 1;
             while (end < size && IsWordChar(line[end])) {
                 ++end;
             }
-            Style style = Style::Default;
-            if (m_keywords.count(line.Mid(pos, end - pos))) {
-                style = Style::Keyword;
-            } else {
-                size_t next = end;
-                while (next < size && (line[next] == ' ' || line[next] == '\t')) {
-                    ++next;
-                }
-                if (next < size && line[next] == '(') {
-                    style = Style::Function;
-                } else if (line.compare(next, 2, "::") == 0) {
-                    style = Style::Class;
-                }
-            }
+            const Style style =
+                m_keywords.count(line.Mid(pos, end - pos)) ? Style::Keyword : WordStyle(line, pos, end, packageLine);
             add(pos, end - pos, style);
             pos = end;
             continue;

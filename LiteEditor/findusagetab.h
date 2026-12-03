@@ -28,68 +28,68 @@
 #include "LSP/LSPEvent.h"
 #include "LSP/basic_types.h"
 #include "clWorkspaceEvent.hpp"
+#include "lexer_configuration.h"
+#include "outputtabwindow.h"
 
+#include <map>
 #include <memory>
 #include <vector>
-#include <wx/aui/auibar.h>
-#include <wx/dataview.h>
-#include <wx/panel.h>
 
-class FindUsageRenderer;
-class FindUsageTextRenderer;
 struct FindUsageEntry;
 struct FindUsageFile;
 class wxSearchCtrl;
-class wxSplitterWindow;
 
-/// The results of "Find References": the files on the left, the matches of the selected file on the right, and a filter
-/// above them
-class FindUsageTab : public wxPanel
+/// The results of "Find References", in the same style as the "Search" tab: a summary line, then each file (a header
+/// that can be folded) with its matches below it. A filter is shown above the results
+class FindUsageTab : public OutputTabWindow
 {
     std::vector<LSP::Location> m_locations;
     std::vector<std::unique_ptr<FindUsageEntry>> m_entries; // all the matches
-    std::vector<std::unique_ptr<FindUsageFile>> m_files; // the files, in the order of the view. They point to m_entries
-    wxAuiToolBar* m_toolbar = nullptr;
-    bool m_hideBuildFolders = true; // hide the results from the build folders (.build-release, ...)
+    std::vector<std::unique_ptr<FindUsageFile>> m_files;    // the files, sorted by path. They point to m_entries
+    std::map<int, const FindUsageEntry*> m_matchInfo;       // a line of the view -> the match shown on it
     wxSearchCtrl* m_filter = nullptr;
-    wxSplitterWindow* m_splitter = nullptr;
-    int m_savedSashPosition = 0;                     // the position that the user chose, in pixels
-    bool m_userMovingSash = false;                   // true while the user drags the sash
-    wxDataViewListCtrl* m_dvFiles = nullptr;         // the files that have a match that passes the filter
-    wxDataViewListCtrl* m_dvMatches = nullptr;       // the matches of the selected file: line | match
-    FindUsageRenderer* m_renderer = nullptr;         // owned by the "Match" column of m_dvMatches
-    FindUsageTextRenderer* m_fileRenderer = nullptr; // owned by the "File" column of m_dvFiles
-    FindUsageTextRenderer* m_lineRenderer = nullptr; // owned by the "Line" column of m_dvMatches
+    bool m_hideBuildFolders = true; // hide the results from the build folders (.build-release, ...)
+    // A hidden control: the lexer of a file styles its matched lines in it, so they have the colours of the editor
+    wxStyledTextCtrl* m_lexerCtrl = nullptr;
+    wxString m_lexerCtrlName; // the lexer and the theme of m_lexerCtrl
 
 private:
     void DoAddFileEntries(const wxString& filename, const std::vector<const LSP::Location*>& matches);
     void InitialiseView(const std::vector<LSP::Location>& locations);
-    /// Show the files that have a match that passes the filter, and the matches of the selected file
+    /// Write the matches that pass the filter to the view
     void ApplyFilter();
-    /// Show the matches of `file` that pass the filter
-    void ShowFileMatches(const FindUsageFile* file);
-    const FindUsageFile* GetSelectedFile() const;
-    void UpdateStyle();
-    /// (Re)create the buttons. Called again when the bitmaps change, to load the icons of the new theme
-    void BuildToolbar();
+    /// Remove the text of the view. The results are kept
+    void ClearView();
+    /// Fold all the files, except the first one
+    void FoldResults();
+    /// Set the styles of the view: the styles of the "Search" tab
+    void SetStyles();
+    /// Give the hidden control `m_lexerCtrl` the lexer `lexer` (it is created the first time)
+    void PrepareLexerCtrl(LexerConf::Ptr_t lexer);
+    /// Find the colours of the matched lines of `file` with the lexer of the file
+    void ColourFile(FindUsageFile& file);
+    /// Give the matched lines their syntax highlight. Called after the view is styled by the find results styler
+    void ApplySyntaxStyles();
+    /// Style the text of the view again, without writing it again (after the styles changed)
+    void RestyleView();
+    /// Open the match shown on `line` of the view
+    void OpenMatch(int line);
 
 public:
-    FindUsageTab(wxWindow* parent);
-    virtual ~FindUsageTab();
+    explicit FindUsageTab(wxWindow* parent);
+    ~FindUsageTab() override;
 
 protected:
-    void Clear();
-    void OnClearAllUI(wxUpdateUIEvent& e);
-    void OnClearAll(wxCommandEvent& e);
+    void Clear() override;
+    void OnClearAll(wxCommandEvent& e) override;
+    void OnClearAllUI(wxUpdateUIEvent& e) override;
+    void OnMouseDClick(wxStyledTextEvent& e) override;
+    void OnThemeChanged(wxCommandEvent& e) override;
+    void OnEditorConfigChanged(wxCommandEvent& e);
+    void OnStyleNeeded(wxStyledTextEvent& e);
+    void OnHoldOpenUpdateUI(wxUpdateUIEvent& e);
     void OnFilter(wxCommandEvent& event);
-    void OnFileSelected(wxDataViewEvent& event);
-    void OnThemeChanged(clCommandEvent& e);
-    void OnBitmapsUpdated(clCommandEvent& e);
     void OnWorkspaceClosed(clWorkspaceEvent& event);
     void OnReferences(LSPEvent& event);
     void OnReferencesInProgress(LSPEvent& event);
-    void OnItemActivated(wxDataViewEvent& event);
-    void DoMatchSelected(const wxDataViewItem& item, wxDataViewEvent& event);
-    void DoMatchSelected(int row, wxDataViewEvent& event) { DoMatchSelected(m_dvMatches->RowToItem(row), event); }
 };
-

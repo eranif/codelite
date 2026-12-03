@@ -540,7 +540,8 @@ bool CodeLiteApp::Initialize(int& argc, wxChar** argv)
 namespace
 {
 // The number of crash dumps (codelite_crash_*.dmp) that are kept in the user data folder
-constexpr size_t kMaxCrashDumps = 5;
+// crash dumps on Windows are large (600MB-1GB)
+constexpr size_t kMaxCrashDumps = 2;
 
 // Keep only the newest crash dumps in `dir`. The file names contain the date and time
 // (codelite_crash_YYYYMMDD_HHMMSS.dmp), so sorting the names sorts them by age.

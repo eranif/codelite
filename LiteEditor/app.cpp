@@ -28,7 +28,9 @@
 #include "StackWalker/StackWalker.hpp"
 
 #include <algorithm>
+#include <filesystem>
 #include <thread>
+#include <vector>
 
 #ifdef __WXGTK__
 #include "exelocator.h"
@@ -92,7 +94,6 @@
 #include <DbgHelp.h>
 #include <io.h>
 #include <time.h>
-#include <wx/dir.h>
 #include <wx/msw/registry.h> //registry keys
 
 // Windows Unhandled Exception Filter (Last Exception Block)
@@ -535,31 +536,46 @@ bool CodeLiteApp::Initialize(int& argc, wxChar** argv)
 }
 #endif // __WXGTK__
 
-// Keep only the newest crash dumps in `dir`. The file names contain the date and time
-// (codelite_crash_YYYYMMDD_HHMMSS.dmp), so sorting the names sorts them by age.
+#ifdef __WXMSW__
 namespace
 {
 // The number of crash dumps (codelite_crash_*.dmp) that are kept in the user data folder
-static constexpr size_t kMaxCrashDumps = 5;
-void DeleteOldCrashDumps(const wxString& dir, size_t keep)
+constexpr size_t kMaxCrashDumps = 5;
+
+// Keep only the newest crash dumps in `dir`. The file names contain the date and time
+// (codelite_crash_YYYYMMDD_HHMMSS.dmp), so sorting the names sorts them by age.
+// It runs in a background thread: it uses no logger and no wx object, and it ignores the errors.
+void DeleteOldCrashDumps(const std::filesystem::path& dir, size_t keep)
 {
-    wxLogNull NOLOG;
-    wxArrayString dumps;
-    wxDir::GetAllFiles(dir, &dumps, "codelite_crash_*.dmp", wxDIR_FILES);
+    LOG_IF_DEBUG { clDEBUG() << "Cleaning up old creash files" << endl; }
+    std::vector<std::filesystem::path> dumps;
+    std::error_code ec;
+    for (std::filesystem::directory_iterator it{dir, ec}, end; !ec && it != end; it.increment(ec)) {
+        std::error_code fileEc;
+        // Compare the wide name: converting it to the narrow code page can throw
+        const std::wstring name = it->path().filename().wstring();
+        if (name.starts_with(L"codelite_crash_") && name.ends_with(L".dmp") && it->is_regular_file(fileEc)) {
+            dumps.push_back(it->path());
+        }
+    }
     if (dumps.size() <= keep) {
         return;
     }
 
-    dumps.Sort();
-    size_t nRemoved{0};
+    size_t count{0};
+    std::sort(dumps.begin(), dumps.end(), [](const auto& a, const auto& b) { return a.filename() < b.filename(); });
     for (size_t i = 0; i < dumps.size() - keep; ++i) {
-        wxRemoveFile(dumps[i]);
-        nRemoved++;
-        clDEBUG() << "Removed old crash file:" << dumps[i] << endl;
+        LOG_IF_DEBUG
+        {
+            clDEBUG() << "Deleting crash file:" << wxString::FromUTF8(dumps[i].filename().string()) << endl;
+        }
+        std::filesystem::remove(dumps[i], ec);
+        ++count;
     }
-    clDEBUG() << "Successfully deleted" << nRemoved << "crash dump files" << endl;
+    clSYSTEM() << "Successfully deleted" << count << "old crash files" << endl;
 }
 } // namespace
+#endif
 
 bool CodeLiteApp::OnInit()
 {
@@ -791,11 +807,18 @@ bool CodeLiteApp::OnInit()
     FileLogger::OpenLog("codelite.log", log_level);
     clDEBUG() << "Starting codelite..." << endl;
 
-    // Remove the old crash dumps left by earlier runs. Do it in the background, so the startup is not blocked
-    // (the thread is detached: it only deletes files, so it does not matter if it is still running at exit)
-    std::thread([dumpDir = wxStandardPaths::Get().GetUserDataDir()]() {
-        DeleteOldCrashDumps(dumpDir, kMaxCrashDumps);
+#ifdef __WXMSW__
+    // Remove the old crash dumps left by earlier runs. Do it in the background, so the startup is not blocked.
+    // The thread is detached: it uses only its own copy of the path, so it is safe if it runs while CodeLite exits.
+    std::thread([dumpDir = std::filesystem::path{wxStandardPaths::Get().GetUserDataDir().ToStdWstring()}]() {
+        // An exception that leaves a detached thread ends the process: catch everything
+        try {
+            DeleteOldCrashDumps(dumpDir, kMaxCrashDumps);
+        } catch (...) {
+            // Intentional: nothing can be reported from this thread at startup
+        }
     }).detach();
+#endif
 
     // The log is ready: load the bundled fonts (must be done before the main frame is created)
     LoadBundledFonts();

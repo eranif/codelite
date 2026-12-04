@@ -537,8 +537,7 @@ wxMenu* CreateTopLevelMenu()
     MENU_SEPARATOR_PTR();
     MENU_ENTRY_PTR(ID_WXIMAGELIST, _("New wxImageList"), wxT("wximglist"));
     MENU_ENTRY_PTR(ID_WXPOPUPWINDOW, _("New wxPopupWindow"), wxT("wxpopupwindow"));
-    MENU_ENTRY_PTR(
-        ID_WXPOPUPTRANSIENTWINDOW, _("New wxPopupTransientWindow"), wxT("wxpopuptransientwindow"));
+    MENU_ENTRY_PTR(ID_WXPOPUPTRANSIENTWINDOW, _("New wxPopupTransientWindow"), wxT("wxpopuptransientwindow"));
 
     // ADD_NEW_CONTROL
     return menu;
@@ -778,9 +777,9 @@ GUICraftMainPanel::GUICraftMainPanel(wxWindow* parent, MainFrame* mainFrame, clT
     wxToolTip::SetDelay(100);
 #endif
 
-    clAuiBook::ApplyTabArt(m_mainBook);
-    clAuiBook::ApplyTabArt(m_notebookCpp);
-    clAuiBook::ApplyTabArt(m_auiBookProperties);
+    clAuiBook::ApplyTabArtSimple(m_mainBook);
+    clAuiBook::ApplyTabArtSimple(m_notebookCpp);
+    clAuiBook::ApplyTabArtSimple(m_auiBookProperties);
 
     wxcSettings::Get().Load();
     wxCrafter::ResourceLoader bmps;
@@ -991,7 +990,6 @@ GUICraftMainPanel::~GUICraftMainPanel()
     DoDismissFindBar();
 
     wxDELETE(m_clipboardItem);
-
 
     EventNotifier::Get()->Disconnect(
         wxEVT_PROPERTIES_MODIFIED, wxCommandEventHandler(GUICraftMainPanel::OnPropertyChanged), nullptr, this);
@@ -1399,9 +1397,10 @@ void GUICraftMainPanel::OnNewControl(wxCommandEvent& e)
     GUICraftItemData* data = GetSelItemData();
     int imgId = Allocator::Instance()->GetImageId(e.GetId());
 
-    bool isTopLevel = (e.GetId() == ID_WXDIALOG || e.GetId() == ID_WXFRAME || e.GetId() == ID_WXWIZARD ||
-                       e.GetId() == ID_WXPANEL_TOPLEVEL || e.GetId() == ID_WXPOPUPWINDOW || e.GetId() == ID_WXPOPUPTRANSIENTWINDOW ||
-                       e.GetId() == ID_WXIMAGELIST || e.GetId() == ID_WXAUITOOLBARTOPLEVEL);
+    bool isTopLevel =
+        (e.GetId() == ID_WXDIALOG || e.GetId() == ID_WXFRAME || e.GetId() == ID_WXWIZARD ||
+         e.GetId() == ID_WXPANEL_TOPLEVEL || e.GetId() == ID_WXPOPUPWINDOW || e.GetId() == ID_WXPOPUPTRANSIENTWINDOW ||
+         e.GetId() == ID_WXIMAGELIST || e.GetId() == ID_WXAUITOOLBARTOPLEVEL);
     if (isTopLevel) {
         // Use the Wizard instead of adding the form directly
         m_mainFrame->OpenNewFormWizard(e.GetId());

@@ -245,7 +245,7 @@ ToolBoxPanel::ToolBoxPanel(wxWindow* parent, GUICraftMainPanel* mainView)
     // The tabs are not closable or movable
     m_notebook =
         new wxAuiNotebook(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxAUI_NB_TOP | wxAUI_NB_SCROLL_BUTTONS);
-    clAuiBook::ApplyTabArt(m_notebook);
+    clAuiBook::ApplyTabArtSimple(m_notebook);
     GetSizer()->Add(m_notebook, 1, wxALL | wxEXPAND, FromDIP(3));
 
     const wxCrafter::ResourceLoader bitmaps;
@@ -296,7 +296,7 @@ ToolBoxPanel::~ToolBoxPanel()
 void ToolBoxPanel::OnEditorColoursUpdated(clCommandEvent& event)
 {
     event.Skip();
-    clAuiBook::ApplyTabArt(m_notebook);
+    clAuiBook::ApplyTabArtSimple(m_notebook);
     m_notebook->Refresh();
 }
 

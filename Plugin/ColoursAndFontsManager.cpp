@@ -183,6 +183,13 @@ const std::vector<wxString> CMAKE_KEYWORDS = {
 };
 
 wxString DEFAULT_THEME = "Atom One-Dark";
+
+namespace
+{
+const wxString kDefaultDarkTheme = "Atom One-Dark";
+const wxString kDefaultLightTheme = "Atom One Light";
+} // namespace
+
 void AddLexerKeywords(LexerConf::Ptr_t lexer, int setIndex, const std::vector<wxString>& words)
 {
     wxString curwords = lexer->GetKeyWords(setIndex);
@@ -303,6 +310,11 @@ wxArrayString ColoursAndFontsManager::GetAvailableThemesForLexer(const wxString&
     // sort the list
     themes.Sort();
     return themes;
+}
+
+LexerConf::Ptr_t ColoursAndFontsManager::GetDefaultThemeForLexer(const wxString& lexerName, bool forDark) const
+{
+    return GetLexer(lexerName, forDark ? kDefaultDarkTheme : kDefaultLightTheme);
 }
 
 LexerConf::Ptr_t ColoursAndFontsManager::GetLexer(const wxString& lexerName, const wxString& theme) const

@@ -11,7 +11,7 @@ EventsEditorPane::EventsEditorPane(wxWindow* parent, wxcWidget* control)
     : EventsEditorPaneBase(parent)
     , m_control(control)
 {
-    clAuiBook::ApplyTabArt(m_auiBookEvents);
+    clAuiBook::ApplyTabArtSimple(m_auiBookEvents);
     DoInitialize();
     EventNotifier::Get()->Connect(
         wxEVT_TREE_ITEM_SELECTED, wxCommandEventHandler(EventsEditorPane::OnWidgetSelected), nullptr, this);

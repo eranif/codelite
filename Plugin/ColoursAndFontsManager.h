@@ -47,48 +47,6 @@ wxDECLARE_EXPORTED_EVENT(WXDLLIMPEXP_SDK, wxEVT_UPGRADE_LEXERS_PROGRESS, clComma
 
 class WXDLLIMPEXP_SDK ColoursAndFontsManager : public wxEvtHandler
 {
-    using Vec_t = std::vector<LexerConf::Ptr_t>;
-    using Map_t = std::unordered_map<wxString, ColoursAndFontsManager::Vec_t>;
-
-protected:
-    bool m_initialized = false;
-    /// Map lexers by name (c++, rust, etc)
-    ColoursAndFontsManager::Map_t m_lexersMap;
-    /// List of all lexers available
-    ColoursAndFontsManager::Vec_t m_allLexers;
-    wxString m_globalTheme;
-    LexerConf::Ptr_t m_defaultLexer;
-    int m_lexersVersion = wxNOT_FOUND;
-    wxFont m_globalFont;
-
-private:
-    ColoursAndFontsManager();
-    ~ColoursAndFontsManager() override;
-
-    LexerConf::Ptr_t DoAddLexer(JSONItem json);
-    void Clear();
-    wxFileName GetConfigFile() const;
-    void LoadJSON(const wxFileName& path);
-    /// Add the lexers (language + theme) from `path` that are not loaded yet. The loaded lexers are not changed.
-    /// Return the number of lexers that were added
-    size_t AddMissingLexers(const wxFileName& path);
-    void LoadDb(const wxFileName& path);
-    bool IsBackupRequired() const;
-    void BackupUserOldJsonFileIfNeeded();
-
-    /**
-     * @brief load lexers from lexers.json
-     */
-    void LoadLexersFromFile();
-
-    /**
-     * @brief load lexers from lexers.db
-     */
-    void LoadLexersFromJSON();
-
-protected:
-    void OnAdjustTheme(clCommandEvent& event);
-
 public:
     static ColoursAndFontsManager& Get();
 
@@ -171,6 +129,9 @@ public:
      */
     LexerConf::Ptr_t GetLexer(const wxString& lexerName, const wxString& theme = wxEmptyString) const;
 
+    // Return a lexer config for the default theme.
+    LexerConf::Ptr_t GetDefaultThemeForLexer(const wxString& lexerName, bool forDark) const;
+
     /**
      * @brief return an array of themes availabel for a given lexer
      */
@@ -236,4 +197,44 @@ public:
      * @brief return true if the current theme is dark
      */
     bool IsDarkTheme() const;
+
+    using Vec_t = std::vector<LexerConf::Ptr_t>;
+    using Map_t = std::unordered_map<wxString, ColoursAndFontsManager::Vec_t>;
+
+protected:
+    void OnAdjustTheme(clCommandEvent& event);
+    bool m_initialized = false;
+    /// Map lexers by name (c++, rust, etc)
+    ColoursAndFontsManager::Map_t m_lexersMap;
+    /// List of all lexers available
+    ColoursAndFontsManager::Vec_t m_allLexers;
+    wxString m_globalTheme;
+    LexerConf::Ptr_t m_defaultLexer;
+    int m_lexersVersion = wxNOT_FOUND;
+    wxFont m_globalFont;
+
+private:
+    ColoursAndFontsManager();
+    ~ColoursAndFontsManager() override;
+
+    LexerConf::Ptr_t DoAddLexer(JSONItem json);
+    void Clear();
+    wxFileName GetConfigFile() const;
+    void LoadJSON(const wxFileName& path);
+    /// Add the lexers (language + theme) from `path` that are not loaded yet. The loaded lexers are not changed.
+    /// Return the number of lexers that were added
+    size_t AddMissingLexers(const wxFileName& path);
+    void LoadDb(const wxFileName& path);
+    bool IsBackupRequired() const;
+    void BackupUserOldJsonFileIfNeeded();
+
+    /**
+     * @brief load lexers from lexers.json
+     */
+    void LoadLexersFromFile();
+
+    /**
+     * @brief load lexers from lexers.db
+     */
+    void LoadLexersFromJSON();
 };

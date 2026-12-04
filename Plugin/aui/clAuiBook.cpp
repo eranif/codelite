@@ -327,6 +327,33 @@ public:
         return art;
     }
 
+    /// Create an art for `book` with defaults.
+    static clGlyphTabArt* CreateSimple(wxAuiNotebook* book)
+    {
+        bool isDark = wxSystemSettings::GetAppearance().IsDark();
+        auto lexer =
+            ColoursAndFontsManager::Get().GetDefaultThemeForLexer("text", wxSystemSettings::GetAppearance().IsDark());
+        if (lexer == nullptr) {
+            return nullptr;
+        }
+        auto theme = lexer->AsTerminalTheme();
+        wxColour outlineColour = isDark ? theme.bg.ChangeLightness(120) : theme.bg.ChangeLightness(80);
+        auto* art = new clGlyphTabArt(book, theme, outlineColour, false);
+        art->SetOutlineColour(outlineColour);
+
+        // The "Tab height" setting is the space above and below the label of a tab. As clAuiFlatTabArt, every step of
+        // the setting adds 1 DIP at each side. The default setting (Short) gives the default padding of GlyphTabArt: 6
+        // DIPs
+#ifdef __WXGTK__
+        // The default of GlyphTabArt on GTK (10 DIPs) makes the tabs too tall: Short gives 4 DIPs
+        constexpr int kPaddingBase = 2;
+#else
+        constexpr int kPaddingBase = 4;
+#endif
+        art->SetPaddingY(EditorConfigST::Get()->GetOptions()->GetNotebookTabHeight() + kPaddingBase);
+        return art;
+    }
+
     /// The destructor runs inside SetArtProvider() of the notebook (it deletes the previous art), also when the art is
     /// replaced twice in a row: the events are unbound there, so a deleted art never gets an event
     ~clGlyphTabArt() override
@@ -388,6 +415,23 @@ void clAuiBook::ApplyTabArt(wxAuiNotebook* book, const wxColour& outlineColour, 
 {
 #if wxCHECK_VERSION(3, 3, 0)
     if (auto* art = clGlyphTabArt::Create(book, outlineColour, followTheme)) {
+        book->SetArtProvider(art);
+        return;
+    }
+#endif
+
+    wxFont font = clTabRenderer::GetTabFont(false);
+    auto art = new clAuiFlatTabArt();
+    art->SetMeasuringFont(font);
+    art->SetNormalFont(font);
+    art->SetSelectedFont(font);
+    book->SetArtProvider(art);
+}
+
+void clAuiBook::ApplyTabArtSimple(wxAuiNotebook* book)
+{
+#if wxCHECK_VERSION(3, 3, 0)
+    if (auto* art = clGlyphTabArt::CreateSimple(book)) {
         book->SetArtProvider(art);
         return;
     }

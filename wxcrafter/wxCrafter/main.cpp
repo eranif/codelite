@@ -60,13 +60,10 @@ using SetProcessDPIAwareFunc = BOOL(WINAPI*)();
 
 namespace
 {
-void InitLanguage()
+void InitCatalogPaths()
 {
-    if (wxTranslations::Get() == nullptr) {
-        wxTranslations::Set(new wxTranslations{});
-    }
 #if defined(__WXGTK__)
-    // Cater for a --prefix= build. This gets added automatically to the search path for catalogues.
+    // Cater for a --prefix= build. This gets added automatically to the search path for catalogs.
     // So hack in the standard ones too, otherwise wxstd.mo will be missed
     wxFileTranslationsLoader::AddCatalogLookupPathPrefix(wxT("/usr/share/locale"));
     wxFileTranslationsLoader::AddCatalogLookupPathPrefix(wxT("/usr/local/share/locale"));
@@ -75,21 +72,6 @@ void InitLanguage()
     wxFileTranslationsLoader::AddCatalogLookupPathPrefix(clStandardPaths::Get().GetInstallDir() +
                                                          wxT("\\share\\locale"));
 #endif
-    auto& translation = *wxTranslations::Get();
-
-    // Language should be set before to add catalogs
-    const auto language = wxcSettings::Get().GetLanguage();
-    clDEBUG() << "Set language to" << language;
-    translation.SetLanguage(language);
-
-    if (!translation.AddStdCatalog()) {
-        clWARNING() << "Cannot find standard wx catalog";
-    }
-    if (translation.AddCatalog(wxT("codelite"))) {
-        clDEBUG() << "wxCrafter catalog found";
-    } else {
-        clWARNING() << "Cannot find wxCrafter catalog";
-    }
 }
 } // namespace
 
@@ -179,7 +161,8 @@ bool wxcApp::OnInit()
     FileLogger::OpenLog("wxcrafter.log", FileLogger::System);
     clDEBUG() << "wxCrafter started" << endl;
 
-    InitLanguage();
+    InitCatalogPaths();
+    wxcSettings::Get().LoadTranslationsForSelectedLanguage();
 
     // Initialize the colours and font manager
     ColoursAndFontsManager::Get().Load();

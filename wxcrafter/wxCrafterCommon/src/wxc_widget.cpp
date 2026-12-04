@@ -1469,6 +1469,133 @@ wxString wxcWidget::Label() const
     return wxCrafter::UNDERSCORE(label);
 }
 
+wxString wxcWidget::DoGenereateTranslationCode() const
+{
+    if (!IsTopWindow() && !KeepAsClassMember()) {
+        return {};
+    }
+
+    wxString code;
+    const wxString name = IsTopWindow() ? "this" : GetName();
+
+    switch (GetType()) {
+    case ID_WXFRAME:
+    case ID_WXDIALOG:
+    case ID_WXWIZARD:
+        code << name << "->SetTitle(" << wxCrafter::UNDERSCORE(PropertyString(PROP_TITLE)) << ");\n";
+        break;
+    case ID_WXBUTTON:
+    case ID_WXSTATICTEXT:
+    case ID_WXCHECKBOX:
+    case ID_WXRADIOBOX:
+    case ID_WXRADIOBUTTON:
+    case ID_WXTOGGLEBUTTON:
+    case ID_WXBITMAPTOGGLEBUTTON:
+    case ID_WXHYPERLINK:
+    case ID_WXCOMMANDLINKBUTTON:
+    case ID_WXCOLLAPSIBLEPANE:
+        code << name << "->SetLabel(" << Label() << ");\n";
+        break;
+    case ID_WXSTATICBOXSIZER:
+        code << name << "->GetStaticBox()->SetLabel(" << Label() << ");\n";
+        break;
+    case ID_WXPANEL_NOTEBOOK_PAGE: {
+        const auto* page = static_cast<const NotebookPageWrapper*>(this);
+        const auto* book = page->GetNotebook();
+        if (!book) {
+            break;
+        }
+
+        const wxString bookName = "this->" + book->GetName();
+        if (page->IsTreebookPage() && IsPropertyChecked(PROP_NULL_BOOK_PAGE)) {
+            const int index = page->GetPageIndex();
+            if (index != wxNOT_FOUND) {
+                code << "if (" << index << " < " << bookName << "->GetPageCount() && !" << bookName << "->GetPage("
+                     << index << ")) {\n"
+                     << "    " << bookName << "->SetPageText(" << index << ", " << Label() << ");\n"
+                     << "}\n";
+            }
+        } else {
+            code << "for (size_t i = 0; i < " << bookName << "->GetPageCount(); ++i) {\n"
+                 << "    if (" << bookName << "->GetPage(i) == this->" << name << ") {\n"
+                 << "        " << bookName << "->SetPageText(i, " << Label() << ");\n"
+                 << "        break;\n"
+                 << "    }\n"
+                 << "}\n";
+        }
+        break;
+    }
+    case ID_WXMENU:
+    case ID_WXSUBMENU:
+    case ID_WXMENUITEM: {
+        const auto* parent = GetParent();
+        const auto* ancestor = parent;
+        while (ancestor && (ancestor->GetType() == ID_WXMENU || ancestor->GetType() == ID_WXSUBMENU)) {
+            ancestor = ancestor->GetParent();
+        }
+        if (!parent || (ancestor && ancestor->GetType() == ID_WXTOOLBARITEM)) {
+            break;
+        }
+
+        if (GetType() == ID_WXMENUITEM) {
+            if (WindowID() == "wxID_SEPARATOR" ||
+                wxCrafter::GetToolType(PropertyString(PROP_KIND)) == wxCrafter::TOOL_TYPE_SEPARATOR) {
+                break;
+            }
+
+            wxString label = PropertyString(PROP_LABEL);
+            const wxString accel = PropertyString(PROP_ACCELERATOR).Trim().Trim(false);
+            if (!accel.IsEmpty()) {
+                label << "\\t" << accel;
+            }
+            label.Trim().Trim(false);
+
+            code << name << "->SetItemLabel(" << wxCrafter::UNDERSCORE(label) << ");\n"
+                 << name << "->SetHelp(" << wxCrafter::UNDERSCORE(PropertyString(PROP_HELP)) << ");\n";
+            break;
+        }
+
+        const wxString parentName = parent->GetName();
+        if (parent->GetType() == ID_WXMENUBAR) {
+            code << "for (size_t i = 0; i < " << parentName << "->GetMenuCount(); ++i) {\n"
+                 << "    if (" << parentName << "->GetMenu(i) == " << name << ") {\n"
+                 << "        " << parentName << "->SetMenuLabel(i, "
+                 << wxCrafter::UNDERSCORE(PropertyString(PROP_LABEL)) << ");\n"
+                 << "        break;\n"
+                 << "    }\n"
+                 << "}\n";
+        } else if (parent->GetType() == ID_WXMENU || parent->GetType() == ID_WXSUBMENU) {
+            code << "for (auto* item : " << parentName << "->GetMenuItems()) {\n"
+                 << "    if (item->GetSubMenu() == " << name << ") {\n"
+                 << "        item->SetItemLabel(" << Label() << ");\n"
+                 << "        break;\n"
+                 << "    }\n"
+                 << "}\n";
+        }
+        break;
+    }
+    default:
+        break;
+    }
+
+    if (GetType() == ID_WXCOMMANDLINKBUTTON && !PropertyString(PROP_NOTE).IsEmpty()) {
+        code << name << "->SetNote(" << wxCrafter::UNDERSCORE(PropertyString(PROP_NOTE)) << ");\n";
+    }
+
+    if (GetWidgetType() == TYPE_CONTROL || GetWidgetType() == TYPE_CONTAINER || IsTopWindow()) {
+        wxString tip = PropertyString(PROP_TOOLTIP);
+        tip.Trim().Trim(false);
+        if (!tip.IsEmpty()) {
+            code << name << "->SetToolTip(" << wxCrafter::UNDERSCORE(tip) << ");\n";
+        }
+    }
+
+    if (!code.IsEmpty()) {
+        WrapInIfBlockIfNeeded(code);
+    }
+    return code;
+}
+
 wxString wxcWidget::Size() const
 {
     wxString size = PropertyString(PROP_SIZE);

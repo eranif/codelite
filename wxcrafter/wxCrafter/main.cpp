@@ -1,6 +1,7 @@
 #include "ColoursAndFontsManager.h"
 #include "UI/mainFrame.h"
 #include "UI/wxguicraft_main_view.h"
+#include "clSystemSettings.h"
 #include "cl_standard_paths.h"
 #include "editor_config.h"
 #include "event_notifier.h"
@@ -192,6 +193,8 @@ bool wxcApp::OnInit()
     // Initialize the colours and font manager
     ColoursAndFontsManager::Get().Load();
     ColoursAndFontsManager::Get().RestoreDefaults();
+    // The standalone application has no theme settings: the code editors follow the appearance of the application
+    ColoursAndFontsManager::Get().SetTheme(clSystemSettings::IsDark() ? "Atom One-Dark" : "Atom One Light");
 
     m_mainFrame = new MainFrame(EventNotifier::Get()->TopFrame(), nullptr);
     SetTopWindow(m_mainFrame);

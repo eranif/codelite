@@ -148,11 +148,11 @@ if(WXC_APP AND NOT MINGW)
 
   if(NOT DEBUG_BUILD)
     message(
-      "-- Will install ${CL_SRC_ROOT}/wxcrafter/wxCrafter.desktop to /usr/share/applications"
+      "-- Will install ${CL_SRC_ROOT}/wxcrafter/wxCrafter.desktop to ${CMAKE_INSTALL_PREFIX}/share/applications"
     )
     install(
       FILES "${CL_SRC_ROOT}/wxcrafter/wxCrafter.desktop"
-      DESTINATION /usr/share/applications
+      DESTINATION ${CMAKE_INSTALL_PREFIX}/share/applications
       COMPONENT standalone)
   endif(NOT DEBUG_BUILD)
 
@@ -215,6 +215,8 @@ if(WXC_APP AND NOT MINGW)
     COMPONENT standalone)
 
   set(CPACK_GENERATOR "DEB")
+  # Package only the files of wxCrafter, not the files that the other projects install
+  set(CPACK_COMPONENTS_ALL standalone)
   set(CPACK_PACKAGE_NAME "wxCrafter${GTKNAME}")
   set(CPACK_PACKAGE_VERSION "${CODELITE_VERSION}")
   set(CPACK_DEBIAN_PACKAGE_MAINTAINER "Eran Ifrah <eran@codelite.org>")

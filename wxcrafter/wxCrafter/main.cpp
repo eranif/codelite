@@ -1,6 +1,7 @@
 #include "ColoursAndFontsManager.h"
 #include "UI/mainFrame.h"
 #include "UI/wxguicraft_main_view.h"
+#include "cl_standard_paths.h"
 #include "editor_config.h"
 #include "event_notifier.h"
 #include "file_logger.h"
@@ -151,6 +152,13 @@ bool wxcApp::OnInit()
     }
 
     EditorConfigST::Get()->SetInstallDir(wxFileName(wxStandardPaths::Get().GetExecutablePath()).GetPath());
+
+    // The data files (e.g. the lexers) are installed in <prefix>/share/wxcrafter, and this program in <prefix>/bin
+    wxFileName data_dir(wxStandardPaths::Get().GetExecutablePath());
+    if (data_dir.GetDirCount() > 0 && data_dir.GetDirs().Last().IsSameAs("bin", false)) {
+        data_dir.RemoveLastDir();
+    }
+    clStandardPaths::Get().SetDataDir(data_dir.GetPath() + "\\share\\wxcrafter");
 #endif
     EditorConfigST::Get()->Init("", "2.0.2");
     EditorConfigST::Get()->Load();

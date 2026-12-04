@@ -20,6 +20,8 @@ WITH_OPENGL=0
 WX_VERSION=v3.3.4
 WXCRAFTER_BUILD_DIR_NAME=.build-release-wxcrafter
 WXCRAFTER_BUILD_DIR=${ROOT_DIR}/${WXCRAFTER_BUILD_DIR_NAME}
+# Linux only: the package is built for the /usr prefix, so it needs its own build tree
+WXCRAFTER_PACKAGE_BUILD_DIR=${ROOT_DIR}/${WXCRAFTER_BUILD_DIR_NAME}-package
 
 . ${ROOT_DIR}/scripts/functions.rc
 
@@ -495,6 +497,88 @@ function build_wxCrafter_MSW() {
   INFO ""
 }
 
+# Builds wxWidgets and configures wxCrafter in the build folder $1, for the install prefix $2. The current directory
+# is the build folder when it returns
+function configure_wxCrafter_Linux() {
+  local build_dir=$1
+  local install_prefix=$2
+
+  # wxCrafter uses the same wxWidgets build as CodeLite (this reuses ${BUILD_DIR}/wxWidgets-install)
+  build_wx_widgets_Linux
+  INFO "Building wxCrafter"
+  set_title "Building wxCrafter"
+  local wx_install_dir=${BUILD_DIR}/wxWidgets-install
+  local wx_config=${wx_install_dir}/bin/wx-config
+  if [ ! -x "${wx_config}" ]; then
+    ERROR "Local wx-config not found at ${wx_config}"
+    exit 1
+  fi
+  INFO "Using local wx-config: ${wx_config}"
+
+  # Tools that run during the build (wxcgen) need the wxWidgets libraries, which are outside this build tree
+  export LD_LIBRARY_PATH="${wx_install_dir}/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+
+  mkdir -p ${build_dir}
+  cd ${build_dir}
+  # Configure if the build tree has not been generated yet, or if
+  # CMakeLists.txt is newer than the generated cache.
+  if [ "${FORCE_CMAKE}" -eq 1 ] || [ ! -f "${build_dir}/CMakeCache.txt" ] ||
+    check_cmake_modified "${build_dir}"; then
+    INFO "Configuring wxCrafter"
+    rm -f ${build_dir}/CMakeCache.txt
+    local openGL="-DUSE_OPENGL=OFF"
+    if [ "${WITH_OPENGL}" -eq 1 ]; then
+      openGL="-DUSE_OPENGL=ON"
+      INFO "Building with the OpenGL terminal enabled"
+    fi
+    cmake ${ROOT_DIR} -DCMAKE_BUILD_TYPE=${BUILD_TARGET} -DWXC_APP=1 \
+      -DWITH_WX_CONFIG=${wx_config} -DCMAKE_INSTALL_PREFIX=${install_prefix} ${openGL}
+  else
+    INFO "wxCrafter already configured; skipping cmake"
+  fi
+}
+
+function build_wxCrafter_Linux() {
+  # Install inside the build folder, so no root permissions are needed
+  local install_dir=${WXCRAFTER_BUILD_DIR}/install
+  configure_wxCrafter_Linux ${WXCRAFTER_BUILD_DIR} ${install_dir}
+  run_make -j$(nproc) install
+  if [ "${NO_BUILD}" -eq 1 ]; then
+    cd ${ROOT_DIR}
+    return 0
+  fi
+  INFO "wxCrafter built successfully"
+  cd ${ROOT_DIR}
+
+  INFO ""
+  INFO "To run wxCrafter:"
+  INFO "================="
+  INFO ""
+  INFO "${install_dir}/bin/wxcrafter"
+  INFO ""
+}
+
+function package_wxCrafter_Linux() {
+  configure_wxCrafter_Linux ${WXCRAFTER_PACKAGE_BUILD_DIR} /usr
+  run_make -j$(nproc)
+  if [ "${NO_BUILD}" -eq 1 ]; then
+    cd ${ROOT_DIR}
+    return 0
+  fi
+  INFO "Creating wxCrafter package"
+  set_title "Packaging wxCrafter"
+  rm -f *.deb
+  make package
+  cd ${ROOT_DIR}
+
+  INFO ""
+  INFO "The wxCrafter package:"
+  INFO "======================"
+  INFO ""
+  INFO "$(ls ${WXCRAFTER_PACKAGE_BUILD_DIR}/*.deb)"
+  INFO ""
+}
+
 function package_wxCrafter_MSW() {
   build_wxCrafter_MSW
   cd ${WXCRAFTER_BUILD_DIR}
@@ -527,8 +611,8 @@ function usage() {
   echo "  clean       Remove build artifacts (make clean)"
   echo "  distclean   Remove the entire build directory"
   echo "  package     Create an installer suitable for the current platform"
-  echo "  wxcrafter           Build wxCrafter (Windows only)"
-  echo "  package_wxcrafter   Build wxCrafter and create an installer for it (Windows only)"
+  echo "  wxcrafter           Build wxCrafter as a standalone application (Windows and Linux)"
+  echo "  package_wxcrafter   Build wxCrafter and create a package for it (Windows: installer, Linux: .deb)"
   echo ""
   echo "Options:"
   echo "  --cmake     Force the cmake configure stage even if it is up to date"
@@ -644,15 +728,19 @@ package)
   exit 0
   ;;
 wxcrafter | package_wxcrafter)
-  if [[ "${OS_NAME}" != *MINGW* ]]; then
-    ERROR "'${TARGET}' is only supported on Windows"
+  if [[ "${OS_NAME}" != *MINGW* ]] && [[ "${OS_NAME}" != "Linux" ]]; then
+    ERROR "'${TARGET}' is only supported on Windows and Linux"
     exit 1
   fi
   check_prerequistes
+  platform_suffix=MSW
+  if [[ "${OS_NAME}" == "Linux" ]]; then
+    platform_suffix=Linux
+  fi
   if [ "${TARGET}" == "wxcrafter" ]; then
-    build_wxCrafter_MSW
+    build_wxCrafter_${platform_suffix}
   else
-    package_wxCrafter_MSW
+    package_wxCrafter_${platform_suffix}
   fi
   exit 0
   ;;

@@ -75,8 +75,8 @@ Usage: build.sh [options] [target]
 | `clean`             | Run `make clean` in the build folder                              |
 | `distclean`         | Remove the whole build folder                                     |
 | `package`           | Create an installer for the current platform                      |
-| `wxcrafter`         | Build wxCrafter (Windows only)                                    |
-| `package_wxcrafter` | Build wxCrafter and create an installer for it (Windows only)     |
+| `wxcrafter`         | Build wxCrafter as a standalone application (Windows and Linux)   |
+| `package_wxcrafter` | Build wxCrafter and create a package for it (Windows and Linux)   |
 
 | Option       | Description                                                          |
 |--------------|----------------------------------------------------------------------|
@@ -112,7 +112,8 @@ You can use only one target at a time. CMake runs again by itself when a `CMakeL
 |-----------------------------|-----------------------------------------------|
 | `.build-release`            | Release build of CodeLite                     |
 | `.build-debug`              | Debug build of CodeLite                       |
-| `.build-release-wxcrafter`  | wxCrafter build (Windows)                     |
+| `.build-release-wxcrafter`  | wxCrafter build (Windows and Linux)           |
+| `.build-release-wxcrafter-package` | wxCrafter package build (Linux)        |
 | `<build folder>/wxWidgets-install` | The wxWidgets that `build.sh` built    |
 
 ### wxWidgets versions
@@ -156,12 +157,22 @@ Build with `--tests`, then run `ctest` in the build folder:
 - Linux: a `.deb` package is created in the build folder.
 - macOS: the app is signed and notarized. The `CODELITE_PASSWORD` environment variable must be set.
 
-## wxCrafter (Windows only)
+## wxCrafter (standalone)
+
+On Windows:
 
 ```bash
 ./build.sh wxcrafter          # build
 ./build.sh package_wxcrafter  # build and create an installer
 (cd .build-release-wxcrafter/install/bin && ./wxcrafter.exe)
+```
+
+On Linux:
+
+```bash
+./build.sh wxcrafter          # build and install into the build folder
+.build-release-wxcrafter/install/bin/wxcrafter
+./build.sh package_wxcrafter  # create a .deb package in .build-release-wxcrafter-package
 ```
 
 wxCrafter uses the same wxWidgets build as CodeLite.

@@ -364,7 +364,7 @@ public:
 
 private:
     clGlyphTabArt(wxAuiNotebook* book, const wxTerminalTheme& theme, const wxColour& outlineColour, bool followTheme)
-        : GlyphTabArt(theme, Style::Browser)
+        : GlyphTabArt(theme)
         , m_book{book}
         , m_outlineColour{outlineColour}
     {

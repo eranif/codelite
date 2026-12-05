@@ -54,7 +54,6 @@ std::optional<LSPEvent> LSP::DocumentSymbolsRequest::OnResponse(const LSP::Respo
         return std::nullopt;
     }
 
-    int size = result.arraySize();
     wxString filename = m_params->As<DocumentSymbolParams>()->GetTextDocument().GetPath();
     auto context = m_context;
     std::vector<LSP::SymbolInformation> symbols;

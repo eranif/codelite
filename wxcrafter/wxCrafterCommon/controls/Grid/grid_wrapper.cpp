@@ -274,10 +274,10 @@ void GridWrapper::UnSerialize(const JSONItem& json)
             wxString cols_string = jsonProp.namedObject(wxT("m_value")).toString();
             wxArrayString colsArr = wxCrafter::Split(cols_string, ";");
 
-            for (size_t i = 0; i < colsArr.GetCount(); ++i) {
+            for (const auto& name : colsArr) {
                 // The old way of creating rows - create new children and add them here
                 wxcWidget* col = wxcWidget::Create(ID_WXGRIDCOL);
-                col->SetName(colsArr.Item(i));
+                col->SetName(name);
                 AddChild(col);
             }
 
@@ -285,10 +285,10 @@ void GridWrapper::UnSerialize(const JSONItem& json)
             wxString rows_string = jsonProp.namedObject(wxT("m_value")).toString();
             wxArrayString rowsArr = wxCrafter::Split(rows_string, ";");
 
-            for (size_t i = 0; i < rowsArr.GetCount(); ++i) {
+            for (const auto& name : rowsArr) {
                 // The old way of creating rows - create new children and add them here
                 wxcWidget* row = wxcWidget::Create(ID_WXGRIDROW);
-                row->SetName(rowsArr.Item(i));
+                row->SetName(name);
                 AddChild(row);
             }
 

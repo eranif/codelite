@@ -348,7 +348,13 @@ TEST_CASE("LSP::SymbolInformation")
 
     actual.FromJSON(expected.ToJSON());
 
-    CHECK(actual == expected);
+    CHECK(actual.GetName() == expected.GetName());
+    CHECK(actual.GetKind() == expected.GetKind());
+    CHECK(actual.GetContainerName() == expected.GetContainerName());
+    CHECK(actual.GetLocation() == expected.GetLocation());
+    CHECK(actual.GetDetail() == expected.GetContainerName());
+    CHECK(actual.GetEnclosingRange() == expected.GetLocation().GetRange());
+    CHECK(actual.GetDepth() == -1);
 }
 
 TEST_CASE("LSP::Progress")

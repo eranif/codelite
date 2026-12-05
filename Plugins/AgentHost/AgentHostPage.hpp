@@ -21,7 +21,10 @@ enum class AgentType {
     kClaudeCode,
     kKiroCli,
     kOpenCode,
+    kCodex,
 };
+
+wxString GetNameFromType(AgentType type);
 
 /// The executable of an agent and, for a remote workspace, the SSH account it runs on
 struct AgentExecutable {

@@ -15,6 +15,9 @@ inline const wxString kAgentHostKiroCliReviewArgs = "kiro-cli/review-args";
 inline const wxString kAgentHostOpenCodeExecutable = "opencode/executable";
 inline const wxString kAgentHostOpenCodeArgs = "opencode/args";
 inline const wxString kAgentHostOpenCodeReviewArgs = "opencode/review-args";
+inline const wxString kAgentHostCodexExecutable = "codex/executable";
+inline const wxString kAgentHostCodexArgs = "codex/args";
+inline const wxString kAgentHostCodexReviewArgs = "codex/review-args";
 
 class AgentHostLaunchPage;
 struct AgentLaunchSpec {

@@ -68,6 +68,8 @@ const char* AgentIconName(AgentType agent_type)
         return "kiro";
     case AgentType::kOpenCode:
         return "opencode";
+    case AgentType::kCodex:
+        return "codex";
     }
     return "claude-code";
 }
@@ -184,7 +186,7 @@ void AgentHostPage::OnTerminalTitleChanged(clCommandEvent& event)
     wxString new_title = event.GetString();
     new_title.Trim().Trim(false);
     if (new_title.empty()) {
-        new_title = _("Claude Code");
+        new_title = GetNameFromType(m_agentInfo.agent_type);
     }
 
     auto book = clGetManager()->GetMainNotebook();
@@ -520,6 +522,9 @@ void AgentHostPage::RestartAgentHost()
     case AgentType::kKiroCli:
         command_to_run = wxString::Format("%s --resume || %s", baseCommand, baseCommand);
         break;
+    case AgentType::kCodex:
+        command_to_run = wxString::Format("%s resume --last || %s", baseCommand, baseCommand);
+        break;
     }
     if (!m_agentInfo.workingDirectory.empty()) {
         wxString cd_command;
@@ -701,8 +706,10 @@ void AgentHostPage::OnToolReviewBuddy(wxAuiToolBarEvent& event)
         // Pick the agent of the review
         const int claude_id = wxWindow::NewControlId();
         const int kiro_id = wxWindow::NewControlId();
+        const int codex_id = wxWindow::NewControlId();
         menu.Append(claude_id, _("Review with Claude Code"));
         menu.Append(kiro_id, _("Review with Kiro CLI"));
+        menu.Append(codex_id, _("Review with Codex"));
         // Deferred: leave the menu's callback first
         menu.Bind(
             wxEVT_MENU,
@@ -712,6 +719,10 @@ void AgentHostPage::OnToolReviewBuddy(wxAuiToolBarEvent& event)
             wxEVT_MENU,
             [this](wxCommandEvent&) { CallAfter(&AgentHostPage::LaunchReviewBuddy, AgentType::kKiroCli); },
             kiro_id);
+        menu.Bind(
+            wxEVT_MENU,
+            [this](wxCommandEvent&) { CallAfter(&AgentHostPage::LaunchReviewBuddy, AgentType::kCodex); },
+            codex_id);
     }
 
     const int tool_id = XRCID(kToolReviewBuddy);
@@ -923,6 +934,9 @@ wxTerminalViewCtrl* AgentHostPage::StartReviewer(AgentType reviewer, const wxStr
         break;
     case AgentType::kOpenCode:
         extraArgsKey = kAgentHostOpenCodeReviewArgs;
+        break;
+    case AgentType::kCodex:
+        extraArgsKey = kAgentHostCodexReviewArgs;
         break;
     }
     wxString extraArgs = clConfig::Get().Read(extraArgsKey, wxString{});

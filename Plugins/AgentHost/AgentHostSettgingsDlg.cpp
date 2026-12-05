@@ -9,6 +9,7 @@ namespace
 const wxString kPageClaude = _("claude");
 const wxString kPageOpenCode = _("opencode");
 const wxString kPageKiroCLI = _("kirocli");
+const wxString kPageCodex = _("codex");
 } // namespace
 
 AgentHostSettgingsDlg::AgentHostSettgingsDlg(wxWindow* parent)
@@ -17,6 +18,7 @@ AgentHostSettgingsDlg::AgentHostSettgingsDlg(wxWindow* parent)
     AddPage(kPageClaude, kAgentHostClaudeCodeExecutable, kAgentHostClaudeCodeArgs, kAgentHostClaudeCodeReviewArgs);
     AddPage(kPageOpenCode, kAgentHostOpenCodeExecutable, kAgentHostOpenCodeArgs, kAgentHostOpenCodeReviewArgs);
     AddPage(kPageKiroCLI, kAgentHostKiroCliExecutable, kAgentHostKiroCliArgs, kAgentHostKiroCliReviewArgs);
+    AddPage(kPageCodex, kAgentHostCodexExecutable, kAgentHostCodexArgs, kAgentHostCodexReviewArgs);
     GetSizer()->Fit(this);
 }
 
@@ -91,4 +93,5 @@ void AgentHostSettgingsDlg::OnOK(wxCommandEvent& event)
     SavePage(kPageClaude, kAgentHostClaudeCodeExecutable, kAgentHostClaudeCodeArgs, kAgentHostClaudeCodeReviewArgs);
     SavePage(kPageOpenCode, kAgentHostOpenCodeExecutable, kAgentHostOpenCodeArgs, kAgentHostOpenCodeReviewArgs);
     SavePage(kPageKiroCLI, kAgentHostKiroCliExecutable, kAgentHostKiroCliArgs, kAgentHostKiroCliReviewArgs);
+    SavePage(kPageCodex, kAgentHostCodexExecutable, kAgentHostCodexArgs, kAgentHostCodexReviewArgs);
 }

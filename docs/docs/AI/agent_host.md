@@ -1,13 +1,14 @@
-# Agent Host: Claude Code, Kiro CLI & OpenCode
+# Agent Host: Claude Code, Kiro CLI, OpenCode & Codex
 
-**Claude Code: since CodeLite 18.5.0. Kiro CLI, OpenCode and the Agent Host name: since CodeLite 19.0.0.**
+**Claude Code: since CodeLite 18.5.0. Kiro CLI, OpenCode, Codex and the Agent Host name: since CodeLite 19.0.0.**
 
 The Agent Host plugin runs an existing coding agent inside a dedicated CodeLite tab, so you can work with it right next to your
-editor instead of switching to an external terminal. Three agents are supported:
+editor instead of switching to an external terminal. Four agents are supported:
 
 - [Claude Code](https://claude.com/product/claude-code)
 - [Kiro CLI](https://kiro.dev)
 - [OpenCode](https://opencode.ai)
+- [Codex](https://openai.com/codex/)
 
 The tab is a regular CodeLite terminal. File paths, symbols and URLs that the agent prints can be opened directly inside the IDE.
 Each agent type keeps its own page, so you can run them at the same time.
@@ -27,6 +28,7 @@ The plugin does not bundle the agents. It launches their command line tools, whi
 | Claude Code | `claude` (see [claude.com/product/claude-code](https://claude.com/product/claude-code)) |
 | Kiro CLI | `kiro-cli` (see [kiro.dev](https://kiro.dev)) |
 | OpenCode | `opencode` (see [opencode.ai](https://opencode.ai)) |
+| Codex | `codex` (see [openai.com/codex](https://openai.com/codex/)) |
 
 A workspace must be open before you can launch an agent. The plugin uses the workspace root as the agent's working directory.
 
@@ -49,7 +51,7 @@ previous conversation, it starts a fresh session automatically. When the agent p
 
 ## Locating the Agent Executable
 
-By default, the plugin looks up `claude`, `kiro-cli` and `opencode` on your `PATH`. If an executable is not on the `PATH`, or you want to
+By default, the plugin looks up `claude`, `kiro-cli`, `opencode` and `codex` on your `PATH`. If an executable is not on the `PATH`, or you want to
 use a specific build, set an explicit path:
 
 - `Plugins` &#8594; `Agent Host` &#8594; `Settings...`
@@ -78,8 +80,8 @@ CodeLite, without leaving the terminal:
 The toolbar above the terminal has these buttons:
 
 - `Restart`: restarts the agent.
-- `Run Review Buddy`: a drop-down button. Click it (or its arrow) to pick the agent of the review (`Claude Code` or
-  `Kiro CLI`). While a review exists, it opens the menu to manage it instead. See below.
+- `Run Review Buddy`: a drop-down button. Click it (or its arrow) to pick the agent of the review (`Claude Code`,
+  `Kiro CLI` or `Codex`). While a review exists, it opens the menu to manage it instead. See below.
 - `Copy`: copies the text selected in the terminal. If nothing is selected, it copies the text the agent copied itself (see
   below). It is disabled when there is neither.
 - `Paste`: pastes the clipboard text into the terminal.
@@ -115,6 +117,9 @@ the main agent. Start it from the `Run Review Buddy` button of the toolbar.
   `Close Review Buddy`.
 - It needs a working directory inside a git repository (a sub-folder or a worktree is fine). It works for remote workspaces too.
   The `.agents/reviews/` folder is added to `.git/info/exclude`, so it does not show in `git status`.
+
+Codex may require approval to write the review files under `.agents/reviews/`, because its workspace-write sandbox can
+protect `.agents`. Approve these writes when prompted; if approvals are disabled, the review may not be able to continue.
 
 To pass extra command line arguments to the reviewer (for example, a custom agent), set them in `Plugins` &#8594; `Agent Host`
 &#8594; `Settings...`, on the `Review Buddy` page. There is one field for each agent.

@@ -39,3 +39,4 @@ LiteEditor/autoversion.h
 .claude/
 # Created by codelite-generate-themes (it uses the output folder as its user data dir)
 Runtime/lexers/config/
+/.agents/skills/wxcrafter/

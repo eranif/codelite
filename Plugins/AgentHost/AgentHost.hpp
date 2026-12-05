@@ -59,6 +59,7 @@ protected:
     void OnShortcutsUpdated(clCommandEvent& event);
     void OnLaunchAgent(wxCommandEvent& event);
     void OnShowClaudeCode(wxCommandEvent& event);
+    void OnShowCodex(wxCommandEvent& event);
     void OnShowKiroCli(wxCommandEvent& event);
     void OnShowOpenCode(wxCommandEvent& event);
     /// Ask the user which agent to launch. The suggested agent (the last one launched, or the first one installed) is

@@ -18,6 +18,7 @@ const char* kLaunchAgentAction = "launch_agent";
 const wxString kAgentWorkingDirectory = "WorkingDirectory";
 const wxString kAgentHostLastAgent = "LastAgent";
 const wxString kCategoryAgentHost = "AgentHost";
+} // namespace
 
 wxString GetNameFromType(AgentType type)
 {
@@ -32,10 +33,12 @@ wxString GetNameFromType(AgentType type)
     case AgentType::kOpenCode:
         agent_name = _("OpenCode");
         break;
+    case AgentType::kCodex:
+        agent_name = _("Codex");
+        break;
     }
     return agent_name;
 }
-} // namespace
 
 // Define the plugin entry point
 CL_PLUGIN_API IPlugin* CreatePlugin(IManager* manager) { return new AgentHost(manager); }
@@ -45,7 +48,7 @@ CL_PLUGIN_API PluginInfo* GetPluginInfo()
     static PluginInfo info;
     info.SetAuthor(wxT("Eran Ifrah"));
     info.SetName(wxT("AgentHost"));
-    info.SetDescription(_("Integrate Claude Code & Kiro CLI into CodeLite."));
+    info.SetDescription(_("Integrate AI coding agents into CodeLite."));
     info.SetVersion(wxT("v1.0"));
     return &info;
 }
@@ -86,6 +89,8 @@ void AgentHost::CreatePluginMenu(wxMenu* pluginsMenu)
 
     item = new wxMenuItem(menu, XRCID("launch_open_code"), _("Launch OpenCode"), _("Launch OpenCode"), wxITEM_NORMAL);
     menu->Append(item);
+    item = new wxMenuItem(menu, XRCID("launch_codex"), _("Launch Codex"), wxEmptyString, wxITEM_NORMAL);
+    menu->Append(item);
 
     menu->AppendSeparator();
     item = new wxMenuItem(menu, XRCID("agent_host_settings"), _("Settings..."), wxEmptyString, wxITEM_NORMAL);
@@ -96,6 +101,7 @@ void AgentHost::CreatePluginMenu(wxMenu* pluginsMenu)
     menu->Bind(wxEVT_MENU, &AgentHost::OnShowClaudeCode, this, XRCID("launch_claude_code"));
     menu->Bind(wxEVT_MENU, &AgentHost::OnShowKiroCli, this, XRCID("launch_kiro_cli"));
     menu->Bind(wxEVT_MENU, &AgentHost::OnShowOpenCode, this, XRCID("launch_open_code"));
+    menu->Bind(wxEVT_MENU, &AgentHost::OnShowCodex, this, XRCID("launch_codex"));
 
     clKeyboardManager::Get()->AddAccelerator(_("Agent Host"),
                                              {
@@ -103,6 +109,7 @@ void AgentHost::CreatePluginMenu(wxMenu* pluginsMenu)
                                                  {"launch_claude_code", _("Launch Claude Code"), ""},
                                                  {"launch_kiro_cli", _("Launch Kiro Cli"), ""},
                                                  {"launch_open_code", _("Launch OpenCode"), ""},
+                                                 {"launch_codex", _("Launch Codex"), ""},
                                                  {"agent_host_settings", _("Options...")},
                                              });
 
@@ -126,6 +133,7 @@ void AgentHost::ShowAgentsDialog()
         AgentType::kClaudeCode,
         AgentType::kKiroCli,
         AgentType::kOpenCode,
+        AgentType::kCodex,
     };
 
     // Suggest the agent that the user launched last (if it is installed and not running). If there is none, suggest the
@@ -198,6 +206,11 @@ std::optional<AgentExecutable> ResolveAgentExecutable(AgentType agent_type, bool
         defaultExec = "opencode";
         configParam = kAgentHostOpenCodeExecutable;
         argsParam = kAgentHostOpenCodeArgs;
+        break;
+    case AgentType::kCodex:
+        defaultExec = "codex";
+        configParam = kAgentHostCodexExecutable;
+        argsParam = kAgentHostCodexArgs;
         break;
     }
     if (workspace->IsRemote()) {
@@ -300,6 +313,12 @@ void AgentHost::OnShowOpenCode(wxCommandEvent& event)
 {
     wxUnusedVar(event);
     ShowAgentTerminal(AgentType::kOpenCode);
+}
+
+void AgentHost::OnShowCodex(wxCommandEvent& event)
+{
+    wxUnusedVar(event);
+    ShowAgentTerminal(AgentType::kCodex);
 }
 
 AgentHostPage* AgentHost::FindByType(AgentType type) const

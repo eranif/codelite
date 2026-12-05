@@ -1148,7 +1148,7 @@
                     {
                       "type": "string",
                       "m_label": "Text Hint",
-                      "m_value": "e.g. --model opus"
+                      "m_value": "e.g. --model opus (Claude) or --model gpt-5.6 (Codex)"
                     },
                     {
                       "type": "string",
@@ -1369,7 +1369,7 @@
                     {
                       "type": "string",
                       "m_label": "Text Hint",
-                      "m_value": "e.g. --agent reviewer"
+                      "m_value": "e.g. --agent reviewer (Claude) or --sandbox workspace-write (Codex)"
                     },
                     {
                       "type": "string",

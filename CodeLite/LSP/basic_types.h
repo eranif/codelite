@@ -690,6 +690,21 @@ class WXDLLIMPEXP_CL SymbolInformation
      */
     wxString containerName;
 
+    /**
+     * More detail for this symbol, e.g the signature of a function. For a server that answers with a flat list, this is
+     * the name of the container. Not part of the protocol's SymbolInformation: filled by CodeLite.
+     */
+    wxString detail;
+
+    /**
+     * The range of the whole symbol (its body included). Not OK when unknown: use `location` then.
+     * Not part of the protocol's SymbolInformation: filled by CodeLite.
+     */
+    Range enclosingRange;
+
+    /// Depth in a DocumentSymbol tree, or -1 when the server sent a flat list.
+    int depth{-1};
+
 public:
     void FromJSON(const JSONItem& json);
     nlohmann::json ToJSON() const;
@@ -706,6 +721,9 @@ public:
     const eSymbolKind& GetKind() const { return kind; }
     const Location& GetLocation() const { return location; }
     const wxString& GetName() const { return name; }
+    const wxString& GetDetail() const { return detail; }
+    const Range& GetEnclosingRange() const { return enclosingRange; }
+    int GetDepth() const { return depth; }
     /**
      * @brief Converts a hierarchical DocumentSymbol into a flat list of SymbolInformation objects.
      *
@@ -714,11 +732,12 @@ public:
      *
      * @param document_symbol The source DocumentSymbol to convert.
      * @param container_name The name of the parent scope or container for the current symbol.
+     * @param depth The depth of this symbol in the document tree.
      * @return A vector containing the SymbolInformation representation of the input symbol
      *         and all of its recursive children.
      */
-    static std::vector<SymbolInformation> From(const DocumentSymbol& document_symbol,
-                                               const wxString& container_name = wxEmptyString);
+    static std::vector<SymbolInformation>
+    From(const DocumentSymbol& document_symbol, const wxString& container_name = wxEmptyString, int depth = 0);
 
     /**
      * @brief Creates a SymbolInformation object from a ctags symbol description.

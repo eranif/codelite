@@ -1,280 +1,389 @@
 #include "LSPOutlineViewDlg.h"
 
-#include "ColoursAndFontsManager.h"
-#include "clAnsiEscapeCodeColourBuilder.hpp"
-#include "drawingutils.h"
+#include "WindowUtils.hpp"
+#include "bitmap_loader.h"
 #include "globals.h"
+#include "ieditor.h"
 #include "imanager.h"
-#include "macros.h"
 
-#include <stack>
+#include <algorithm>
+#include <iterator>
 #include <wx/dataview.h>
+#include <wx/image.h>
+#include <wx/stc/stc.h>
+#include <wx/tokenzr.h>
+#include <wx/wupdlock.h>
 
 namespace
 {
-const wxString FUNCTION_SYMBOL = wxT("\u0192");
-const wxString CLASS_SYMBOL = wxT("\u2756");
-const wxString VARIABLE_SYMBOL = wxT("\u2027");
-const wxString MODULE_SYMBOL = wxT("{}");
-const wxString ENUMERATOR_SYMBOL = wxT("#");
-} // namespace
+/// How many rows Page Up / Page Down move
+constexpr int kPageSize = 10;
+/// The space in front of the icon for each level of the outline, in DIP
+constexpr int kIndentDip = 12;
 
-LSPOutlineViewDlg::LSPOutlineViewDlg(wxWindow* parent)
-    : LSPOutlineViewDlgBase(parent)
+#ifdef __WXMAC__
+constexpr long kDialogStyle = 0;
+#else
+constexpr long kDialogStyle = wxCAPTION;
+#endif
+
+struct KindInfo {
+    const char* name;
+    const char* icon; // svgs/<theme>/symbol-<icon>.svg
+};
+
+/// The SymbolKind of the protocol, from 1
+const KindInfo kKinds[] = {
+    {"File", "file"},           {"Module", "namespace"},
+    {"Namespace", "namespace"}, {"Package", "namespace"},
+    {"Class", "class"},         {"Method", "method"},
+    {"Property", "field"},      {"Field", "field"},
+    {"Constructor", "method"},  {"Enum", "enum"},
+    {"Interface", "interface"}, {"Function", "function"},
+    {"Variable", "variable"},   {"Constant", "constant"},
+    {"String", "literal"},      {"Number", "literal"},
+    {"Boolean", "literal"},     {"Array", "array"},
+    {"Object", "object"},       {"Key", "literal"},
+    {"Null", "literal"},        {"Enum Member", "enum-member"},
+    {"Struct", "struct"},       {"Event", "event"},
+    {"Operator", "operator"},   {"Type Parameter", "type-parameter"},
+};
+
+const KindInfo* GetKindInfo(const LSP::SymbolInformation& symbol)
 {
-    clSetDialogBestSizeAndPosition(*this);
-    DoInitialise();
+    const int kind = static_cast<int>(symbol.GetKind());
+    return kind >= 1 && kind <= static_cast<int>(std::size(kKinds)) ? &kKinds[kind - 1] : nullptr;
 }
 
-void LSPOutlineViewDlg::DoInitialise()
+wxString GetKindName(const LSP::SymbolInformation& symbol)
 {
-    auto lexer = ColoursAndFontsManager::Get().GetLexer("python");
-    m_dvTreeCtrll->DeleteAllItems();
-    m_dvTreeCtrll->SetSortFunction(nullptr);
-    m_textCtrlFilter->ClearAll();
+    const KindInfo* info = GetKindInfo(symbol);
+    return info ? wxString(info->name) : wxString();
+}
 
-    if (m_symbols.empty()) {
-        clAnsiEscapeCodeColourBuilder builder;
-        builder.SetTheme(lexer->IsDark() ? eColourTheme::DARK : eColourTheme::LIGHT);
-        builder.Add(_("Language Server is still not ready... "), AnsiColours::NormalText(), false);
-        builder.Add(_("(hit ESCAPE key to dismiss)"), AnsiColours::Gray(), false);
-        m_dvTreeCtrll->AddLine(builder.GetString(), false, (wxUIntPtr)0);
-        m_textCtrlFilter->CallAfter(&wxTextCtrl::SetFocus);
+wxString GetIconName(const LSP::SymbolInformation& symbol)
+{
+    const KindInfo* info = GetKindInfo(symbol);
+    return wxString("symbol-") + (info ? info->icon : "object");
+}
+
+/// Is each of the `patterns` (in lower case) in the name, the detail or the kind of the symbol?
+bool Matches(const LSP::SymbolInformation& symbol, const wxArrayString& patterns)
+{
+    const wxString text = (symbol.GetName() + " " + symbol.GetDetail() + " " + GetKindName(symbol)).Lower();
+    return std::all_of(
+        patterns.begin(), patterns.end(), [&text](const wxString& pattern) { return text.Contains(pattern); });
+}
+
+/// Is `line` (from 0) inside the symbol?
+bool HoldsLine(const LSP::SymbolInformation& symbol, int line)
+{
+    const LSP::Range& range = symbol.GetEnclosingRange();
+    if (range.IsOk()) {
+        return range.GetStart().GetLine() <= line && line <= range.GetEnd().GetLine();
+    }
+    return symbol.GetLocation().GetRange().GetStart().GetLine() == line;
+}
+} // namespace
+
+LSPOutlineViewDlg::LSPOutlineViewDlg(wxWindow* parent, std::vector<LSP::SymbolInformation> symbols, int caretLine)
+    : LSPOutlineViewDlgBase(parent, wxID_ANY, _("Document Outline"), wxDefaultPosition, wxDefaultSize, kDialogStyle)
+    , m_symbols(std::move(symbols))
+{
+    m_searchCtrl->SetDescriptiveText(_("Type to search..."));
+    ComputeDepths();
+    BindEvents();
+    FillList();
+    PlaceOver(parent);
+    Show();
+    ShowRow(FindRowAtLine(caretLine));
+    // A shadow and rounded corners (macOS, Windows), after it is shown
+    StylePopupWindow(this);
+    m_searchCtrl->SetFocus();
+}
+
+void LSPOutlineViewDlg::BindEvents()
+{
+    m_dvListCtrl->Bind(wxEVT_SIZE, &LSPOutlineViewDlg::OnListSize, this);
+    m_dvListCtrl->Bind(wxEVT_DATAVIEW_ITEM_ACTIVATED, &LSPOutlineViewDlg::OnItemActivated, this);
+    m_searchCtrl->Bind(wxEVT_TEXT, &LSPOutlineViewDlg::OnText, this);
+    // The keys of the search box: the dialog has no buttons to take them
+    Bind(wxEVT_CHAR_HOOK, &LSPOutlineViewDlg::OnCharHook, this);
+    Bind(wxEVT_ACTIVATE, &LSPOutlineViewDlg::OnActivate, this);
+    Bind(wxEVT_CLOSE_WINDOW, &LSPOutlineViewDlg::OnClose, this);
+}
+
+void LSPOutlineViewDlg::PlaceOver(const wxWindow* parent)
+{
+    const wxRect parentRect(parent->ClientToScreen(wxPoint(0, 0)), parent->GetClientSize());
+    wxRect ourRect(0, 0, parentRect.GetWidth() / 2, parentRect.GetHeight() / 2);
+    ourRect = ourRect.CenterIn(parentRect, wxHORIZONTAL);
+    ourRect.SetY(parentRect.GetY());
+    SetSize(ourRect);
+}
+
+void LSPOutlineViewDlg::ComputeDepths()
+{
+    m_depths.clear();
+    m_depths.reserve(m_symbols.size());
+    std::vector<wxString> containers;
+    for (const auto& symbol : m_symbols) {
+        if (symbol.GetDepth() >= 0) {
+            m_depths.push_back(symbol.GetDepth());
+            continue;
+        }
+        while (!containers.empty() && containers.back() != symbol.GetContainerName()) {
+            containers.pop_back();
+        }
+        m_depths.push_back(static_cast<int>(containers.size()));
+        containers.push_back(symbol.GetName());
+    }
+}
+
+wxBitmapBundle LSPOutlineViewDlg::MakeIndentedIcon(const wxBitmapBundle& icon, int depth) const
+{
+    // The depth is empty space in front of the icon, in physical pixels: the bitmap keeps the scale factor of the
+    // screen
+    const wxBitmap source = icon.GetBitmapFor(m_dvListCtrl);
+    const double scale = source.GetScaleFactor();
+    wxImage image = source.ConvertToImage();
+    const int indent = depth * wxRound(kIndentDip * scale);
+    image.Resize(wxSize(image.GetWidth() + indent, image.GetHeight()), wxPoint(indent, 0));
+    wxBitmap bitmap(image);
+    bitmap.SetScaleFactor(scale);
+    return wxBitmapBundle::FromBitmap(bitmap);
+}
+
+wxBitmapBundle LSPOutlineViewDlg::GetSymbolIcon(const LSP::SymbolInformation& symbol, int depth)
+{
+    const wxString name = GetIconName(symbol);
+    const wxBitmapBundle& icon = clGetManager()->GetStdIcons()->GetBundle(name);
+    if (depth == 0 || !icon.IsOk()) {
+        return icon;
+    }
+    const auto key = std::make_pair(name, depth);
+    auto found = m_indentedIcons.find(key);
+    if (found == m_indentedIcons.end()) {
+        found = m_indentedIcons.emplace(key, MakeIndentedIcon(icon, depth)).first;
+    }
+    return found->second;
+}
+
+void LSPOutlineViewDlg::AppendSymbol(size_t index, int depth)
+{
+    const LSP::SymbolInformation& symbol = m_symbols[index];
+    wxVector<wxVariant> row;
+    row.push_back(wxVariant(wxDataViewIconText(symbol.GetName(), GetSymbolIcon(symbol, depth))));
+    // A detail can have more than one line (a signature): one row each
+    wxString detail = symbol.GetDetail();
+    detail.Replace("\n", " ");
+    row.push_back(detail);
+    row.push_back(GetKindName(symbol));
+    m_dvListCtrl->AppendItem(row, static_cast<wxUIntPtr>(index));
+}
+
+wxArrayString LSPOutlineViewDlg::GetPatterns() const
+{
+    return wxStringTokenize(m_searchCtrl->GetValue().Lower(), " ", wxTOKEN_STRTOK);
+}
+
+void LSPOutlineViewDlg::FillList()
+{
+    const wxArrayString patterns = GetPatterns();
+    wxWindowUpdateLocker locker{m_dvListCtrl};
+    m_dvListCtrl->DeleteAllItems();
+    for (size_t i = 0; i < m_symbols.size(); ++i) {
+        if (Matches(m_symbols[i], patterns)) {
+            // A search gives a flat list: the parents of a row may not be in it
+            AppendSymbol(i, patterns.empty() ? m_depths[i] : 0);
+        }
+    }
+    AutoSizeColumns();
+}
+
+void LSPOutlineViewDlg::AutoSizeColumns()
+{
+    for (unsigned int i = 0; i < m_dvListCtrl->GetColumnCount(); ++i) {
+        m_dvListCtrl->GetColumn(i)->SetWidth(wxCOL_WIDTH_AUTOSIZE);
+    }
+}
+
+void LSPOutlineViewDlg::ShowRow(int row)
+{
+    if (row < 0 || row >= static_cast<int>(m_dvListCtrl->GetItemCount())) {
+        return;
+    }
+    m_dvListCtrl->SelectRow(row);
+    m_dvListCtrl->EnsureVisible(m_dvListCtrl->RowToItem(row));
+}
+
+int LSPOutlineViewDlg::FindRowAtLine(int line) const
+{
+    // The symbols are in the order of the file, a child after its parent: the last one that holds the line is the
+    // innermost
+    int holding = wxNOT_FOUND;
+    int before = wxNOT_FOUND;
+    for (size_t i = 0; i < m_symbols.size(); ++i) {
+        if (HoldsLine(m_symbols[i], line)) {
+            holding = static_cast<int>(i);
+        } else if (m_symbols[i].GetLocation().GetRange().GetStart().GetLine() <= line) {
+            before = static_cast<int>(i);
+        }
+    }
+    return holding != wxNOT_FOUND ? holding : std::max(before, 0);
+}
+
+const LSP::SymbolInformation* LSPOutlineViewDlg::GetSelectedSymbol() const
+{
+    const wxDataViewItem item = m_dvListCtrl->GetSelection();
+    if (!item.IsOk()) {
+        return nullptr;
+    }
+    const size_t index = m_dvListCtrl->GetItemData(item);
+    return index < m_symbols.size() ? &m_symbols[index] : nullptr;
+}
+
+void LSPOutlineViewDlg::MoveSelection(int delta)
+{
+    const int count = static_cast<int>(m_dvListCtrl->GetItemCount());
+    if (count == 0) {
+        return;
+    }
+    const int row = m_dvListCtrl->GetSelectedRow();
+    ShowRow(std::clamp(row == wxNOT_FOUND ? 0 : row + delta, 0, count - 1));
+}
+
+int LSPOutlineViewDlg::GetMoveDelta(const wxKeyEvent& event) const
+{
+    const int code = event.GetKeyCode();
+    if (event.GetModifiers() == wxMOD_CONTROL) {
+        switch (code) {
+        case 'J':
+        case 'N':
+            return 1;
+        case 'K':
+        case 'P':
+            return -1;
+        case 'D':
+            return kPageSize;
+        case 'U':
+            return -kPageSize;
+        default:
+            return 0;
+        }
+    }
+
+    switch (code) {
+    case WXK_DOWN:
+        return 1;
+    case WXK_UP:
+        return -1;
+    case WXK_PAGEDOWN:
+        return kPageSize;
+    case WXK_PAGEUP:
+        return -kPageSize;
+    default:
+        return 0;
+    }
+}
+
+bool LSPOutlineViewDlg::HandleKey(const wxKeyEvent& event)
+{
+    const int code = event.GetKeyCode();
+    if (code == WXK_ESCAPE) {
+        Finish(false);
+        return true;
+    }
+    if (code == WXK_RETURN || code == WXK_NUMPAD_ENTER) {
+        AcceptSelection();
+        return true;
+    }
+    const int delta = GetMoveDelta(event);
+    if (delta == 0) {
+        return false;
+    }
+    MoveSelection(delta);
+    return true;
+}
+
+void LSPOutlineViewDlg::AcceptSelection()
+{
+    if (GetSelectedSymbol() != nullptr) {
+        Finish(true);
+    }
+}
+
+void LSPOutlineViewDlg::Finish(bool accept)
+{
+    if (m_done) {
+        return;
+    }
+    m_done = true;
+    const LSP::SymbolInformation* symbol = accept ? GetSelectedSymbol() : nullptr;
+    Hide();
+    if (symbol != nullptr) {
+        GotoSymbol(*symbol);
+    }
+    Destroy(); // Deferred: we may be inside one of our own event handlers
+}
+
+void LSPOutlineViewDlg::GotoSymbol(const LSP::SymbolInformation& symbol)
+{
+    IEditor* editor = clGetManager()->GetActiveEditor();
+    if (editor == nullptr || editor->GetCtrl() != GetParent()) {
         return;
     }
 
-    m_dvTreeCtrll->Begin();
-    m_dvTreeCtrll->SetScrollToBottom(false);
-
-    clColours colours;
-    colours.FromLexer(lexer);
-    m_dvTreeCtrll->SetColours(colours);
-
-    // build the tree
-    wxColour class_colour = lexer->GetProperty(wxSTC_P_WORD2).GetFgColour();
-    wxColour variable_colour = lexer->GetProperty(wxSTC_P_IDENTIFIER).GetFgColour();
-    wxColour module_colour = lexer->GetProperty(wxSTC_P_STRING).GetFgColour();
-    wxColour function_colour = lexer->GetProperty(wxSTC_P_DEFNAME).GetFgColour();
-    wxColour operator_colour = lexer->GetProperty(wxSTC_P_OPERATOR).GetFgColour();
-    std::vector<std::pair<wxString, int>> containers;
-
-    clAnsiEscapeCodeColourBuilder builder;
-    for (const SymbolInformation& si : m_symbols) {
-        const wxString& symbol_container = si.GetContainerName();
-        if (symbol_container.empty()) {
-            containers.push_back({si.GetName(), 1});
-        } else {
-            int parent_depth = 0;
-            while (!containers.empty()) {
-                if (containers.back().first == symbol_container) {
-                    parent_depth = containers.back().second;
-                    break;
-                }
-                containers.pop_back();
-            }
-            containers.push_back({si.GetName(), parent_depth + 1});
-        }
-
-        builder.Clear();
-
-        // determine the symbol
-        switch (si.GetKind()) {
-        case kSK_File:
-        case kSK_Module:
-        case kSK_Package:
-            builder.Add(MODULE_SYMBOL + " ", AnsiColours::NormalText());
-            builder.Add(si.GetName(), module_colour);
-            break;
-        case kSK_Class:
-        case kSK_Struct:
-        case kSK_Interface:
-        case kSK_Object:
-        case kSK_Enum:
-            builder.Add(CLASS_SYMBOL + " ", AnsiColours::NormalText());
-            builder.Add(si.GetName(), class_colour, true);
-            break;
-        case kSK_Method:
-        case kSK_Function:
-        case kSK_Constructor:
-            builder.Add(FUNCTION_SYMBOL + " ", AnsiColours::NormalText());
-            if (si.GetName().Contains("(") && si.GetName().Contains(")")) {
-                // the name also has the signature
-                wxString signature = si.GetName().AfterFirst('(');
-                signature = signature.BeforeLast(')');
-                wxString name_only = si.GetName().BeforeFirst('(');
-                builder.Add(name_only, function_colour);
-                builder.Add("(", operator_colour);
-                builder.Add(signature, AnsiColours::NormalText());
-                builder.Add(")", operator_colour);
-            } else {
-                builder.Add(si.GetName(), function_colour);
-                builder.Add("()", operator_colour);
-            }
-            break;
-        case kSK_TypeParameter: // define
-        case kSK_EnumMember:
-            builder.Add(ENUMERATOR_SYMBOL + " ", AnsiColours::NormalText());
-            builder.Add(si.GetName(), AnsiColours::NormalText());
-            break;
-        default:
-            builder.Add(VARIABLE_SYMBOL + " ", AnsiColours::NormalText());
-            builder.Add(si.GetName(), variable_colour);
-            break;
-        }
-        m_dvTreeCtrll->AddLine(builder.GetString(), false, (wxUIntPtr)&si);
+    const LSP::Range& range = symbol.GetLocation().GetRange();
+    const int line = range.GetStart().GetLine();
+    if (line != range.GetEnd().GetLine()) {
+        // Different lines: don't select the entire function, just place the caret at its beginning
+        editor->SetCaretAt(editor->PosFromLine(line) + range.GetStart().GetCharacter());
+        editor->CenterLine(line);
+    } else {
+        editor->SelectRangeAfter(range);
+        editor->CenterLinePreserveSelection(line);
     }
-    if (!m_dvTreeCtrll->IsEmpty()) {
-        m_dvTreeCtrll->SelectRow(0);
-    }
-    m_dvTreeCtrll->Commit();
-    m_textCtrlFilter->CallAfter(&wxTextCtrl::SetFocus);
+    editor->SetActive();
 }
 
-void LSPOutlineViewDlg::OnEnter(wxCommandEvent& event)
+void LSPOutlineViewDlg::OnText(wxCommandEvent& event)
+{
+    event.Skip();
+    FillList();
+    ShowRow(0);
+}
+
+void LSPOutlineViewDlg::OnCharHook(wxKeyEvent& event)
+{
+    if (!HandleKey(event)) {
+        event.Skip(); // It is typed in the search box
+    }
+}
+
+void LSPOutlineViewDlg::OnActivate(wxActivateEvent& event)
+{
+    event.Skip();
+    if (!event.GetActive()) {
+        // After the event: the focus is still on its way to the other window
+        CallAfter(&LSPOutlineViewDlg::Finish, false);
+    }
+}
+
+void LSPOutlineViewDlg::OnClose(wxCloseEvent& event)
 {
     wxUnusedVar(event);
-    DoSelectionActivate();
+    Finish(false);
 }
 
-void LSPOutlineViewDlg::OnTextUpdated(wxCommandEvent& event)
+void LSPOutlineViewDlg::OnListSize(wxSizeEvent& event)
 {
-    wxUnusedVar(event);
-    m_dvTreeCtrll->ClearAllHighlights();
-
-    wxString filter_text = m_textCtrlFilter->GetValue();
-    wxDataViewItem starting_item =
-        m_dvTreeCtrll->GetSelection().IsOk() ? m_dvTreeCtrll->GetSelection() : wxDataViewItem{nullptr};
-    auto match = m_dvTreeCtrll->FindNext(starting_item, filter_text, 0, wxTR_SEARCH_DEFAULT);
-    if (match.IsOk()) {
-        m_dvTreeCtrll->Select(match);
-        m_dvTreeCtrll->HighlightText(match, true);
-        m_dvTreeCtrll->EnsureVisible(match);
-    }
+    event.Skip();
+    AutoSizeColumns();
 }
+
 void LSPOutlineViewDlg::OnItemActivated(wxDataViewEvent& event)
 {
     wxUnusedVar(event);
-    DoSelectionActivate();
-}
-
-void LSPOutlineViewDlg::OnKeyDown(wxKeyEvent& event)
-{
-    switch (event.GetKeyCode()) {
-    case WXK_ESCAPE:
-        Hide();
-        break;
-    case WXK_DOWN:
-        DoFindNext();
-        break;
-    case WXK_UP:
-        DoFindPrev();
-        break;
-    default: {
-        int modifier_key = event.GetModifiers();
-        wxChar ch = event.GetUnicodeKey();
-        if (modifier_key == wxMOD_CONTROL && ch == 'U') {
-            m_dvTreeCtrll->PageUp();
-            DoFindNext();
-        } else if (modifier_key == wxMOD_CONTROL && ch == 'D') {
-            m_dvTreeCtrll->PageDown();
-            DoFindPrev();
-        } else if (modifier_key == wxMOD_CONTROL && (ch == 'J' || ch == 'N')) {
-            DoFindNext();
-        } else if (modifier_key == wxMOD_CONTROL && (ch == 'K' || ch == 'P')) {
-            DoFindPrev();
-        } else {
-            event.Skip();
-        }
-        break;
-    }
-    }
-}
-
-void LSPOutlineViewDlg::DoFindNext()
-{
-    m_dvTreeCtrll->ClearAllHighlights();
-
-    std::size_t sel_row = m_dvTreeCtrll->GetSelectedRow();
-    if ((sel_row + 1) >= m_dvTreeCtrll->GetItemCount()) {
-        return;
-    }
-
-    wxDataViewItem next_item = m_dvTreeCtrll->RowToItem(sel_row + 1);
-    wxString find_what = m_textCtrlFilter->GetValue();
-    if (find_what.empty()) {
-        m_dvTreeCtrll->Select(next_item);
-        m_dvTreeCtrll->EnsureVisible(next_item);
-    } else {
-        wxDataViewItem item = m_dvTreeCtrll->FindNext(next_item, find_what, 0, wxTR_SEARCH_DEFAULT);
-        CHECK_ITEM_RET(item);
-        m_dvTreeCtrll->Select(item);
-        m_dvTreeCtrll->EnsureVisible(item);
-    }
-}
-
-void LSPOutlineViewDlg::DoFindPrev()
-{
-    m_dvTreeCtrll->ClearAllHighlights();
-
-    int sel_row = m_dvTreeCtrll->GetSelectedRow();
-    if (sel_row < 1) {
-        return;
-    }
-
-    wxDataViewItem prev_item = m_dvTreeCtrll->RowToItem(sel_row - 1);
-    wxString find_what = m_textCtrlFilter->GetValue();
-    if (find_what.empty()) {
-        m_dvTreeCtrll->Select(prev_item);
-        m_dvTreeCtrll->EnsureVisible(prev_item);
-    } else {
-        wxDataViewItem item = m_dvTreeCtrll->FindPrev(prev_item, find_what, 0, wxTR_SEARCH_DEFAULT);
-        CHECK_ITEM_RET(item);
-        m_dvTreeCtrll->Select(item);
-        m_dvTreeCtrll->EnsureVisible(item);
-    }
-}
-
-void LSPOutlineViewDlg::OnListKeyDown(wxKeyEvent& event)
-{
-    if (event.GetKeyCode() == WXK_ESCAPE) {
-        Hide();
-    } else {
-        event.Skip();
-    }
-}
-
-void LSPOutlineViewDlg::SetSymbols(const std::vector<SymbolInformation>& symbols)
-{
-    m_symbols = symbols;
-    DoInitialise();
-}
-
-void LSPOutlineViewDlg::DoSelectionActivate()
-{
-    auto selection = m_dvTreeCtrll->GetSelection();
-    if (!selection.IsOk()) {
-        return;
-    }
-
-    LSP::SymbolInformation* si = reinterpret_cast<LSP::SymbolInformation*>(m_dvTreeCtrll->GetItemData(selection));
-    CHECK_PTR_RET(si);
-
-    // open the editor and go to
-    LSP::Location loc = si->GetLocation();
-    IEditor* active_editor = clGetManager()->GetActiveEditor();
-    CHECK_PTR_RET(active_editor);
-
-    int sci_line = loc.GetRange().GetStart().GetLine();
-    if (loc.GetRange().GetStart().GetLine() != loc.GetRange().GetEnd().GetLine()) {
-        // different lines, don't select the entire function
-        // just place the caret at the beginning of the function
-        int position = active_editor->PosFromLine(sci_line);  // start of line
-        position += loc.GetRange().GetStart().GetCharacter(); // add the column
-        active_editor->SetCaretAt(position);
-        active_editor->CenterLine(sci_line);
-    } else {
-        active_editor->SelectRangeAfter(loc.GetRange());
-        active_editor->CenterLinePreserveSelection(sci_line);
-    }
-    Hide();
+    AcceptSelection();
 }

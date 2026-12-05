@@ -38,6 +38,7 @@ nlohmann::json LSP::InitializeRequest::ToJSON() const
     auto& textDocumentCapabilities = capabilities["textDocument"];
     textDocumentCapabilities["completion"]["completionItem"]["documentationFormat"] = std::array{"plaintext"};
     textDocumentCapabilities["hover"]["contentFormat"] = {"markdown", "plaintext"};
+    textDocumentCapabilities["documentSymbol"]["hierarchicalDocumentSymbolSupport"] = true;
 
     auto& codeActionCapabilities = textDocumentCapabilities["codeAction"];
     // Only the kinds that have been tested. Add the other "source.*" kinds once they are tested

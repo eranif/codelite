@@ -309,6 +309,7 @@ void DocumentSymbol::FromJSON(const JSONItem& json)
 //===----------------------------------------------------------------------------------
 void SymbolInformation::FromJSON(const JSONItem& json)
 {
+    depth = -1;
     name = json["name"].toString();
     containerName = json["containerName"].toString();
     kind = (eSymbolKind)json["kind"].toInt(0);
@@ -317,14 +318,14 @@ void SymbolInformation::FromJSON(const JSONItem& json)
     // manipulate the data: if no container exists, extract it from the name
     if (containerName.empty() && !name.empty()) {
         int where = name.rfind("::");
-        if (where == wxNOT_FOUND) {
-            return;
+        if (where != wxNOT_FOUND) {
+            wxString shortname = name.Mid(where + 2);
+            containerName = name.Mid(0, where);
+            name.swap(shortname);
         }
-
-        wxString shortname = name.Mid(where + 2);
-        containerName = name.Mid(0, where);
-        name.swap(shortname);
     }
+    detail = containerName;
+    enclosingRange = location.GetRange();
 }
 
 nlohmann::json SymbolInformation::ToJSON() const
@@ -372,14 +373,17 @@ SymbolInformation SymbolInformation::From(const CTags::SymbolInfo& ctags_symbol_
     return si;
 }
 
-std::vector<SymbolInformation> SymbolInformation::From(const DocumentSymbol& document_symbol,
-                                                       const wxString& container_name)
+std::vector<SymbolInformation>
+SymbolInformation::From(const DocumentSymbol& document_symbol, const wxString& container_name, int depth)
 {
     std::vector<SymbolInformation> result;
     SymbolInformation si;
     si.name = document_symbol.GetName();
     si.kind = document_symbol.GetKind();
     si.containerName = container_name;
+    si.detail = document_symbol.GetDetail();
+    si.enclosingRange = document_symbol.GetRange();
+    si.depth = depth;
 
     Range range =
         document_symbol.GetSelectionRange().IsOk() ? document_symbol.GetSelectionRange() : document_symbol.GetRange();
@@ -388,7 +392,7 @@ std::vector<SymbolInformation> SymbolInformation::From(const DocumentSymbol& doc
     if (!document_symbol.GetChildren().empty()) {
         wxString scope_name = si.name;
         for (const DocumentSymbol& child : document_symbol.GetChildren()) {
-            auto children = From(child, scope_name);
+            auto children = From(child, scope_name, depth + 1);
             result.insert(result.end(), children.begin(), children.end());
         }
     }

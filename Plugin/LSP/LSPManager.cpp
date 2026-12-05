@@ -1215,15 +1215,22 @@ void Manager::OnOulineViewSymbols(LSPEvent& event)
 
 void Manager::ShowQuickOutlineDialog(const LSPEvent& event)
 {
-    if (m_quick_outline_dlg == nullptr) {
-        m_quick_outline_dlg = new LSPOutlineViewDlg(EventNotifier::Get()->TopFrame());
+    if (m_quick_outline_dlg && m_quick_outline_dlg->IsShown()) {
+        return;
     }
-    m_quick_outline_dlg->SetSymbols(event.GetSymbolsInformation());
-    if (!m_quick_outline_dlg->IsShown()) {
-        m_quick_outline_dlg->Show();
-        // reposition the window
-        ::clSetDialogBestSizeAndPosition(*m_quick_outline_dlg);
+
+    IEditor* editor = clGetManager()->GetActiveEditor();
+    CHECK_PTR_RET(editor);
+    if (editor != FindEditor(event.GetFileName())) {
+        return;
     }
+    if (event.GetSymbolsInformation().empty()) {
+        clGetManager()->SetStatusMessage(_("No symbols found"), 3);
+        return;
+    }
+    // It shows itself and destroys itself when done
+    m_quick_outline_dlg =
+        new LSPOutlineViewDlg(editor->GetCtrl(), event.GetSymbolsInformation(), editor->GetCurrentLine());
 }
 
 void Manager::OnShowQuickOutlineDlg(LSPEvent& event) { ShowQuickOutlineDialog(event); }

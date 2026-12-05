@@ -15,8 +15,8 @@
 #include <vector>
 #include <wx/event.h>
 #include <wx/utils.h>
-
-class LSPOutlineViewDlg;
+#include <wx/weakref.h>
+#include <wx/window.h>
 
 namespace LSP
 {
@@ -378,7 +378,8 @@ protected:
     /// files with a document link request in flight (remote or local path), with the editor modification count that
     /// was sent
     std::unordered_map<wxString, wxUint64> m_pendingDocumentLinks;
-    LSPOutlineViewDlg* m_quick_outline_dlg{nullptr};
+    /// The quick outline dialog, while it is open (it destroys itself)
+    wxWeakRef<wxWindow> m_quick_outline_dlg;
     std::unique_ptr<CodeLiteRemoteHelper> m_remoteHelper;
     bool m_shutdown_in_progress{false};
     std::function<void(const wxString, const wxString&, Manager::LogLevel)> m_logsink{nullptr};

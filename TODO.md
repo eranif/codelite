@@ -1,7 +1,6 @@
 High:
 -----
 
-- [ ] Re-implement outline dialog (similar to Kennel)
 - [ ] Re-implement open resource dialog (similar to Kennel)
 
 Medium:

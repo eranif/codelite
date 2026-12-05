@@ -107,7 +107,7 @@ void OutlineTab::RenderSymbols(const std::vector<LSP::SymbolInformation>& symbol
     for (const SymbolInformation& si : m_symbols) {
         builder.Clear();
 
-        if (!si.GetContainerName().empty() && containers.count(si.GetContainerName()) == 0) {
+        if (si.GetDepth() < 0 && !si.GetContainerName().empty() && containers.count(si.GetContainerName()) == 0) {
             // probably a fake container
             containers.insert(si.GetContainerName());
             builder.Add(CLASS_SYMBOL + " ", AnsiColours::NormalText());
@@ -116,7 +116,8 @@ void OutlineTab::RenderSymbols(const std::vector<LSP::SymbolInformation>& symbol
             builder.Clear();
         }
 
-        size_t indent_level = si.GetContainerName().empty() ? INITIAL_DEPTH : DEPTH_WIDTH;
+        size_t indent_level = si.GetDepth() >= 0 ? static_cast<size_t>(si.GetDepth()) * DEPTH_WIDTH
+                                                 : (si.GetContainerName().empty() ? INITIAL_DEPTH : DEPTH_WIDTH);
         builder.Add(wxString(' ', indent_level), AnsiColours::NormalText());
 
         // determine the symbol

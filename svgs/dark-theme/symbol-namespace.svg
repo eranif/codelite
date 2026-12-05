@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <!-- Outline symbol: namespace. Colours read well on dark and light themes. -->
+  <rect x="1.5" y="1.5" width="13" height="13" rx="2.5" fill="#22c55e"/>
+  <path d="M6.4 4.6 C5.2 4.6 5.4 6 5.4 7 C5.4 7.8 4.8 8 4.5 8 C4.8 8 5.4 8.2 5.4 9 C5.4 10 5.2 11.4 6.4 11.4 M9.6 4.6 C10.8 4.6 10.6 6 10.6 7 C10.6 7.8 11.2 8 11.5 8 C11.2 8 10.6 8.2 10.6 9 C10.6 10 10.8 11.4 9.6 11.4" fill="none" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -74,8 +74,8 @@ std::optional<LSPEvent> LSP::DocumentSymbolsRequest::OnResponse(const LSP::Respo
         return std::nullopt;
     }
 
-    // sort the items by line position
-    std::sort(
+    // sort the items by line position (stable: a parent stays before a child on the same line)
+    std::stable_sort(
         symbols.begin(), symbols.end(), [=](const LSP::SymbolInformation& a, const LSP::SymbolInformation& b) -> int {
             return a.GetLocation().GetRange().GetStart().GetLine() < b.GetLocation().GetRange().GetStart().GetLine();
         });

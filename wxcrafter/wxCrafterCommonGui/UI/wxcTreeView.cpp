@@ -241,7 +241,7 @@ void wxcTreeView::OnChar(wxKeyEvent& event)
 {
     if (event.GetKeyCode() == WXK_DELETE) {
         // Fake the corresponding menu event and throw it at the tree, which is Connect()ed to GUICraftMainPanel
-        wxCommandEvent e(wxEVT_COMMAND_MENU_SELECTED, ID_DELETE_NODE);
+        wxCommandEvent e(wxEVT_COMMAND_MENU_SELECTED, GUICraftMainPanelBase::ID_DELETE_NODE);
         wxPostEvent(m_treeControls, e);
     } else {
         event.Skip();

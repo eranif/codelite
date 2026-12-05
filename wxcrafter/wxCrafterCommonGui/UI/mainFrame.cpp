@@ -728,7 +728,7 @@ void MainFrame::OnDeleteItem(wxCommandEvent& event)
         text->Replace(from, to, "");
 
     } else {
-        wxCommandEvent evt(wxEVT_COMMAND_MENU_SELECTED, ID_DELETE_NODE);
+        wxCommandEvent evt(wxEVT_COMMAND_MENU_SELECTED, GUICraftMainPanelBase::ID_DELETE_NODE);
         m_wxcView->GetEventHandler()->AddPendingEvent(evt);
     }
 }
@@ -741,7 +741,7 @@ void MainFrame::OnDeleteItemUI(wxUpdateUIEvent& event)
 
 void MainFrame::OnPreview(wxCommandEvent& event)
 {
-    wxCommandEvent evt(wxEVT_COMMAND_MENU_SELECTED, ID_SHOW_PREVIEW);
+    wxCommandEvent evt(wxEVT_COMMAND_MENU_SELECTED, GUICraftMainPanelBase::ID_SHOW_PREVIEW);
     m_wxcView->GetEventHandler()->AddPendingEvent(evt);
 }
 

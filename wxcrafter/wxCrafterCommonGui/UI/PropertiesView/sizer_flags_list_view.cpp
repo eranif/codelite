@@ -174,8 +174,9 @@ void SizerFlagsListView::DoUpdateUI(wxPropertyGrid* pg, wxUpdateUIEvent& event)
             "Flags.wxEXPAND",
             !hasACHoriz); // Still can't have wxALIGN_CENTER_HORIZONTAL plus wxEXPAND in a vertical boxsizer
         // Similarly for the relevant toolbar tools
-        event.Enable(!(event.GetId() == ID_TOOL_ALIGN_VCENTER || event.GetId() == ID_TOOL_ALIGN_BOTTOM ||
-                       ((event.GetId() == ID_TOOL_ALIGN_HCENTER) && hasEXPAND)));
+        event.Enable(!(event.GetId() == GUICraftMainPanelBase::ID_TOOL_ALIGN_VCENTER ||
+                       event.GetId() == GUICraftMainPanelBase::ID_TOOL_ALIGN_BOTTOM ||
+                       ((event.GetId() == GUICraftMainPanelBase::ID_TOOL_ALIGN_HCENTER) && hasEXPAND)));
 
     } else {
         pg->EnableProperty("Flags.wxALIGN_RIGHT", false); // Can't have wxALIGN_RIGHT in a horizontal boxsizer
@@ -188,7 +189,8 @@ void SizerFlagsListView::DoUpdateUI(wxPropertyGrid* pg, wxUpdateUIEvent& event)
         pg->EnableProperty("Flags.wxEXPAND",
                            !hasACVert); // Can't have wxALIGN_CENTER_VERTICAL plus wxEXPAND in a horizontal boxsizer
 
-        event.Enable(!(event.GetId() == ID_TOOL_ALIGN_HCENTER || (event.GetId() == ID_TOOL_ALIGN_RIGHT) ||
-                       ((event.GetId() == ID_TOOL_ALIGN_VCENTER) && hasEXPAND)));
+        event.Enable(!(event.GetId() == GUICraftMainPanelBase::ID_TOOL_ALIGN_HCENTER ||
+                       (event.GetId() == GUICraftMainPanelBase::ID_TOOL_ALIGN_RIGHT) ||
+                       ((event.GetId() == GUICraftMainPanelBase::ID_TOOL_ALIGN_VCENTER) && hasEXPAND)));
     }
 }

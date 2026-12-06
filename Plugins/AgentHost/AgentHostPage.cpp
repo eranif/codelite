@@ -537,13 +537,6 @@ void AgentHostPage::RestartAgentHost()
         return;
     }
 
-#ifdef __WXMSW__
-    if (m_agentTerminal && m_agentInfo.agent_type == AgentType::kCodex) {
-        // Shift-ENTER needs special handling for codex.
-        m_agentTerminal->GetTerminal()->UseWindowsShiftEnter(true);
-    }
-#endif
-
     m_splitter->Initialize(m_agentTerminal);
     GetTerminal()->RegisterTextClickedFilter([](const std::string&) -> bool { return true; });
 

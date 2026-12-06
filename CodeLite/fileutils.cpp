@@ -1068,7 +1068,6 @@ std::optional<FileUtils::Triplet> FileUtils::ParseTriplet(const wxString& line)
         return std::nullopt;
     }
 
-    int startSearchPos = 0;
     wxString drive;
     // Skip Windows drive letter if present (e.g., "C:")
     if (input.length() >= 2 && wxIsalpha(input[0]) && input[1] == ':') {

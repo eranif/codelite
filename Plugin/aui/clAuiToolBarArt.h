@@ -49,6 +49,7 @@ public:
     void DrawGripper(wxDC& dc, wxWindow* wnd, const wxRect& rect) override;
     void OnThemeChanged(wxCommandEvent& event);
     static void Finalise(wxAuiToolBar* toobar);
+    static void SetBitMap(wxAuiToolBarItem& item, const wxBitmap& bitmap);
     static void AddTool(wxAuiToolBar* toolbar,
                         int toolId,
                         const wxString& label,

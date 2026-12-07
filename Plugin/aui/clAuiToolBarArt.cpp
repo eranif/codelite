@@ -85,6 +85,17 @@ void clAuiToolBarArt::DrawGripper(wxDC& dc, wxWindow* wnd, const wxRect& rect)
     wxAuiDefaultToolBarArt::DrawGripper(dc, wnd, rect);
 }
 
+/*static*/ void clAuiToolBarArt::SetBitMap(wxAuiToolBarItem& item, const wxBitmap& bitmap)
+{
+    size_t brightness = DrawingUtils::IsThemeDark() ? 0 : 255;
+    // ConvertToDisabled() keeps the size and the scale factor of `bitmap`. Do not rescale the result to a fixed size:
+    // that drops the scale factor and gives a low resolution image on high DPI displays.
+    wxBitmap disabledBitmap = bitmap.ConvertToDisabled(brightness);
+    disabledBitmap.SetScaleFactor(bitmap.GetScaleFactor());
+    item.SetBitmap(bitmap);
+    item.SetDisabledBitmap(disabledBitmap);
+}
+
 void clAuiToolBarArt::AddTool(wxAuiToolBar* toolbar,
                               int toolId,
                               const wxString& label,

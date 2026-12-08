@@ -1,6 +1,8 @@
 #pragma once
 #include "gui.hpp"
 
+wxDECLARE_EVENT(wxEVT_WXC_LANGUAGE_CHANGED, wxCommandEvent);
+
 class wxcSettingsDlg : public wxcSettingsDlgBase
 {
 public:

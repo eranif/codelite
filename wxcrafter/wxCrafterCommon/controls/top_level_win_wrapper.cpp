@@ -258,6 +258,17 @@ void TopLevelWinWrapper::GenerateCode(const wxcProjectMetadata& project,
 
     dtorCode.Prepend(eventDisconnectCode);
 
+    wxString translationCode;
+    if (IsWindow()) {
+        auto collectTranslations = [&translationCode](auto&& self, const wxcWidget* widget) -> void {
+            translationCode << widget->DoGenereateTranslationCode();
+            for (const auto* child : widget->GetChildren()) {
+                self(self, child);
+            }
+        };
+        collectTranslations(collectTranslations, this);
+    }
+
     // Write the C++ file
     baseCpp << "\n"
             << BaseCtorImplPrefix() << "{\n"
@@ -287,6 +298,12 @@ void TopLevelWinWrapper::GenerateCode(const wxcProjectMetadata& project,
             << "{\n"
             << dtorCode << "}\n";
 
+    if (IsWindow()) {
+        baseCpp << "\nvoid " << baseClassName << "::Retranslate()\n"
+                << "{\n"
+                << FormatCode(translationCode) << "}\n";
+    }
+
     // Write any extra (i.e. not ctor/dtor) functions
     if (!extraFunctionsCodeImpl.empty()) {
         baseCpp << extraFunctionsCodeImpl; // Don't use FormatCode() here; it'd indent the signature etc too
@@ -305,6 +322,7 @@ void TopLevelWinWrapper::GenerateCode(const wxcProjectMetadata& project,
                << eventFunctions << "\n"
                << "public:\n"
                << extraFunctionsCodeDecl << BaseCtorDecl() << "    virtual ~" << baseClassName << "();\n"
+               << (IsWindow() ? "    virtual void Retranslate();\n" : "")
                << "};\n\n";
 
     if (baseOnly) {

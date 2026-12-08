@@ -1469,6 +1469,259 @@ wxString wxcWidget::Label() const
     return wxCrafter::UNDERSCORE(label);
 }
 
+wxString wxcWidget::DoGenereateTranslationCode() const
+{
+    if (!IsTopWindow() && !KeepAsClassMember()) {
+        return {};
+    }
+
+    wxString code;
+    const wxString name = IsTopWindow() ? "this" : GetName();
+
+    switch (GetType()) {
+    case ID_WXFRAME:
+    case ID_WXDIALOG:
+    case ID_WXWIZARD: {
+        if (auto title = PropertyString(PROP_TITLE); !title.empty()) {
+            code << name << "->SetTitle(" << wxCrafter::UNDERSCORE(title) << ");\n";
+            break;
+        }
+    }
+    case ID_WXBUTTON:
+    case ID_WXSTATICTEXT:
+    case ID_WXCHECKBOX:
+    case ID_WXRADIOBOX:
+    case ID_WXRADIOBUTTON:
+    case ID_WXTOGGLEBUTTON:
+    case ID_WXBITMAPTOGGLEBUTTON:
+    case ID_WXHYPERLINK:
+    case ID_WXCOLLAPSIBLEPANE: {
+        if (auto label = Label(); !label.empty()) {
+            code << name << "->SetLabel(" << label << ");\n";
+        }
+        break;
+    }
+    case ID_WXCOMMANDLINKBUTTON: {
+        if (auto label = Label(); !label.empty()) {
+            code << name << "->SetLabel(" << label << ");\n";
+        }
+        if (auto note = PropertyString(PROP_NOTE); !note.empty()) {
+            code << name << "->SetNote(" << wxCrafter::UNDERSCORE(note) << ");\n";
+        }
+        break;
+    }
+    case ID_WXSTATICBOXSIZER: {
+        if (auto label = Label(); !label.empty()) {
+            code << name << "->GetStaticBox()->SetLabel(" << label << ");\n";
+        }
+        break;
+    }
+    case ID_WXPANEL_NOTEBOOK_PAGE: {
+        if (auto label = Label(); !label.empty()) {
+            const auto* page = static_cast<const NotebookPageWrapper*>(this);
+            const auto* book = page->GetNotebook();
+            if (!book) {
+                break;
+            }
+
+            const wxString bookName = "this->" + book->GetName();
+            if (page->IsTreebookPage() && IsPropertyChecked(PROP_NULL_BOOK_PAGE)) {
+                const int index = page->GetPageIndex();
+                if (index != wxNOT_FOUND) {
+                    code << "if (" << index << " < " << bookName << "->GetPageCount() && !" << bookName << "->GetPage("
+                         << index << ")) {\n"
+                         << "    " << bookName << "->SetPageText(" << index << ", " << Label() << ");\n"
+                         << "}\n";
+                }
+            } else {
+                code << "for (size_t i = 0; i < " << bookName << "->GetPageCount(); ++i) {\n"
+                     << "    if (" << bookName << "->GetPage(i) == this->" << name << ") {\n"
+                     << "        " << bookName << "->SetPageText(i, " << Label() << ");\n"
+                     << "        break;\n"
+                     << "    }\n"
+                     << "}\n";
+            }
+            break;
+        }
+    }
+    case ID_WXMENU:
+    case ID_WXSUBMENU:
+    case ID_WXMENUITEM: {
+        const auto* parent = GetParent();
+        const auto* ancestor = parent;
+        while (ancestor && (ancestor->GetType() == ID_WXMENU || ancestor->GetType() == ID_WXSUBMENU)) {
+            ancestor = ancestor->GetParent();
+        }
+        if (!parent || (ancestor && ancestor->GetType() == ID_WXTOOLBARITEM)) {
+            break;
+        }
+
+        if (GetType() == ID_WXMENUITEM) {
+            if (WindowID() == "wxID_SEPARATOR" ||
+                wxCrafter::GetToolType(PropertyString(PROP_KIND)) == wxCrafter::TOOL_TYPE_SEPARATOR) {
+                break;
+            }
+
+            wxString label = PropertyString(PROP_LABEL);
+            const wxString accel = PropertyString(PROP_ACCELERATOR).Trim().Trim(false);
+            if (!accel.IsEmpty()) {
+                label << "\\t" << accel;
+            }
+            label.Trim().Trim(false);
+
+            code << name << "->SetItemLabel(" << wxCrafter::UNDERSCORE(label) << ");\n"
+                 << name << "->SetHelp(" << wxCrafter::UNDERSCORE(PropertyString(PROP_HELP)) << ");\n";
+            break;
+        }
+
+        const wxString parentName = parent->GetName();
+        if (parent->GetType() == ID_WXMENUBAR) {
+            code << "for (size_t i = 0; i < " << parentName << "->GetMenuCount(); ++i) {\n"
+                 << "    if (" << parentName << "->GetMenu(i) == this->" << name << ") {\n"
+                 << "        " << parentName << "->SetMenuLabel(i, "
+                 << wxCrafter::UNDERSCORE(PropertyString(PROP_LABEL)) << ");\n"
+                 << "        break;\n"
+                 << "    }\n"
+                 << "}\n";
+        } else if (parent->GetType() == ID_WXMENU || parent->GetType() == ID_WXSUBMENU) {
+            code << "for (auto* item : " << parentName << "->GetMenuItems()) {\n"
+                 << "    if (item->GetSubMenu() == this->" << name << ") {\n"
+                 << "        item->SetItemLabel(" << Label() << ");\n"
+                 << "        break;\n"
+                 << "    }\n"
+                 << "}\n";
+        }
+        break;
+    }
+    case ID_WXBOXSIZER:
+    case ID_WXFLEXGRIDSIZER:
+    case ID_WXBITMAPBUTTON:
+    case ID_WXTEXTCTRL:
+    case ID_WXPANEL_TOPLEVEL:
+    case ID_WXPANEL:
+    case ID_WXSTATICBITMAP:
+    case ID_WXCOMBOBOX:
+    case ID_WXCHOICE:
+    case ID_WXLISTBOX:
+    case ID_WXLISTCTRL:
+    case ID_WXLISTCTRL_COL:
+    case ID_WXSTATICLINE:
+    case ID_WXSLIDER:
+    case ID_WXGAUGE:
+    case ID_WXTREECTRL:
+    case ID_WXHTMLWIN:
+    case ID_WXRICHTEXT:
+    case ID_WXCHECKLISTBOX:
+    case ID_WXGRID:
+    case ID_WXSEARCHCTRL:
+    case ID_WXCOLORPICKER:
+    case ID_WXFONTPICKER:
+    case ID_WXFILEPICKER:
+    case ID_WXDIRPICKER:
+    case ID_WXDATEPICKER:
+    case ID_WXCALEDARCTRL:
+    case ID_WXSCROLLBAR:
+    case ID_WXSPINCTRL:
+    case ID_WXSPINBUTTON:
+    case ID_WXGENERICDIRCTRL:
+    case ID_WXSCROLLEDWIN:
+    case ID_WXNOTEBOOK:
+    case ID_WXTOOLBOOK:
+    case ID_WXLISTBOOK:
+    case ID_WXCHOICEBOOK:
+    case ID_WXTREEBOOK:
+    case ID_WXSPLITTERWINDOW:
+    case ID_WXSPLITTERWINDOW_PAGE:
+    case ID_WXWIZARDPAGE:
+    case ID_WXGRIDSIZER:
+    case ID_WXGRIDBAGSIZER:
+    case ID_WXSPACER:
+    case ID_WXTREEBOOK_SUB_PAGE:
+    case ID_WXAUINOTEBOOK:
+    case ID_WXMENUBAR:
+    case ID_WXTOOLBAR:
+    case ID_WXTOOLBARITEM:
+    case ID_WXAUITOOLBAR:
+    case ID_WXSTATUSBAR:
+    case ID_WXCUSTOMCONTROL:
+    case ID_WXSTC:
+    case ID_WXSTDDLGBUTTONSIZER:
+    case ID_WXSTDBUTTON:
+    case ID_WXDATAVIEWLISTCTRL:
+    case ID_WXDATAVIEWTREECTRL:
+    case ID_WXBANNERWINDOW:
+    case ID_WXDATAVIEWCOL:
+    case ID_WXDATAVIEWTREELISTCTRL:
+    case ID_WXCOLLAPSIBLEPANE_PANE:
+    case ID_WXINFOBAR:
+    case ID_WXINFOBARBUTTON:
+    case ID_WXWEBVIEW:
+    case ID_WXAUIMANAGER:
+    case ID_WXIMAGELIST:
+    case ID_WXBITMAP:
+    case ID_WXTIMER:
+    case ID_WXPOPUPWINDOW:
+    case ID_WXPROPERTYGRIDMANAGER:
+    case ID_WXPGPROPERTY:
+    case ID_WXPGPROPERTY_SUB:
+    case ID_WXRIBBONBAR:
+    case ID_WXRIBBONPAGE:
+    case ID_WXRIBBONPANEL:
+    case ID_WXRIBBONBUTTONBAR:
+    case ID_WXRIBBONBUTTON:
+    case ID_WXRIBBONHYBRIDBUTTON:
+    case ID_WXRIBBONDROPDOWNBUTTON:
+    case ID_WXRIBBONTOGGLEBUTTON:
+    case ID_WXRIBBONGALLERY:
+    case ID_WXRIBBONGALLERYITME:
+    case ID_WXRIBBONTOOLBAR:
+    case ID_WXRIBBONTOOL:
+    case ID_WXRIBBONHYBRIDTOOL:
+    case ID_WXRIBBONDROPDOWNTOOL:
+    case ID_WXRIBBONTOGGLETOOL:
+    case ID_WXRIBBONTOOLSEPARATOR:
+    case ID_WXTOOLBARITEM_SEPARATOR:
+    case ID_WXGLCANVAS:
+    case ID_WXGRIDCOL:
+    case ID_WXGRIDROW:
+    case ID_WXMEDIACTRL:
+    case ID_WXTREELISTCTRL:
+    case ID_WXTREELISTCTRLCOL:
+    case ID_WXSIMPLEBOOK:
+    case ID_WXTASKBARICON:
+    case ID_WXAUITOOLBARLABEL:
+    case ID_WXAUITOOLBARITEM_SPACE:
+    case ID_WXAUITOOLBARITEM_STRETCHSPACE:
+    case ID_WXTOOLBARITEM_STRETCHSPACE:
+    case ID_WXAUITOOLBARTOPLEVEL:
+    case ID_WXANIMATIONCTRL:
+    case ID_WXBITMAPCOMBOBOX:
+    case ID_WXREARRANGELIST:
+    case ID_WXSIMPLEHTMLLISTBOX:
+    case ID_WXACTIVITYINDICATOR:
+    case ID_WXTIMEPICKERCTRL:
+    case ID_WXPOPUPTRANSIENTWINDOW:
+    case ID_WXWRAPSIZER:
+    case ID_WXSPINCTRLDOUBLE:
+    case ID_WXEDITABLELISTBOX:
+    case ID_WXHTMLLISTBOX:
+    case ID_WXVLISTBOX:
+        break;
+    }
+    if (GetWidgetType() == TYPE_CONTROL || GetWidgetType() == TYPE_CONTAINER || IsTopWindow()) {
+        wxString tip = PropertyString(PROP_TOOLTIP);
+        tip.Trim().Trim(false);
+        if (!tip.IsEmpty()) {
+            code << name << "->SetToolTip(" << wxCrafter::UNDERSCORE(tip) << ");\n";
+        }
+    }
+
+    if (!code.IsEmpty()) {
+        WrapInIfBlockIfNeeded(code);
+    }
+    return code;
+}
+
 wxString wxcWidget::Size() const
 {
     wxString size = PropertyString(PROP_SIZE);

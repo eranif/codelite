@@ -4063,6 +4063,30 @@ int clEditor::GetCurrLineHeight()
     return hh;
 }
 
+std::vector<std::pair<int, int>> clEditor::GetVisibleTextRanges()
+{
+    // GetFirstVisibleLine() counts rows on the screen: a wrapped line takes several of them and a folded line none.
+    // DocLineFromVisible() turns a row into a line of the document
+    const int firstRow = GetFirstVisibleLine();
+    const int firstLine = DocLineFromVisible(firstRow);
+    const int lastLine = std::min(DocLineFromVisible(firstRow + LinesOnScreen()), GetLineCount() - 1);
+
+    std::vector<std::pair<int, int>> ranges;
+    for (int line = firstLine; line <= lastLine; ++line) {
+        if (!GetLineVisible(line)) {
+            continue; // Folded
+        }
+        const int start = PositionFromLine(line);
+        const int end = start + LineLength(line);
+        if (!ranges.empty() && ranges.back().second == start) {
+            ranges.back().second = end;
+        } else {
+            ranges.push_back({start, end});
+        }
+    }
+    return ranges;
+}
+
 void clEditor::DoHighlightWord()
 {
     // Read the primary selected text
@@ -4095,60 +4119,17 @@ void clEditor::DoHighlightWord()
             start = std::max(matchEnd, matchStart + 1);
         }
     };
-    int firstVisibleLine = GetFirstVisibleLine();
-    int lastDocLine = LineFromPosition(GetLength());
-    int offset = PositionFromLine(firstVisibleLine);
-
-    if (GetAllLinesVisible()) {
-        // The simple case: there aren't any folds
-        int lastLine = firstVisibleLine + LinesOnScreen();
-        lastLine = std::min(lastLine, lastDocLine);
-        int lastPos = PositionFromLine(lastLine) + LineLength(lastLine);
-        search_range(offset, lastPos);
-    } else {
-
-        // There are folds, so we have to process each visible section separately
-        firstVisibleLine = DocLineFromVisible(firstVisibleLine); // This copes with folds above the displayed lines
-        int lineCount(0);
-        int nextLineToProcess(firstVisibleLine);
-        int screenLines(LinesOnScreen());
-        while (lineCount < screenLines && nextLineToProcess <= lastDocLine) {
-            int offset(-1);
-            int line = nextLineToProcess;
-
-            // Skip over any invisible lines
-            while (!GetLineVisible(line) && line < lastDocLine) {
-                ++line;
-            }
-
-            // EOF?
-            if (line >= lastDocLine)
-                break;
-
-            while (GetLineVisible(line) && line <= lastDocLine) {
-                if (offset == -1) {
-                    offset = PositionFromLine(line); // Get offset value the first time through
-                }
-                ++line;
-                ++lineCount;
-                if (lineCount >= screenLines) {
-                    break;
-                }
-            }
-            line = std::min(line, lastDocLine);
-            nextLineToProcess = line;
-
-            int lastPos = PositionFromLine(nextLineToProcess) + LineLength(nextLineToProcess);
-            search_range(offset, lastPos);
-        }
+    const auto ranges = GetVisibleTextRanges();
+    for (const auto& [rangeStart, rangeEnd] : ranges) {
+        search_range(rangeStart, rangeEnd);
     }
 
     SetSearchFlags(savedSearchFlags);
     SetTargetRange(savedTargetStart, savedTargetEnd);
 
-    // Keep the first offset
+    // Keep what was searched
     m_highlightedWordInfo.Clear();
-    m_highlightedWordInfo.SetFirstOffset(offset);
+    m_highlightedWordInfo.SetRanges(ranges);
     m_highlightedWordInfo.SetWord(word);
     HighlightWord(output);
 }
@@ -5352,7 +5333,7 @@ void clEditor::OnTimer(wxTimerEvent& event)
         int mainSelectionEnd = GetSelectionNEnd(GetMainSelection());
 
         wxString selectedText = GetTextRange(mainSelectionStart, mainSelectionEnd);
-        if (!m_highlightedWordInfo.IsValid(this)) {
+        if (!m_highlightedWordInfo.IsValid(GetVisibleTextRanges())) {
 
             // Check to see if we have marker already on
             // we got a selection

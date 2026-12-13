@@ -185,33 +185,32 @@ private:
     struct MarkWordInfo {
     private:
         bool m_hasMarkers;
-        int m_firstOffset;
+        std::vector<std::pair<int, int>> m_ranges; // The positions that were searched
         wxString m_word;
 
     public:
         MarkWordInfo()
             : m_hasMarkers(false)
-            , m_firstOffset(wxNOT_FOUND)
         {
         }
 
         void Clear()
         {
             m_hasMarkers = false;
-            m_firstOffset = wxNOT_FOUND;
+            m_ranges.clear();
             m_word.Clear();
         }
 
-        bool IsValid(wxStyledTextCtrl* ctrl) const
+        /// Are there markers, and were they set for what is now on the screen?
+        bool IsValid(const std::vector<std::pair<int, int>>& visibleRanges) const
         {
-            return ctrl->PositionFromLine(ctrl->GetFirstVisibleLine()) == m_firstOffset && m_hasMarkers;
+            return m_hasMarkers && m_ranges == visibleRanges;
         }
 
         // setters/getters
-        void SetFirstOffset(int firstOffset) { this->m_firstOffset = firstOffset; }
+        void SetRanges(const std::vector<std::pair<int, int>>& ranges) { this->m_ranges = ranges; }
         void SetHasMarkers(bool hasMarkers) { this->m_hasMarkers = hasMarkers; }
         void SetWord(const wxString& word) { this->m_word = word; }
-        int GetFirstOffset() const { return m_firstOffset; }
         bool IsHasMarkers() const { return m_hasMarkers; }
         const wxString& GetWord() const { return m_word; }
     };
@@ -1034,6 +1033,8 @@ private:
     bool SaveToFile(const wxFileName& fileName);
     void BraceMatch(bool bSelRegion);
     void BraceMatch(long pos);
+    /// The ranges of positions that are on the screen: one for each block of lines that no fold splits
+    std::vector<std::pair<int, int>> GetVisibleTextRanges();
     void DoHighlightWord();
     bool IsOpenBrace(int position);
     bool IsCloseBrace(int position);

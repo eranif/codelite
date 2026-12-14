@@ -35,6 +35,7 @@ protected:
 public:
     explicit wxcTreeView(wxWindow* parent);
     ~wxcTreeView() override;
+    void Retranslate() override;
 
     clTreeCtrl* GetTree() { return m_treeControls; }
     wxSplitterWindow* GetSplitter() { return m_splitter347; }

@@ -6,6 +6,7 @@
 namespace
 {
 wxString PLACE_HOLDER = "";
+constexpr auto EVENT_HANDLERS_CATEGORY = "eventHandlers";
 
 wxBorder GetControlBorder()
 {
@@ -35,10 +36,19 @@ EventsTableListView::~EventsTableListView()
     Disconnect(wxEVT_PG_CHANGED, wxPropertyGridEventHandler(EventsTableListView::OnPropertyChanged), nullptr, this);
 }
 
+void EventsTableListView::Retranslate()
+{
+    auto* grid = GetGrid();
+    if (auto* category = grid->GetPropertyByName(EVENT_HANDLERS_CATEGORY)) {
+        grid->SetPropertyLabel(category, _("Event Handlers"));
+        grid->Refresh();
+    }
+}
+
 void EventsTableListView::Construct(EventsEditorPane* dlg, wxcWidget* control, const EventsDatabase& events)
 {
     wxPropertyGrid* grid = GetGrid();
-    grid->Append(new wxPropertyCategory(_("Event Handlers")));
+    grid->Append(new wxPropertyCategory(_("Event Handlers"), EVENT_HANDLERS_CATEGORY));
 
     m_dlg = dlg;
     m_eventsDb = &events;

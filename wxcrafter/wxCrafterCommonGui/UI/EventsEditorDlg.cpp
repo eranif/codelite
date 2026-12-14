@@ -50,6 +50,17 @@ EventsEditorPane::~EventsEditorPane()
         wxEVT_PG_DOUBLE_CLICK, wxPropertyGridEventHandler(EventsEditorPane::OnDoubleClick), nullptr, this);
 }
 
+void EventsEditorPane::Retranslate()
+{
+    EventsEditorPaneBase::Retranslate();
+    if (m_control) {
+        m_staticTextEventsPaneTitle->SetLabel(_("Showing events for - ") + m_control->GetName());
+    }
+    m_controlEventsTable->Retranslate();
+    m_inheritedEventsTable->Retranslate();
+    Layout();
+}
+
 void EventsEditorPane::DoInitialize()
 {
     if (m_control) {

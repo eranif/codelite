@@ -1,5 +1,6 @@
 #include "wxc_settings.h"
 
+#include "file_logger.h"
 #include "json_utils.h"
 #include "wxgui_helpers.h"
 
@@ -30,6 +31,23 @@ wxcSettings::wxcSettings()
     }
     languages.Insert("en", 0);
     return languages;
+}
+
+void wxcSettings::LoadTranslationsForSelectedLanguage()
+{
+    auto translations = std::make_unique<wxTranslations>();
+    // Language should be set before to add catalogs
+    clDEBUG() << "Set language to" << m_language;
+    translations->SetLanguage(m_language);
+    if (!translations->AddStdCatalog()) {
+        clWARNING() << "Cannot find standard wx catalog";
+    }
+    if (translations->AddCatalog("codelite")) {
+        clDEBUG() << "wxCrafter catalog found";
+    } else {
+        clWARNING() << "Cannot find wxCrafter catalog";
+    }
+    wxTranslations::Set(translations.release());
 }
 
 void wxcSettings::Load()

@@ -209,57 +209,49 @@ MainFrame::MainFrame(wxWindow* parent, IManager* manager)
     InitializeAllImageHandlers();
     AddMyXmlHandlers();
 
+    m_mainToolbar->SetToolBitmapSize(BMP_SIZE);
     if (m_mgr) {
         // Use CodeLite's images.
         auto images = m_mgr->GetStdIcons();
-        m_mainToolbar->SetToolBitmapSize(BMP_SIZE);
-        clAuiToolBarArt::AddTool(
-            m_mainToolbar, wxID_BACKWARD, _("Back to CodeLite"), images->GetBundle("back").GetBitmapFor(m_mainToolbar));
-        clAuiToolBarArt::AddTool(
-            m_mainToolbar, wxID_NEW, _("New Project"), images->GetBundle("file_new").GetBitmapFor(m_mainToolbar));
-        clAuiToolBarArt::AddTool(
-            m_mainToolbar, wxID_OPEN, _("Open Project"), images->GetBundle("file_open").GetBitmapFor(m_mainToolbar));
-        m_mainToolbar->SetToolDropDown(wxID_OPEN, true);
-        clAuiToolBarArt::AddTool(
-            m_mainToolbar, wxID_CLOSE, _("Close"), images->GetBundle("file_close").GetBitmapFor(m_mainToolbar));
-        clAuiToolBarArt::AddTool(
-            m_mainToolbar, wxID_SAVE, _("Save"), images->GetBundle("file_save").GetBitmapFor(m_mainToolbar));
-        m_mainToolbar->AddSeparator();
-        clAuiToolBarArt::AddTool(
-            m_mainToolbar, wxID_UNDO, _("Undo"), images->GetBundle("undo").GetBitmapFor(m_mainToolbar));
-        clAuiToolBarArt::AddTool(
-            m_mainToolbar, wxID_REDO, _("Redo"), images->GetBundle("redo").GetBitmapFor(m_mainToolbar));
-        m_mainToolbar->AddSeparator();
-        clAuiToolBarArt::AddTool(
-            m_mainToolbar, wxID_FIND, _("Find"), images->GetBundle("find").GetBitmapFor(m_mainToolbar));
-        m_mainToolbar->AddSeparator();
-        clAuiToolBarArt::AddTool(m_mainToolbar,
-                                 XRCID("generate-code"),
-                                 _("Generate Code"),
-                                 images->GetBundle("execute").GetBitmapFor(m_mainToolbar));
 
-        m_mainToolbar->Bind(wxEVT_TOOL, &MainFrame::OnSwitchToCodelite, this, wxID_BACKWARD);
-        m_mainToolbar->Bind(wxEVT_UPDATE_UI, &MainFrame::OnSwitchToCodeliteUI, this, wxID_BACKWARD);
+        const struct {
+            int toolId;
+            const char* name;
+        } toolbarItems[] = {
+            {wxID_BACKWARD, "back"},
+            {wxID_NEW, "file_new"},
+            {wxID_OPEN, "file_open"},
+            {wxID_CLOSE, "file_close"},
+            {wxID_SAVE, "file_save"},
+            {wxID_UNDO, "undo"},
+            {wxID_REDO, "redo"},
+            {wxID_FIND, "find"},
+            {XRCID("generate-code"), "execute"},
+        };
+        for (const auto& item : toolbarItems) {
+            clAuiToolBarArt::SetBitMap(
+                *m_mainToolbar->FindTool(item.toolId), images->GetBundle(item.name).GetBitmapFor(m_mainToolbar));
+        }
     } else {
+        m_mainToolbar->DeleteTool(wxID_BACKWARD);
         // Stand alone build: Use wxWidgets images.
-        m_mainToolbar->SetToolBitmapSize(BMP_SIZE);
-        m_mainToolbar->AddTool(
-            wxID_NEW, _("New Project"), wxArtProvider::GetBitmap(wxART_NEW, wxART_TOOLBAR, BMP_SIZE));
-        m_mainToolbar->AddTool(
-            wxID_OPEN, _("Open Project"), wxArtProvider::GetBitmap(wxART_FILE_OPEN, wxART_TOOLBAR, BMP_SIZE));
-        m_mainToolbar->SetToolDropDown(wxID_OPEN, true);
-        m_mainToolbar->AddTool(wxID_CLOSE, _("Close"), wxArtProvider::GetBitmap(wxART_CLOSE, wxART_TOOLBAR, BMP_SIZE));
-        m_mainToolbar->AddTool(
-            wxID_SAVE, _("Save"), wxArtProvider::GetBitmap(wxART_FILE_SAVE, wxART_TOOLBAR, BMP_SIZE));
-        m_mainToolbar->AddSeparator();
-        m_mainToolbar->AddTool(wxID_UNDO, _("Undo"), wxArtProvider::GetBitmap(wxART_UNDO, wxART_TOOLBAR, BMP_SIZE));
-        m_mainToolbar->AddTool(wxID_REDO, _("Redo"), wxArtProvider::GetBitmap(wxART_REDO, wxART_TOOLBAR, BMP_SIZE));
-        m_mainToolbar->AddSeparator();
-        m_mainToolbar->AddTool(wxID_FIND, _("Find"), wxArtProvider::GetBitmap(wxART_FIND, wxART_TOOLBAR, BMP_SIZE));
-        m_mainToolbar->AddSeparator();
-        m_mainToolbar->AddTool(XRCID("generate-code"),
-                               _("Generate Code"),
-                               wxArtProvider::GetBitmap(wxART_GO_DOWN, wxART_TOOLBAR, BMP_SIZE));
+        const struct {
+            int toolId;
+            wxArtID artId;
+        } toolbarItems[] = {
+            {wxID_NEW, wxART_NEW},
+            {wxID_OPEN, wxART_FILE_OPEN},
+            {wxID_CLOSE, wxART_CLOSE},
+            {wxID_SAVE, wxART_FILE_SAVE},
+            {wxID_UNDO, wxART_UNDO},
+            {wxID_REDO, wxART_REDO},
+            {wxID_FIND, wxART_FIND},
+            {XRCID("generate-code"), wxART_GO_DOWN},
+        };
+        for (const auto& item : toolbarItems) {
+            clAuiToolBarArt::SetBitMap(
+                *m_mainToolbar->FindTool(item.toolId), wxArtProvider::GetBitmap(item.artId, wxART_TOOLBAR, BMP_SIZE));
+        }
     }
 
     WizardPageWrapper::isActiveWizardPage = [](const wxcWidget* page) {
@@ -278,28 +270,6 @@ MainFrame::MainFrame(wxWindow* parent, IManager* manager)
         return rl.GetPlaceHolder16ImagePath().GetFullPath();
     };
     m_mainToolbar->Realize();
-
-    m_mainToolbar->Bind(wxEVT_TOOL, &MainFrame::OnNewProject, this, wxID_NEW);
-    m_mainToolbar->Bind(wxEVT_AUITOOLBAR_TOOL_DROPDOWN, &MainFrame::OnOpenMenu, this, wxID_OPEN);
-    m_mainToolbar->Bind(wxEVT_UPDATE_UI, &MainFrame::OnOpenUI, this, wxID_OPEN);
-
-    m_mainToolbar->Bind(wxEVT_TOOL, &MainFrame::OnClose, this, wxID_CLOSE);
-    m_mainToolbar->Bind(wxEVT_UPDATE_UI, &MainFrame::OnCloseUI, this, wxID_CLOSE);
-
-    m_mainToolbar->Bind(wxEVT_TOOL, &MainFrame::OnSave, this, wxID_SAVE);
-    m_mainToolbar->Bind(wxEVT_UPDATE_UI, &MainFrame::OnSaveUI, this, wxID_SAVE);
-
-    m_mainToolbar->Bind(wxEVT_TOOL, &MainFrame::OnUndo, this, wxID_UNDO);
-    m_mainToolbar->Bind(wxEVT_UPDATE_UI, &MainFrame::OnUndoUI, this, wxID_UNDO);
-
-    m_mainToolbar->Bind(wxEVT_TOOL, &MainFrame::OnRedo, this, wxID_REDO);
-    m_mainToolbar->Bind(wxEVT_UPDATE_UI, &MainFrame::OnRedoUI, this, wxID_REDO);
-
-    m_mainToolbar->Bind(wxEVT_TOOL, &MainFrame::OnOpenFindDialog, this, wxID_FIND);
-    m_mainToolbar->Bind(wxEVT_UPDATE_UI, &MainFrame::OnFindUI, this, wxID_FIND);
-
-    m_mainToolbar->Bind(wxEVT_TOOL, &MainFrame::OnGenerateCode, this, XRCID("generate-code"));
-    m_mainToolbar->Bind(wxEVT_UPDATE_UI, &MainFrame::OnGenerateCodeUI, this, XRCID("generate-code"));
 
     wxIconBundle icons;
     wxCrafter::ResourceLoader rl;

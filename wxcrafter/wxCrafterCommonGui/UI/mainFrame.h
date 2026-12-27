@@ -42,13 +42,13 @@ protected:
     void OnEditCustomControl(wxCommandEvent& event) override;
     void OnNewCustomControl(wxCommandEvent& event) override;
     virtual void OnOpen(wxCommandEvent& event);
-    virtual void OnOpenMenu(wxAuiToolBarEvent& event);
-    virtual void OnNewProject(wxCommandEvent& event);
-    virtual void OnOpenUI(wxUpdateUIEvent& event);
-    virtual void OnCloseUI(wxUpdateUIEvent& event);
+    void OnOpenMenu(wxAuiToolBarEvent& event) override;
+    void OnNewProject(wxCommandEvent& event) override;
+    void OnOpenUI(wxUpdateUIEvent& event) override;
+    void OnCloseUI(wxUpdateUIEvent& event) override;
     void OnSaveUI(wxUpdateUIEvent& event) override;
     void OnPasteUI(wxUpdateUIEvent& event) override;
-    virtual void OnSwitchToCodeliteUI(wxUpdateUIEvent& event);
+    void OnSwitchToCodeliteUI(wxUpdateUIEvent& event) override;
     void OnSettings(wxCommandEvent& event) override;
     virtual void OnProjectClosed(wxCommandEvent& event);
     void OnHide(wxCommandEvent& event) override;
@@ -57,7 +57,7 @@ protected:
     void OnImportSmith(wxCommandEvent& event) override;
     void OnImportXRC(wxCommandEvent& event) override;
     void OnRename(wxCommandEvent& event) override;
-    virtual void OnSwitchToCodelite(wxCommandEvent& event);
+    void OnSwitchToCodelite(wxCommandEvent& event) override;
     void OnBuild(wxCommandEvent& event) override;
     void OnBuildUI(wxUpdateUIEvent& event) override;
     void OnCopy(wxCommandEvent& event) override;
@@ -72,7 +72,7 @@ protected:
     void OnDeleteItemUI(wxUpdateUIEvent& event) override;
     void OnPreview(wxCommandEvent& event) override;
     void OnPreviewUI(wxUpdateUIEvent& event) override;
-    virtual void OnClose(wxCommandEvent& event);
+    void OnClose(wxCommandEvent& event) override;
     void OnSave(wxCommandEvent& event) override;
     void OnReload(wxCommandEvent& event) override;
     void OnReloadUI(wxUpdateUIEvent& event) override;

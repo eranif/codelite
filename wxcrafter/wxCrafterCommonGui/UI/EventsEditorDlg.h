@@ -9,9 +9,6 @@ class EventsEditorPane : public EventsEditorPaneBase
 {
     wxcWidget* m_control;
 
-public:
-    static wxString PANE_NAME;
-
 protected:
     void DoInitialize();
 

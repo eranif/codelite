@@ -5,8 +5,6 @@
 #include "event_notifier.h"
 #include "wxc_widget.h"
 
-wxString EventsEditorPane::PANE_NAME = "Control Events";
-
 EventsEditorPane::EventsEditorPane(wxWindow* parent, wxcWidget* control)
     : EventsEditorPaneBase(parent)
     , m_control(control)

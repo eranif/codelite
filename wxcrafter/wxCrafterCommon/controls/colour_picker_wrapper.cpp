@@ -15,8 +15,8 @@ ColourPickerWrapper::ColourPickerWrapper()
     PREPEND_STYLE(wxCLRP_USE_TEXTCTRL, false);
     PREPEND_STYLE(wxCLRP_SHOW_LABEL, false);
 
-    SetPropertyString(_("Common Settings"), "wxColourPickerCtrl");
-    Add<ColorProperty>(PROP_VALUE, wxT("<Default>"), _("Colour"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxColourPickerCtrl");
+    Add<ColorProperty>(PROP_VALUE, wxT("<Default>"), wxTRANSLATE("Colour"));
     RegisterEvent(wxT("wxEVT_COMMAND_COLOURPICKER_CHANGED"),
                   wxT("wxColourPickerEvent"),
                   wxTRANSLATE("The user changed the colour selected in the control either using the button or using text "

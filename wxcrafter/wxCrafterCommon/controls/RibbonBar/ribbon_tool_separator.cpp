@@ -11,8 +11,8 @@ RibbonToolSeparator::RibbonToolSeparator()
     m_properties.Clear();
     m_sizerFlags.Clear();
 
-    Add<CategoryProperty>(_("wxRibbonToolBar Separator"));
-    Add<StringProperty>(PROP_NAME, wxT(""), _("Name"));
+    Add<CategoryProperty>(wxTRANSLATE("wxRibbonToolBar Separator"));
+    Add<StringProperty>(PROP_NAME, wxT(""), wxTRANSLATE("Name"));
 
     m_namePattern = "m_separator";
     SetName(GenerateName());

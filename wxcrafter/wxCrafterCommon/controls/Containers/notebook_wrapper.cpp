@@ -7,7 +7,7 @@
 NotebookWrapper::NotebookWrapper()
     : NotebookBaseWrapper(ID_WXNOTEBOOK)
 {
-    SetPropertyString(_("Common Settings"), "wxNotebook");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxNotebook");
     PREPEND_STYLE_FALSE(wxNB_FIXEDWIDTH);
     PREPEND_STYLE_FALSE(wxNB_MULTILINE);
     PREPEND_STYLE_FALSE(wxNB_NOPAGETHEME);

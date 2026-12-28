@@ -7,7 +7,7 @@
 MenuBarWrapper::MenuBarWrapper()
     : wxcWidget(ID_WXMENUBAR)
 {
-    SetPropertyString(_("Common Settings"), "wxMenuBar");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxMenuBar");
     m_styles.Clear();
     PREPEND_STYLE_FALSE(wxMB_DOCKABLE);
 

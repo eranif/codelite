@@ -5,7 +5,7 @@
 TreeListCtrlWrapper::TreeListCtrlWrapper()
     : wxcWidget(ID_WXTREELISTCTRL)
 {
-    SetPropertyString(_("Common Settings"), "wxTreeListCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxTreeListCtrl");
     PREPEND_STYLE(wxTL_SINGLE, false);
     PREPEND_STYLE(wxTL_MULTIPLE, false);
     PREPEND_STYLE(wxTL_CHECKBOX, false);

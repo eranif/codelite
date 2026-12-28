@@ -27,16 +27,16 @@ DialogWrapper::DialogWrapper()
     RegisterEvent(wxT("wxEVT_ACTIVATE"), wxT("wxActivateEvent"), wxTRANSLATE("Process a wxEVT_ACTIVATE event"));
     RegisterEvent(wxT("wxEVT_ACTIVATE_APP"), wxT("wxActivateEvent"), wxTRANSLATE("Process a wxEVT_ACTIVATE_APP event"));
 
-    SetPropertyString(_("Common Settings"), "wxDialog");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxDialog");
     DoSetPropertyStringValue(PROP_TITLE, _("My Dialog"));
     m_namePattern = wxT("MyDialog");
 
-    Add<CategoryProperty>(_("Dialog Icons"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_16, wxT(""), _("Select a 16x16 bitmap"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_32, wxT(""), _("Select a 32x32 bitmap"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_64, wxT(""), _("Select a 64x64 bitmap"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_128, wxT(""), _("Select a 128x128 bitmap"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_256, wxT(""), _("Select a 256x256 bitmap"));
+    Add<CategoryProperty>(wxTRANSLATE("Dialog Icons"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_16, wxT(""), wxTRANSLATE("Select a 16x16 bitmap"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_32, wxT(""), wxTRANSLATE("Select a 32x32 bitmap"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_64, wxT(""), wxTRANSLATE("Select a 64x64 bitmap"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_128, wxT(""), wxTRANSLATE("Select a 128x128 bitmap"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_256, wxT(""), wxTRANSLATE("Select a 256x256 bitmap"));
     SetName(GenerateName());
 }
 

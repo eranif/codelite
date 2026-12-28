@@ -10,9 +10,9 @@ RadioButtonWrapper::RadioButtonWrapper()
     PREPEND_STYLE(wxRB_GROUP, false);
     PREPEND_STYLE(wxRB_SINGLE, false);
 
-    SetPropertyString(_("Common Settings"), "wxRadioButton");
-    Add<StringProperty>(PROP_LABEL, _("My RadioButton"), _("Label"));
-    Add<BoolProperty>(PROP_VALUE, true, _("Initial value"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRadioButton");
+    Add<StringProperty>(PROP_LABEL, _("My RadioButton"), wxTRANSLATE("Label"));
+    Add<BoolProperty>(PROP_VALUE, true, wxTRANSLATE("Initial value"));
 
     RegisterEventCommand(wxT("wxEVT_COMMAND_RADIOBUTTON_SELECTED"),
                          _("Process a wxEVT_COMMAND_RADIOBUTTON_SELECTED event, when the radiobutton is clicked."));

@@ -3,7 +3,7 @@
 RibbonGalleryWrapper::RibbonGalleryWrapper()
     : wxcWidget(ID_WXRIBBONGALLERY)
 {
-    SetPropertyString(_("Common Settings"), "wxRibbonGallery");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRibbonGallery");
     RegisterEvent("wxEVT_COMMAND_RIBBONGALLERY_SELECTED",
                   "wxRibbonGalleryEvent",
                   wxTRANSLATE("Triggered when the user selects an item from the gallery. Note that the ID is that of the "

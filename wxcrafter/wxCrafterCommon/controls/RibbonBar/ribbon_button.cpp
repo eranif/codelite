@@ -26,10 +26,10 @@ RibbonButtonBase::RibbonButtonBase(int type)
         selection = 3;
     }
 
-    Add<StringProperty>(PROP_LABEL, _("Button"), _("The button label"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", _("Select the bitmap file"));
-    Add<StringProperty>(PROP_HELP, "Help String", _("Help string"));
-    Add<ChoiceProperty>(PROP_KIND, kind, selection, _("The button type"));
+    Add<StringProperty>(PROP_LABEL, _("Button"), wxTRANSLATE("The button label"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", wxTRANSLATE("Select the bitmap file"));
+    Add<StringProperty>(PROP_HELP, _("Help String"), wxTRANSLATE("Help string"));
+    Add<ChoiceProperty>(PROP_KIND, kind, selection, wxTRANSLATE("The button type"));
 
     if (m_isButtonBar) {
         if (wxcWidget::placeHolderImageFullPathGetter) {

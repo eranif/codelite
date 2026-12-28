@@ -3,10 +3,6 @@
 VirtualFolderProperty::VirtualFolderProperty(const wxString& label, const wxString& path, const wxString& tooltip)
     : PropertyBase(tooltip)
 {
-    wxString tip;
-    tip << GetTooltip() << _("\n ** Click to select different virtual folder **");
-
-    SetTooltip(tip);
     SetLabel(label);
     SetValue(path);
 }

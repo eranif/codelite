@@ -10,9 +10,9 @@
 ToggleButtonWrapper::ToggleButtonWrapper()
     : wxcWidget(ID_WXTOGGLEBUTTON)
 {
-    SetPropertyString(_("Common Settings"), "wxToggleButton");
-    Add<StringProperty>(PROP_LABEL, _("My Button"), _("The button label"));
-    Add<BoolProperty>(PROP_CHECKED, false, _("The button initial state"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxToggleButton");
+    Add<StringProperty>(PROP_LABEL, _("My Button"), wxTRANSLATE("The button label"));
+    Add<BoolProperty>(PROP_CHECKED, false, wxTRANSLATE("The button initial state"));
 
     PREPEND_STYLE(wxBU_BOTTOM, false);
     PREPEND_STYLE(wxBU_EXACTFIT, false);

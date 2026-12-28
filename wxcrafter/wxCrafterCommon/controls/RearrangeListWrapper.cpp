@@ -4,7 +4,7 @@
 
 RearrangeListWrapper::RearrangeListWrapper()
 {
-    SetPropertyString(_("Common Settings"), "wxRearrangeList");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRearrangeList");
     SetType(ID_WXREARRANGELIST);
     m_namePattern = "m_rearrangelist";
     SetName(GenerateName());

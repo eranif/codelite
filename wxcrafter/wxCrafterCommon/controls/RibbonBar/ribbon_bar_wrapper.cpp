@@ -41,12 +41,12 @@ RibbonBarWrapper::RibbonBarWrapper()
     PREPEND_STYLE_FALSE(wxRIBBON_BAR_SHOW_PANEL_EXT_BUTTONS);
     PREPEND_STYLE_FALSE(wxRIBBON_BAR_SHOW_PANEL_MINIMISE_BUTTONS);
 
-    SetPropertyString(_("Common Settings"), "wxRibbonBar");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRibbonBar");
     DelProperty(PROP_CONTROL_SPECIFIC_SETTINGS);
     Add<CategoryProperty>("wxRibbonBar");
 
     const wxArrayString themes = {"Default", "Generic", "MSW"};
-    Add<ChoiceProperty>(PROP_RIBBON_THEME, themes, 0, _("Select the ribbon bar theme"));
+    Add<ChoiceProperty>(PROP_RIBBON_THEME, themes, 0, wxTRANSLATE("Select the ribbon bar theme"));
     m_namePattern = "m_ribbonBar";
     SetName(GenerateName());
 }

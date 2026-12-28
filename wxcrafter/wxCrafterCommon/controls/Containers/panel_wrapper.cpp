@@ -3,7 +3,7 @@
 PanelWrapper::PanelWrapper()
     : wxcWidget(ID_WXPANEL)
 {
-    SetPropertyString(_("Common Settings"), "wxPanel");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxPanel");
     // Enable the 'wxTAB_TRAVERSAL' style
     EnableStyle(wxT("wxTAB_TRAVERSAL"), true);
     m_namePattern = wxT("m_panel");

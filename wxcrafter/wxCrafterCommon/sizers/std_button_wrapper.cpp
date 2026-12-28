@@ -25,10 +25,10 @@ StdButtonWrapper::StdButtonWrapper()
     RegisterEventCommand(wxT("wxEVT_COMMAND_BUTTON_CLICKED"),
                          _("Process a wxEVT_COMMAND_BUTTON_CLICKED event, when the button is clicked."));
 
-    Add<CategoryProperty>(_("Standard wxButton"));
-    Add<ChoiceProperty>(PROP_WINDOW_ID, ids, 0, _("Button ID"));
-    Add<StringProperty>(PROP_NAME, wxT(""), _("C++ member name"));
-    Add<MultiStringsProperty>(PROP_TOOLTIP, _("Tooltip"), wxT("\\n"), _("Tooltip text:"));
+    Add<CategoryProperty>(wxTRANSLATE("Standard wxButton"));
+    Add<ChoiceProperty>(PROP_WINDOW_ID, ids, 0, wxTRANSLATE("Button ID"));
+    Add<StringProperty>(PROP_NAME, wxT(""), wxTRANSLATE("C++ member name"));
+    Add<MultiStringsProperty>(PROP_TOOLTIP, wxTRANSLATE("Tooltip"), wxT("\\n"), wxTRANSLATE("Tooltip text:"));
     Add<BoolProperty>(PROP_DEFAULT_BUTTON, false, wxT("Make this button the default button"));
     m_namePattern = "m_button";
     SetName(GenerateName());

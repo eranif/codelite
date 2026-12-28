@@ -10,7 +10,7 @@
 FontPickerCtrlWrapper::FontPickerCtrlWrapper()
     : wxcWidget(ID_WXFONTPICKER)
 {
-    SetPropertyString(_("Common Settings"), "wxFontPickerCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxFontPickerCtrl");
     DelProperty(PROP_FONT);
 
     PREPEND_STYLE(wxFNTP_USE_TEXTCTRL, false);
@@ -21,7 +21,7 @@ FontPickerCtrlWrapper::FontPickerCtrlWrapper()
     RegisterEvent(wxT("wxEVT_COMMAND_FONTPICKER_CHANGED"),
                   wxT("wxFontPickerEvent"),
                   wxTRANSLATE("Generated whenever the selected font changes."));
-    Add<FontProperty>(PROP_VALUE, wxEmptyString, _("Initial font"));
+    Add<FontProperty>(PROP_VALUE, wxEmptyString, wxTRANSLATE("Initial font"));
     m_namePattern = wxT("m_fontPicker");
     SetName(GenerateName());
 }

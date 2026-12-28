@@ -11,7 +11,7 @@ PopupWindowWrapper::PopupWindowWrapper(int id, const wxString& wxClassName, cons
     : TopLevelWinWrapper(id)
     , m_wxClassName(wxClassName)
 {
-    SetPropertyString(_("Common Settings"), wxClassName);
+    SetPropertyString(wxTRANSLATE("Common Settings"), wxClassName);
     REMOVE_STYLE(wxCAPTION);
     REMOVE_STYLE(wxSYSTEM_MENU);
     REMOVE_STYLE(wxMAXIMIZE_BOX);

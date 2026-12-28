@@ -13,16 +13,20 @@ ImageListWrapper::ImageListWrapper()
     m_styles.Clear();
     m_sizerFlags.Clear();
 
-    SetPropertyString(_("Common Settings"), "wxImageList");
-    Add<CategoryProperty>(_("Inherited C++ Class Properties"));
-    Add<StringProperty>(PROP_NAME, "", _("The generated C++ class name"));
-    Add<StringProperty>(PROP_FILE, "", _("The filenames for the generated files"));
-    Add<VirtualFolderProperty>(PROP_VIRTUAL_FOLDER, "", _("CodeLite's virtual folder for the generated files"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxImageList");
+    Add<CategoryProperty>(wxTRANSLATE("Inherited C++ Class Properties"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("The generated C++ class name"));
+    Add<StringProperty>(PROP_FILE, "", wxTRANSLATE("The filenames for the generated files"));
+    Add<VirtualFolderProperty>(
+        PROP_VIRTUAL_FOLDER,
+        "",
+        wxTRANSLATE(
+            "CodeLite's virtual folder for the generated files\n ** Click to select different virtual folder **"));
     Add<StringProperty>(
-        PROP_CLASS_DECORATOR, "", _("MSW Only\nC++ macro decorator - allows exporting this class from a DLL"));
-    Add<CategoryProperty>(_("wxImageList"));
-    Add<IntProperty>(PROP_BITMAP_SIZE, 16, _("The bitmaps size"));
-    Add<BoolProperty>(PROP_IMGLIST_MASK, true, _("True if masks should be created for all images"));
+        PROP_CLASS_DECORATOR, "", wxTRANSLATE("MSW Only\nC++ macro decorator - allows exporting this class from a DLL"));
+    Add<CategoryProperty>(wxTRANSLATE("wxImageList"));
+    Add<IntProperty>(PROP_BITMAP_SIZE, 16, wxTRANSLATE("The bitmaps size"));
+    Add<BoolProperty>(PROP_IMGLIST_MASK, true, wxTRANSLATE("True if masks should be created for all images"));
 }
 
 wxcWidget* ImageListWrapper::Clone() const { return new ImageListWrapper(); }

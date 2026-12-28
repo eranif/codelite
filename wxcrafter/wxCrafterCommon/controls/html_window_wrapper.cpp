@@ -14,9 +14,9 @@ HtmlWindowWrapper::HtmlWindowWrapper()
     PREPEND_STYLE(wxHW_SCROLLBAR_AUTO, true);
     PREPEND_STYLE(wxHW_NO_SELECTION, false);
 
-    SetPropertyString(_("Common Settings"), "wxHtmlWindow");
-    Add<StringProperty>(PROP_HTMLCODE, wxT("<b>wxHtmlWindow control!</b>"), _("HTML code to load"));
-    Add<StringProperty>(PROP_URL, wxT(""), _("URL to load"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxHtmlWindow");
+    Add<StringProperty>(PROP_HTMLCODE, wxT("<b>wxHtmlWindow control!</b>"), wxTRANSLATE("HTML code to load"));
+    Add<StringProperty>(PROP_URL, wxT(""), wxTRANSLATE("URL to load"));
 
     RegisterEvent(wxT("wxEVT_COMMAND_HTML_CELL_CLICKED"), wxT("wxHtmlCellEvent"), wxTRANSLATE("A wxHtmlCell was clicked."));
     RegisterEvent(

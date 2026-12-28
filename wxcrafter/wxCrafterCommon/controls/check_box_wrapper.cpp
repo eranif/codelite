@@ -10,9 +10,9 @@
 CheckBoxWrapper::CheckBoxWrapper()
     : wxcWidget(ID_WXCHECKBOX)
 {
-    SetPropertyString(_("Common Settings"), "wxCheckBox");
-    Add<StringProperty>(PROP_LABEL, _("My CheckBox"), _("The Checkbox label"));
-    Add<BoolProperty>(PROP_VALUE, false, _("Value"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxCheckBox");
+    Add<StringProperty>(PROP_LABEL, _("My CheckBox"), wxTRANSLATE("The Checkbox label"));
+    Add<BoolProperty>(PROP_VALUE, false, wxTRANSLATE("Value"));
 
     PREPEND_STYLE(wxCHK_2STATE, false);
     PREPEND_STYLE(wxCHK_3STATE, false);

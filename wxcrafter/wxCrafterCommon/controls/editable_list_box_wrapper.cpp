@@ -19,9 +19,9 @@ EditableListBoxWrapper::EditableListBoxWrapper()
 
     // wxEditableListBox does not send any events of its own: the events come from its child list control
 
-    SetPropertyString(_("Common Settings"), "wxEditableListBox");
-    Add<StringProperty>(PROP_LABEL, _("Editable List Box"), _("The label shown above the list"));
-    Add<MultiStringsProperty>(PROP_OPTIONS, _("The List Box Items. A semi-colon list of strings"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxEditableListBox");
+    Add<StringProperty>(PROP_LABEL, _("Editable List Box"), wxTRANSLATE("The label shown above the list"));
+    Add<MultiStringsProperty>(PROP_OPTIONS, wxTRANSLATE("The List Box Items. A semi-colon list of strings"));
 
     m_namePattern = wxT("m_editableListBox");
     SetName(GenerateName());

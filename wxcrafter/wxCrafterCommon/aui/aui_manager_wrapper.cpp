@@ -28,26 +28,26 @@ AuiManagerWrapper::AuiManagerWrapper()
     // wxAUI_DOCKART_GRIPPER_COLOUR
     // wxAUI_DOCKART_GRADIENT_TYPE
 
-    SetPropertyString(_("Common Settings"), "wxAuiManager");
-    Add<CategoryProperty>(_("General"));
-    Add<StringProperty>(PROP_NAME, "", _("wxAuiManager member name"));
-    Add<ColorProperty>(PROP_BG, "<Default>", _("Background Colour"));
-    Add<IntProperty>(PROP_AUI_PANE_BORDER_SIZE, -1, _("Pane border size"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxAuiManager");
+    Add<CategoryProperty>(wxTRANSLATE("General"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("wxAuiManager member name"));
+    Add<ColorProperty>(PROP_BG, "<Default>", wxTRANSLATE("Background Colour"));
+    Add<IntProperty>(PROP_AUI_PANE_BORDER_SIZE, -1, wxTRANSLATE("Pane border size"));
 
-    Add<CategoryProperty>(_("Sash"));
-    Add<ColorProperty>(PROP_AUI_SASH_COLOUR, "<Default>", _("Sash colour"));
-    Add<IntProperty>(PROP_AUI_SASH_SIZE, -1, _("Set the wxAUI sash size"));
+    Add<CategoryProperty>(wxTRANSLATE("Sash"));
+    Add<ColorProperty>(PROP_AUI_SASH_COLOUR, "<Default>", wxTRANSLATE("Sash colour"));
+    Add<IntProperty>(PROP_AUI_SASH_SIZE, -1, wxTRANSLATE("Set the wxAUI sash size"));
 
-    Add<CategoryProperty>(_("Caption"));
+    Add<CategoryProperty>(wxTRANSLATE("Caption"));
     wxArrayString gradientTypes = {"wxAUI_GRADIENT_NONE", "wxAUI_GRADIENT_VERTICAL", "wxAUI_GRADIENT_HORIZONTAL"};
-    Add<ChoiceProperty>(PROP_AUI_GRADIENT_TYPE, gradientTypes, 0, _("Gradient type"));
+    Add<ChoiceProperty>(PROP_AUI_GRADIENT_TYPE, gradientTypes, 0, wxTRANSLATE("Gradient type"));
 
-    Add<ColorProperty>(PROP_AUI_CAPTION_COLOUR, "<Default>", _("Active caption colour"));
-    Add<ColorProperty>(PROP_AUI_CAPTION_COLOUR_GRADIENT, "<Default>", _("Active caption gradient colour"));
-    Add<ColorProperty>(PROP_AUI_INACTIVE_CAPTION_COLOUR, "<Default>", _("Inactive caption colour"));
-    Add<ColorProperty>(PROP_AUI_INACTIVE_CAPTION_COLOUR_GRADIENT, "<Default>", _("Inactive caption gradient colour"));
-    Add<ColorProperty>(PROP_AUI_ACTIVE_CAPTION_TEXT_COLOUR, "<Default>", _("Active caption text colour"));
-    Add<ColorProperty>(PROP_AUI_INACTIVE_CAPTION_TEXT_COLOUR, "<Default>", _("Inactive caption text colour"));
+    Add<ColorProperty>(PROP_AUI_CAPTION_COLOUR, "<Default>", wxTRANSLATE("Active caption colour"));
+    Add<ColorProperty>(PROP_AUI_CAPTION_COLOUR_GRADIENT, "<Default>", wxTRANSLATE("Active caption gradient colour"));
+    Add<ColorProperty>(PROP_AUI_INACTIVE_CAPTION_COLOUR, "<Default>", wxTRANSLATE("Inactive caption colour"));
+    Add<ColorProperty>(PROP_AUI_INACTIVE_CAPTION_COLOUR_GRADIENT, "<Default>", wxTRANSLATE("Inactive caption gradient colour"));
+    Add<ColorProperty>(PROP_AUI_ACTIVE_CAPTION_TEXT_COLOUR, "<Default>", wxTRANSLATE("Active caption text colour"));
+    Add<ColorProperty>(PROP_AUI_INACTIVE_CAPTION_TEXT_COLOUR, "<Default>", wxTRANSLATE("Inactive caption text colour"));
 
     m_styles.Clear();
 

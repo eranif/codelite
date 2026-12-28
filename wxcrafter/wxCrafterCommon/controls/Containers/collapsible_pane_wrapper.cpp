@@ -17,9 +17,9 @@ CollapsiblePaneWrapper::CollapsiblePaneWrapper()
     PREPEND_STYLE(wxCP_DEFAULT_STYLE, true);
     PREPEND_STYLE(wxCP_NO_TLW_RESIZE, false);
 
-    SetPropertyString(_("Common Settings"), "wxCollapsiblePane");
-    Add<StringProperty>(PROP_LABEL, _("Label"), _("The label"));
-    Add<BoolProperty>(PROP_COLLAPSED, true, _("Set the state of the collapsible pane"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxCollapsiblePane");
+    Add<StringProperty>(PROP_LABEL, _("Label"), wxTRANSLATE("The label"));
+    Add<BoolProperty>(PROP_COLLAPSED, true, wxTRANSLATE("Set the state of the collapsible pane"));
     m_namePattern = "m_collPane";
     SetName(GenerateName());
 }

@@ -8,8 +8,8 @@
 RibbonGalleryItemWrapper::RibbonGalleryItemWrapper()
     : wxcWidget(ID_WXRIBBONGALLERYITME)
 {
-    SetPropertyString(_("Common Settings"), "wxRibbonGalleryItem");
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", _("Select the bitmap file"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRibbonGalleryItem");
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", wxTRANSLATE("Select the bitmap file"));
 
     if (wxcWidget::placeHolderImageFullPathGetter) {
         m_properties.Item(PROP_BITMAP_PATH)->SetValue(wxcWidget::placeHolderImageFullPathGetter());

@@ -15,11 +15,11 @@ StaticTextWrapper::StaticTextWrapper()
     PREPEND_STYLE(wxALIGN_CENTRE, false);
     PREPEND_STYLE(wxST_NO_AUTORESIZE, false);
 
-    SetPropertyString(_("Common Settings"), "wxStaticText");
-    Add<MultiStringsProperty>(PROP_LABEL, _("Static Text Label"), wxT("\\n"), _("Label:"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxStaticText");
+    Add<MultiStringsProperty>(PROP_LABEL, wxTRANSLATE("Static Text Label"), wxT("\\n"), wxTRANSLATE("Label:"));
     m_properties.Item(PROP_LABEL)->SetValue(_("Static Text Label"));
 
-    Add<StringProperty>(PROP_WRAP, wxT("-1"), _("Wrap the text after N pixels. If set to -1, don't wrap"));
+    Add<StringProperty>(PROP_WRAP, wxT("-1"), wxTRANSLATE("Wrap the text after N pixels. If set to -1, don't wrap"));
 
     m_namePattern = wxT("m_staticText");
     SetName(GenerateName());

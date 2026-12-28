@@ -13,14 +13,14 @@ TimerWrapper::TimerWrapper()
     m_properties.Clear();
     m_sizerFlags.Clear();
 
-    SetPropertyString(_("Common Settings"), "wxTimer");
-    Add<CategoryProperty>(_("wxTimer"));
-    Add<StringProperty>(PROP_NAME, "", _("Control name"));
-    Add<IntProperty>(PROP_INTERVAL, 1000, _("Sets the current interval for the timer (in milliseconds)"));
-    Add<BoolProperty>(PROP_START_TIMER, true, _("Start the timer"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxTimer");
+    Add<CategoryProperty>(wxTRANSLATE("wxTimer"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("Control name"));
+    Add<IntProperty>(PROP_INTERVAL, 1000, wxTRANSLATE("Sets the current interval for the timer (in milliseconds)"));
+    Add<BoolProperty>(PROP_START_TIMER, true, wxTRANSLATE("Start the timer"));
     Add<BoolProperty>(PROP_ONE_SHOT_TIMER,
                       false,
-                      _("A one shot timer - sets whether the timer event is called repeatedly or only once"));
+                      wxTRANSLATE("A one shot timer - sets whether the timer event is called repeatedly or only once"));
     RegisterEvent("wxEVT_TIMER", "wxTimerEvent", wxTRANSLATE("Process a timer event"));
 
     m_namePattern = "m_timer";

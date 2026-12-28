@@ -34,14 +34,14 @@ ScrollBarWrapper::ScrollBarWrapper()
                   wxT("wxScrollEvent"),
                   wxTRANSLATE("Process wxEVT_SCROLL_CHANGED end of scrolling events (MSW only)."));
 
-    SetPropertyString(_("Common Settings"), "wxScrollBar");
-    Add<StringProperty>(PROP_VALUE, wxT("0"), _("The position of the scrollbar in scroll units."));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxScrollBar");
+    Add<StringProperty>(PROP_VALUE, wxT("0"), wxTRANSLATE("The position of the scrollbar in scroll units."));
     Add<StringProperty>(
-        PROP_THUMBSIZE, wxT("1"), _("The size of the thumb, or visible portion of the scrollbar, in scroll units."));
-    Add<StringProperty>(PROP_RANGE, wxT("10"), _("The maximum position of the scrollbar."));
+        PROP_THUMBSIZE, wxT("1"), wxTRANSLATE("The size of the thumb, or visible portion of the scrollbar, in scroll units."));
+    Add<StringProperty>(PROP_RANGE, wxT("10"), wxTRANSLATE("The maximum position of the scrollbar."));
     Add<StringProperty>(PROP_PAGESIZE,
                         wxT("1"),
-                        _("The size of the page size in scroll units. This is the number of units the scrollbar "
+                        wxTRANSLATE("The size of the page size in scroll units. This is the number of units the scrollbar "
                           "will scroll when it is paged up or down.\nOften it is the same as the thumb size."));
 
     m_namePattern = wxT("m_scrollBar");

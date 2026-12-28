@@ -12,13 +12,13 @@ InfoBarButtonWrapper::InfoBarButtonWrapper()
     m_styles.Clear();
     m_sizerFlags.Clear();
 
-    SetPropertyString(_("Common Settings"), "wxInfoBarButton");
-    Add<CategoryProperty>(_("Common Settings"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxInfoBarButton");
+    Add<CategoryProperty>(wxTRANSLATE("Common Settings"));
     Add<WinIdProperty>();
-    Add<StringProperty>(PROP_NAME, "", _("Name"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("Name"));
     Add<StringProperty>(PROP_LABEL,
                         _("My Label"),
-                        _("The label of the button. It may only be empty if the button ID is one of the stock ids "
+                        wxTRANSLATE("The label of the button. It may only be empty if the button ID is one of the stock ids "
                           "in which case the corresponding stock label (see wxGetStockLabel()) will be used"));
 
     RegisterEventCommand(wxT("wxEVT_COMMAND_BUTTON_CLICKED"),

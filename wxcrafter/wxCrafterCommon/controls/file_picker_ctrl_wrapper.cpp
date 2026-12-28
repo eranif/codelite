@@ -10,10 +10,10 @@
 FilePickerCtrlWrapper::FilePickerCtrlWrapper()
     : wxcWidget(ID_WXFILEPICKER)
 {
-    SetPropertyString(_("Common Settings"), "wxFilePickerCtrl");
-    Add<StringProperty>(PROP_VALUE, wxT(""), _("Default value"));
-    Add<StringProperty>(PROP_MESSAGE, _("Select a file"), _("Message to show to the user"));
-    Add<StringProperty>(PROP_WILDCARD, wxT("*"), _("Wildcard"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxFilePickerCtrl");
+    Add<StringProperty>(PROP_VALUE, wxT(""), wxTRANSLATE("Default value"));
+    Add<StringProperty>(PROP_MESSAGE, _("Select a file"), wxTRANSLATE("Message to show to the user"));
+    Add<StringProperty>(PROP_WILDCARD, wxT("*"), wxTRANSLATE("Wildcard"));
 
     PREPEND_STYLE(wxFLP_OPEN, false);
     PREPEND_STYLE(wxFLP_SAVE, false);

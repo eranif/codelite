@@ -15,8 +15,8 @@ SplitterWindowWrapper::SplitterWindowWrapper()
     options.Add(wxT("wxSPLIT_VERTICAL"));
     options.Add(wxT("wxSPLIT_HORIZONTAL"));
 
-    SetPropertyString(_("Common Settings"), "wxSplitterWindow");
-    Add<ChoiceProperty>(PROP_SPLIT_MODE, options, 0, _("Sets the split mode"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxSplitterWindow");
+    Add<ChoiceProperty>(PROP_SPLIT_MODE, options, 0, wxTRANSLATE("Sets the split mode"));
 
     wxString tip;
     tip << _("Gravity is real factor which controls position of sash while resizing wxSplitterWindow. \n")
@@ -26,8 +26,8 @@ SplitterWindowWrapper::SplitterWindowWrapper()
         << _("(Gravity should be a real value between 0.0 and 1.0)");
 
     Add<StringProperty>(PROP_SASH_GRAVITY, wxT("0.5"), tip);
-    Add<StringProperty>(PROP_MIN_PANE_SIZE, wxT("10"), _("Sets the minimum pane size"));
-    Add<StringProperty>(PROP_SASH_POS, wxT("0"), _("Sets the sash initial position"));
+    Add<StringProperty>(PROP_MIN_PANE_SIZE, wxT("10"), wxTRANSLATE("Sets the minimum pane size"));
+    Add<StringProperty>(PROP_SASH_POS, wxT("0"), wxTRANSLATE("Sets the sash initial position"));
 
     PREPEND_STYLE_TRUE(wxSP_3D);
     PREPEND_STYLE_FALSE(wxSP_3DSASH);

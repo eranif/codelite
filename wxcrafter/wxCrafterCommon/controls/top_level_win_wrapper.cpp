@@ -53,35 +53,39 @@ TopLevelWinWrapper::TopLevelWinWrapper(int type)
         Add<BoolProperty>(
             PROP_PERSISTENT,
             true,
-            _("When enabled, the generated code will add support for wxPersistenceManager (i.e. the Window will "
+            wxTRANSLATE("When enabled, the generated code will add support for wxPersistenceManager (i.e. the Window will "
               "remember its size, position and any child wxBookCtrlBase control will remember its selection)"));
     }
 
     const wxArrayString arr = {"", "wxBOTH", "wxVERTICAL", "wxHORIZONTAL"};
-    Add<StringProperty>(PROP_TITLE, "", _("The title, if any"));
-    Add<VirtualFolderProperty>(PROP_VIRTUAL_FOLDER, "", _("CodeLite's virtual folder for the generated files"));
+    Add<StringProperty>(PROP_TITLE, "", wxTRANSLATE("The title, if any"));
+    Add<VirtualFolderProperty>(
+        PROP_VIRTUAL_FOLDER,
+        "",
+        wxTRANSLATE(
+            "CodeLite's virtual folder for the generated files\n ** Click to select different virtual folder **"));
     Add<ChoiceProperty>(PROP_CENTRE_ON_SCREEN,
                         arr,
                         1,
-                        _("Centre on parent. This may be in both dimensions (the default); only "
+                        wxTRANSLATE("Centre on parent. This may be in both dimensions (the default); only "
                           "vertically or horizontally; or not at all."));
 
-    Add<CategoryProperty>(_("Inherited C++ Class Properties"));
+    Add<CategoryProperty>(wxTRANSLATE("Inherited C++ Class Properties"));
     Add<StringProperty>(PROP_INHERITED_CLASS,
                         "",
-                        _("Inherited class name\nFill this field to generate a class that inherits from the "
+                        wxTRANSLATE("Inherited class name\nFill this field to generate a class that inherits from the "
                           "base class,\nwhere you should place all your application logic.\ne.g. for a "
                           "generated class 'FooDialogBase', you might enter 'FooDialog' here."));
     Add<StringProperty>(PROP_FILE,
                         "",
-                        _("The name for the inherited class's files (without any file extension).\n"
+                        wxTRANSLATE("The name for the inherited class's files (without any file extension).\n"
                           "wxCrafter will generate a $(FILE).cpp and $(FILE).hpp\ne.g. "
                           "for an inherited class 'FooDialog', you might enter 'foodialog' here."));
     Add<StringProperty>(
-        PROP_CLASS_DECORATOR, "", _("MSW Only\nC++ macro decorator - allows exporting this class from a DLL"));
+        PROP_CLASS_DECORATOR, "", wxTRANSLATE("MSW Only\nC++ macro decorator - allows exporting this class from a DLL"));
 
     if (m_properties.Contains(PROP_NAME)) {
-        m_properties.Item(PROP_NAME)->SetTooltip(_("The generated C++ class name"));
+        m_properties.Item(PROP_NAME)->SetTooltip(wxTRANSLATE("The generated C++ class name"));
     }
 
     DelProperty(PROP_WINDOW_ID);

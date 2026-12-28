@@ -24,7 +24,7 @@ CalendarCtrlWrapper::CalendarCtrlWrapper()
         wxT("wxEVT_CALENDAR_WEEKDAY_CLICKED"), wxT("wxCalendarEvent"), wxTRANSLATE("User clicked on the week day header"));
     RegisterEvent(wxT("wxEVT_CALENDAR_YEAR_CHANGED"), wxT("wxCalendarEvent"), wxTRANSLATE("The selected year changed."));
 
-    SetPropertyString(_("Common Settings"), "wxCalendarCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxCalendarCtrl");
     m_namePattern = wxT("m_calendar");
     SetName(GenerateName());
 }

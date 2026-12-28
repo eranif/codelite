@@ -20,10 +20,10 @@ MenuWrapper::MenuWrapper()
     RegisterEvent("wxEVT_MENU_HIGHLIGHT_ALL", "wxMenuEvent", wxTRANSLATE("The currently selected menu item has changed"));
     RegisterEvent("wxEVT_MENU_CLOSE", "wxMenuEvent", wxTRANSLATE("The menu is about to close"));
 
-    SetPropertyString(_("Common Settings"), "wxMenu");
-    Add<CategoryProperty>(_("Menu"));
-    Add<StringProperty>(PROP_NAME, "", _("C++ variable name"));
-    Add<StringProperty>(PROP_LABEL, _("Menu"), _("A title for the popup menu"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxMenu");
+    Add<CategoryProperty>(wxTRANSLATE("Menu"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("C++ variable name"));
+    Add<StringProperty>(PROP_LABEL, _("Menu"), wxTRANSLATE("A title for the popup menu"));
 
     m_namePattern = wxT("m_menu");
     SetName(GenerateName());

@@ -10,9 +10,9 @@
 DirPickerCtrlWrapper::DirPickerCtrlWrapper()
     : wxcWidget(ID_WXDIRPICKER)
 {
-    SetPropertyString(_("Common Settings"), "wxDirPickerCtrl");
-    Add<StringProperty>(PROP_VALUE, wxT(""), _("Value"));
-    Add<StringProperty>(PROP_MESSAGE, _("Select a folder"), _("Message to show to the user"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxDirPickerCtrl");
+    Add<StringProperty>(PROP_VALUE, wxT(""), wxTRANSLATE("Value"));
+    Add<StringProperty>(PROP_MESSAGE, _("Select a folder"), wxTRANSLATE("Message to show to the user"));
 
     PREPEND_STYLE(wxDIRP_CHANGE_DIR, false);
     PREPEND_STYLE(wxDIRP_DIR_MUST_EXIST, false);

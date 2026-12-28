@@ -7,6 +7,7 @@
 #include "Properties/font_property.h"
 #include "Properties/multi_strings_property.h"
 #include "Properties/string_property.h"
+#include "StringUtils.h"
 #include "wxgui_helpers.h"
 
 #define PROP_PG_BOOL_VALUE "Bool Value"
@@ -37,13 +38,14 @@ PropertyGridWrapper::PropertyGridWrapper()
         "DatePickerCtrl",    // 8
     };
 
-    SetPropertyString(_("Common Settings"), "wxPropertyGrid");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxPropertyGrid");
     Add<CategoryProperty>("wxPGProperty");
-    Add<StringProperty>(PROP_NAME, "", _("The property name"));
-    Add<StringProperty>(PROP_LABEL, wxString("My Label") << ++labelCount, _("The property label"));
-    Add<MultiStringsProperty>(PROP_TOOLTIP, _("The property help string"));
-    Add<ColorProperty>(PROP_BG, "<Default>", _("Property background colour"));
-    Add<ChoiceProperty>(PROP_CUSTOM_EDITOR, customEditors, 0, _("Set custom editor control to a property"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("The property name"));
+    Add<StringProperty>(
+        PROP_LABEL, _("My Label") + StringUtils::wxIntToString(++labelCount), wxTRANSLATE("The property label"));
+    Add<MultiStringsProperty>(PROP_TOOLTIP, wxTRANSLATE("The property help string"));
+    Add<ColorProperty>(PROP_BG, "<Default>", wxTRANSLATE("Property background colour"));
+    Add<ChoiceProperty>(PROP_CUSTOM_EDITOR, customEditors, 0, wxTRANSLATE("Set custom editor control to a property"));
 
     const wxArrayString kindArr = {
         "wxPropertyCategory",     // 0
@@ -64,29 +66,29 @@ PropertyGridWrapper::PropertyGridWrapper()
         "wxSystemColourProperty", // 15
     };
 
-    Add<ChoiceProperty>(PROP_KIND, kindArr, 4, _("The property kind"));
+    Add<ChoiceProperty>(PROP_KIND, kindArr, 4, wxTRANSLATE("The property kind"));
 
     Add<CategoryProperty>("wxPGProperty");
-    Add<StringProperty>(PROP_PG_STRING_VALUE, "", _("Initial string value"));
+    Add<StringProperty>(PROP_PG_STRING_VALUE, "", wxTRANSLATE("Initial string value"));
     Add<MultiStringsProperty>(PROP_PG_CHOICES,
-                              _("For properties that accepts array of strings (wxEnumProperty, "
+                              wxTRANSLATE("For properties that accepts array of strings (wxEnumProperty, "
                                 "wxEditEnumProperty and wxFlagsProperty) set the strings display name"));
     Add<MultiStringsProperty>(
         PROP_PG_CHOICES_VALUES,
-        _("For properties that accepts array of strings (wxEnumProperty, wxEditEnumProperty and wxFlagsProperty) set "
+        wxTRANSLATE("For properties that accepts array of strings (wxEnumProperty, wxEditEnumProperty and wxFlagsProperty) set "
           "the strings values (optional for wxEnumProperty and wxEditEnumProperty)"));
 
     Add<CategoryProperty>("wxBoolProperty");
-    Add<BoolProperty>(PROP_PG_BOOL_VALUE, true, _("Initial value, relevant to wxBoolProperty"));
+    Add<BoolProperty>(PROP_PG_BOOL_VALUE, true, wxTRANSLATE("Initial value, relevant to wxBoolProperty"));
 
     Add<CategoryProperty>("wxFileProperty");
-    Add<StringProperty>(PROP_PG_WILDCARD, "", _("wxFileProperty's wildcard"));
+    Add<StringProperty>(PROP_PG_WILDCARD, "", wxTRANSLATE("wxFileProperty's wildcard"));
 
     Add<CategoryProperty>("wxFontProperty");
-    Add<FontProperty>(PROP_FONT, "", _("Initial font"));
+    Add<FontProperty>(PROP_FONT, "", wxTRANSLATE("Initial font"));
 
     Add<CategoryProperty>("wxSystemColourProperty");
-    Add<ColorProperty>(PROP_PG_COLOUR_DEFAULT, "<Default>", _("Initial Colour"));
+    Add<ColorProperty>(PROP_PG_COLOUR_DEFAULT, "<Default>", wxTRANSLATE("Initial Colour"));
 
     m_namePattern = "m_pgProp";
     SetName(GenerateName());

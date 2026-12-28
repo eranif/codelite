@@ -17,13 +17,13 @@ MediaCtrlWrapper::MediaCtrlWrapper()
         "wxMEDIABACKEND_WMP10",
     };
 
-    SetPropertyString(_("Common Settings"), "wxMediaCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxMediaCtrl");
     Add<ChoiceProperty>(
-        PROP_MC_BACKENDNAME, backendList, 0, _("Select the media control backend, leave empty for the default"));
+        PROP_MC_BACKENDNAME, backendList, 0, wxTRANSLATE("Select the media control backend, leave empty for the default"));
     wxArrayString controls;
     controls.Add(PROP_MC_NO_CONTROLS);
     controls.Add(PROP_MC_DEFAULT_CONTROLS);
-    Add<ChoiceProperty>(PROP_MC_CONTROLS, controls, 0, _("Show the player controls"));
+    Add<ChoiceProperty>(PROP_MC_CONTROLS, controls, 0, wxTRANSLATE("Show the player controls"));
 
     RegisterEvent(
         "wxEVT_MEDIA_LOADED", "wxMediaEvent", wxTRANSLATE("Sent when a media has loaded enough data that it can start playing"));

@@ -10,10 +10,10 @@ RibbonPageWrapper::RibbonPageWrapper()
     : wxcWidget(ID_WXRIBBONPAGE)
     , m_selected(false)
 {
-    SetPropertyString(_("Common Settings"), "wxRibbonPage");
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", _("Page Icon"));
-    Add<StringProperty>(PROP_LABEL, "Page", _("Page Label"));
-    Add<BoolProperty>(PROP_SELECTED, false, _("Selected"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRibbonPage");
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", wxTRANSLATE("Page Icon"));
+    Add<StringProperty>(PROP_LABEL, _("Page"), wxTRANSLATE("Page Label"));
+    Add<BoolProperty>(PROP_SELECTED, false, wxTRANSLATE("Selected"));
     m_namePattern = "m_ribbonPage";
     SetName(GenerateName());
 }

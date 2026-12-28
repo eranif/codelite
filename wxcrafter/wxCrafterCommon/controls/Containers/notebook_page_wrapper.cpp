@@ -19,13 +19,13 @@ NotebookPageWrapper::NotebookPageWrapper()
     , m_selected(false)
 {
 
-    SetPropertyString(_("Common Settings"), "wxNotebookPage");
-    Add<StringProperty>(PROP_LABEL, _("Page"), _("The tab's label"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, wxT(""), _("Tab Image"));
-    Add<BoolProperty>(PROP_SELECTED, false, _("Select this page"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxNotebookPage");
+    Add<StringProperty>(PROP_LABEL, _("Page"), wxTRANSLATE("The tab's label"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, wxT(""), wxTRANSLATE("Tab Image"));
+    Add<BoolProperty>(PROP_SELECTED, false, wxTRANSLATE("Select this page"));
     Add<BoolProperty>(PROP_NULL_BOOK_PAGE,
                       false,
-                      _("Add a NULL page. This is only makes sense when the notebook is of type wxTreebook"));
+                      wxTRANSLATE("Add a NULL page. This is only makes sense when the notebook is of type wxTreebook"));
 
     // Enable the 'wxTAB_TRAVERSAL' style
     EnableStyle(wxT("wxTAB_TRAVERSAL"), true);
@@ -209,7 +209,7 @@ void NotebookPageWrapper::SetParent(wxcWidget* parent)
         DelProperty(PROP_BITMAP_PATH);
 
     } else if (IsTreebookPage()) {
-        Add<BoolProperty>(PROP_EXPANDED, true, _("Expand this node"));
+        Add<BoolProperty>(PROP_EXPANDED, true, wxTRANSLATE("Expand this node"));
     }
 }
 

@@ -20,7 +20,7 @@ AuiNotebookWrapper::AuiNotebookWrapper()
     PREPEND_STYLE_FALSE(wxAUI_NB_BOTTOM);
     PREPEND_STYLE_TRUE(wxAUI_NB_DEFAULT_STYLE);
 
-    SetPropertyString(_("Common Settings"), "wxAuiNotebook");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxAuiNotebook");
     m_properties.Item(PROP_SIZE)->SetValue(wxT("250,250"));
 
     RegisterEvent(wxT("wxEVT_COMMAND_AUINOTEBOOK_PAGE_CLOSE"),

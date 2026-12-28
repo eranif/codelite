@@ -72,7 +72,7 @@ DataViewTreeCtrlWrapper::DataViewTreeCtrlWrapper()
     RegisterEvent(
         "wxEVT_COMMAND_DATAVIEW_ITEM_DROP", "wxDataViewEvent", wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_DROP event"));
 
-    SetPropertyString(_("Common Settings"), "wxDataViewTreeCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxDataViewTreeCtrl");
     DelProperty(_("Control Specific Settings"));
     m_namePattern = "m_dvTreeCtrl";
     SetName(GenerateName());

@@ -82,14 +82,9 @@ DataViewTreeListCtrlWrapper::DataViewTreeListCtrlWrapper()
     m_namePattern = "m_dataview";
     SetName(GenerateName());
 
-    SetPropertyString(_("Common Settings"), "wxDataViewTreeListCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxDataViewTreeListCtrl");
     DelProperty(_("Control Specific Settings"));
-    Add<CategoryProperty>(_("Inherited C++ Class Properties"));
-
-    wxString tip;
-    tip << _("The generated model class name\n")
-        << _("wxCrafter will generate a TreeListCtrl model like 'Tree-List-Ctrl\n")
-        << _("** Leave this field empty if you do not want wxCrafter to generate a model class for you");
+    Add<CategoryProperty>(wxTRANSLATE("Inherited C++ Class Properties"));
 
     wxString name = GetName();
     // Using the plain name here, e.g. m_dataview13, creates code that won't compile:
@@ -97,10 +92,15 @@ DataViewTreeListCtrlWrapper::DataViewTreeListCtrlWrapper()
     if (name.Left(2) == "m_") {
         name = name.Mid(2);
     }
-    Add<StringProperty>(PROP_DV_MODEL_CLASS_NAME, name + "Model", tip);
+    Add<StringProperty>(
+        PROP_DV_MODEL_CLASS_NAME,
+        name + "Model",
+        wxTRANSLATE("The generated model class name\n"
+                    "wxCrafter will generate a TreeListCtrl model like 'Tree-List-Ctrl\n"
+                    "** Leave this field empty if you do not want wxCrafter to generate a model class for you"));
     Add<BoolProperty>(PROP_DV_CONTAINER_ITEM_HAS_COLUMNS,
                       true,
-                      _("Indicate if a container item merely acts as a headline (or for categorisation) or "
+                      wxTRANSLATE("Indicate if a container item merely acts as a headline (or for categorisation) or "
                         "if it also acts a normal item with entries for further columns"));
 }
 

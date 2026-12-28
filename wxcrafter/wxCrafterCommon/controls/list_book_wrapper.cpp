@@ -7,7 +7,7 @@
 ListBookWrapper::ListBookWrapper()
     : NotebookBaseWrapper(ID_WXLISTBOOK)
 {
-    SetPropertyString(_("Common Settings"), "wxListbook");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxListbook");
     PREPEND_STYLE_TRUE(wxLB_DEFAULT);
     PREPEND_STYLE_FALSE(wxLB_LEFT);
     PREPEND_STYLE_FALSE(wxLB_RIGHT);

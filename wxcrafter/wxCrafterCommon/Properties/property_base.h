@@ -26,8 +26,8 @@ const extern wxEventType wxEVT_WXC_PROPERTY_CHANGED;
 class PropertyBase : public wxEvtHandler
 {
 protected:
-    wxString m_label;
-    wxString m_tooltip;
+    wxString m_label; // untranslated label of the property, for use in the properties sheet
+    wxString m_tooltip; // untranslated tooltip of the property, for use in the properties sheet
 
     void DoBaseSerialize(JSONItem& json) const;
     void DoBaseUnSerialize(const JSONItem& json);
@@ -49,7 +49,7 @@ public:
     }
 
     void SetTooltip(const wxString& tooltip) { this->m_tooltip = tooltip; }
-    const wxString& GetTooltip() const { return m_tooltip; }
+    const wxString& GetTooltip() const { return wxGetTranslation(m_tooltip); }
 
     virtual wxArrayString GetOptions() const { return wxArrayString(); }
 

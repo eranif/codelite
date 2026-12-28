@@ -13,12 +13,12 @@ VListBoxWrapper::VListBoxWrapper(int type, const wxString& className, const wxSt
     RegisterEventCommand(
         "wxEVT_LISTBOX_DCLICK", _("Process a wxEVT_LISTBOX_DCLICK event, when the listbox is double-clicked"));
 
-    SetPropertyString(_("Common Settings"), className);
+    SetPropertyString(wxTRANSLATE("Common Settings"), className);
     Add<StringProperty>(
-        PROP_ITEM_COUNT, "5", _("The number of items in the list box. Calls SetItemCount() after the creation"));
+        PROP_ITEM_COUNT, "5", wxTRANSLATE("The number of items in the list box. Calls SetItemCount() after the creation"));
     Add<StringProperty>(PROP_SELECTION,
                         wxT("-1"),
-                        _("The zero-based position of any initially selected item, or -1 if none are to be selected"));
+                        wxTRANSLATE("The zero-based position of any initially selected item, or -1 if none are to be selected"));
 
     m_namePattern = namePattern;
     SetName(GenerateName());

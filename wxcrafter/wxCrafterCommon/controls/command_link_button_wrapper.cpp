@@ -19,7 +19,7 @@ CommandLinkButtonWrapper::CommandLinkButtonWrapper()
     PREPEND_STYLE(wxBU_RIGHT, false);
     PREPEND_STYLE(wxBU_TOP, false);
 
-    SetPropertyString(_("Common Settings"), "wxCommandLinkButton");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxCommandLinkButton");
     DelProperty(_("Control Specific Settings"));
     Add<CategoryProperty>("wxCommandLinkButton");
 
@@ -28,12 +28,12 @@ CommandLinkButtonWrapper::CommandLinkButtonWrapper()
 
     Add<StringProperty>(PROP_LABEL,
                         _("Label"),
-                        _("First line of text on the button, typically the label of an action that will be "
+                        wxTRANSLATE("First line of text on the button, typically the label of an action that will be "
                           "made when the button is pressed"));
     Add<StringProperty>(
-        PROP_NOTE, "", _("Second line of text describing the action performed when the button is pressed"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", _("Select the bitmap file"));
-    Add<BoolProperty>(PROP_DEFAULT_BUTTON, false, _("Make this button the default button"));
+        PROP_NOTE, "", wxTRANSLATE("Second line of text describing the action performed when the button is pressed"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", wxTRANSLATE("Select the bitmap file"));
+    Add<BoolProperty>(PROP_DEFAULT_BUTTON, false, wxTRANSLATE("Make this button the default button"));
 
     m_namePattern = "m_cmdLnkBtn";
     SetName(GenerateName());

@@ -3,7 +3,7 @@
 TreeBookWrapper::TreeBookWrapper()
     : NotebookBaseWrapper(ID_WXTREEBOOK)
 {
-    SetPropertyString(_("Common Settings"), "wxTreebook");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxTreebook");
     RegisterEvent(
         wxT("wxEVT_COMMAND_TREEBOOK_PAGE_CHANGED"), wxT("wxTreebookEvent"), wxTRANSLATE("The page selection was changed"));
     RegisterEvent(wxT("wxEVT_COMMAND_TREEBOOK_PAGE_CHANGING"),

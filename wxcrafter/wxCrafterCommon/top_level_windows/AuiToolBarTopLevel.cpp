@@ -15,40 +15,44 @@ AuiToolBarTopLevelWrapper::AuiToolBarTopLevelWrapper()
     m_properties.Clear();
     m_sizerFlags.Clear();
 
-    SetPropertyString(_("Common Settings"), "wxAuiToolBar");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxAuiToolBar");
 
-    Add<CategoryProperty>(_("wxAuiToolBar"));
+    Add<CategoryProperty>(wxTRANSLATE("wxAuiToolBar"));
     Add<WinIdProperty>();
-    Add<StringProperty>(PROP_NAME, "", _("The generated C++ class name"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("The generated C++ class name"));
     Add<StringProperty>(PROP_SIZE,
                         "-1,-1",
-                        _("The control size. It is recommended to leave it as -1,-1 and let\n"
+                        wxTRANSLATE("The control size. It is recommended to leave it as -1,-1 and let\n"
                           "the sizers calculate the best size for the window"));
-    Add<StringProperty>(PROP_TOOLTIP, "", _("Tooltip"));
+    Add<StringProperty>(PROP_TOOLTIP, "", wxTRANSLATE("Tooltip"));
 
-    Add<CategoryProperty>(_("Inherited C++ Class Properties"));
+    Add<CategoryProperty>(wxTRANSLATE("Inherited C++ Class Properties"));
     Add<StringProperty>(PROP_INHERITED_CLASS,
                         "",
-                        _("Inherited class name\nFill this field to generate a class that inherits from the "
+                        wxTRANSLATE("Inherited class name\nFill this field to generate a class that inherits from the "
                           "base class,\nwhere you should place all your application logic.\ne.g. for a "
                           "generated class 'FooDialogBase', you might enter 'FooDialog' here."));
     Add<StringProperty>(
         PROP_FILE,
         "",
-        _("The name for the inherited class's files (without any file extension).\nwxCrafter will generate a "
+        wxTRANSLATE("The name for the inherited class's files (without any file extension).\nwxCrafter will generate a "
           "$(FILE).cpp and $(FILE).hpp\ne.g. for an inherited class 'FooDialog', you might enter 'foodialog' here."));
     Add<StringProperty>(
-        PROP_CLASS_DECORATOR, "", _("MSW Only\nC++ macro decorator - allows exporting this class from a DLL"));
+        PROP_CLASS_DECORATOR, "", wxTRANSLATE("MSW Only\nC++ macro decorator - allows exporting this class from a DLL"));
 
     if (m_properties.Contains(PROP_NAME)) {
-        m_properties.Item(PROP_NAME)->SetTooltip(_("The generated C++ class name"));
+        m_properties.Item(PROP_NAME)->SetTooltip(wxTRANSLATE("The generated C++ class name"));
     }
 
-    Add<VirtualFolderProperty>(PROP_VIRTUAL_FOLDER, "", _("CodeLite's virtual folder for the generated files"));
+    Add<VirtualFolderProperty>(
+        PROP_VIRTUAL_FOLDER,
+        "",
+        wxTRANSLATE(
+            "CodeLite's virtual folder for the generated files\n ** Click to select different virtual folder **"));
 
-    Add<CategoryProperty>(_("Control Specific Settings"));
-    Add<StringProperty>(PROP_BITMAP_SIZE, "16,16", _("Sets the default size of each tool bitmap"));
-    Add<StringProperty>(PROP_MARGINS, "-1,-1", _("Set the values to be used as margins for the toolbar."));
+    Add<CategoryProperty>(wxTRANSLATE("Control Specific Settings"));
+    Add<StringProperty>(PROP_BITMAP_SIZE, "16,16", wxTRANSLATE("Sets the default size of each tool bitmap"));
+    Add<StringProperty>(PROP_MARGINS, "-1,-1", wxTRANSLATE("Set the values to be used as margins for the toolbar."));
 
     PREPEND_STYLE_FALSE(wxAUI_TB_TEXT);
     PREPEND_STYLE_FALSE(wxAUI_TB_NO_TOOLTIPS);

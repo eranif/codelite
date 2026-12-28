@@ -27,7 +27,7 @@ FilePickerCtrlWrapper::FilePickerCtrlWrapper()
 
     RegisterEvent(wxT("wxEVT_COMMAND_FILEPICKER_CHANGED"),
                   wxT("wxFileDirPickerEvent"),
-                  _("The user changed the file selected in the control either using the button or using text "
+                  wxTRANSLATE("The user changed the file selected in the control either using the button or using text "
                     "control\n(see wxFLP_USE_TEXTCTRL; note that in this case the event is fired\nonly if the user's "
                     "input is valid, e.g. an existing file path if wxFLP_FILE_MUST_EXIST was given)."));
     m_namePattern = wxT("m_filePicker");

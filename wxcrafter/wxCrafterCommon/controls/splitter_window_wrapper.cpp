@@ -40,14 +40,14 @@ SplitterWindowWrapper::SplitterWindowWrapper()
 
     RegisterEvent(wxT("wxEVT_COMMAND_SPLITTER_SASH_POS_CHANGING"),
                   wxT(" wxSplitterEvent"),
-                  _("The sash position is in the process of being changed"));
+                  wxTRANSLATE("The sash position is in the process of being changed"));
     RegisterEvent(
-        wxT("wxEVT_COMMAND_SPLITTER_SASH_POS_CHANGED"), wxT(" wxSplitterEvent"), _("The sash position was changed"));
+        wxT("wxEVT_COMMAND_SPLITTER_SASH_POS_CHANGED"), wxT(" wxSplitterEvent"), wxTRANSLATE("The sash position was changed"));
     RegisterEvent(
-        wxT("wxEVT_COMMAND_SPLITTER_UNSPLIT"), wxT(" wxSplitterEvent"), _("The splitter has been just unsplit"));
+        wxT("wxEVT_COMMAND_SPLITTER_UNSPLIT"), wxT(" wxSplitterEvent"), wxTRANSLATE("The splitter has been just unsplit"));
     RegisterEvent(wxT("wxEVT_COMMAND_SPLITTER_DOUBLECLICKED"),
                   wxT(" wxSplitterEvent"),
-                  _("The sash was double clicked.\nThe default behaviour is to unsplit the window when this "
+                  wxTRANSLATE("The sash was double clicked.\nThe default behaviour is to unsplit the window when this "
                     "happens\n(unless the minimum pane size has been set to a value greater than zero)"));
 
     m_namePattern = wxT("m_splitter");

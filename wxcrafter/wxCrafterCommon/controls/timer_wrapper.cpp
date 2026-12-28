@@ -21,7 +21,7 @@ TimerWrapper::TimerWrapper()
     Add<BoolProperty>(PROP_ONE_SHOT_TIMER,
                       false,
                       _("A one shot timer - sets whether the timer event is called repeatedly or only once"));
-    RegisterEvent("wxEVT_TIMER", "wxTimerEvent", _("Process a timer event"));
+    RegisterEvent("wxEVT_TIMER", "wxTimerEvent", wxTRANSLATE("Process a timer event"));
 
     m_namePattern = "m_timer";
     SetName(GenerateName());

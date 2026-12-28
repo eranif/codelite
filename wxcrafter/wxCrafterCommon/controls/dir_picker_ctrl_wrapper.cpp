@@ -22,7 +22,7 @@ DirPickerCtrlWrapper::DirPickerCtrlWrapper()
 
     RegisterEvent(wxT("wxEVT_COMMAND_DIRPICKER_CHANGED"),
                   wxT("wxFileDirPickerEvent"),
-                  _("The user changed the directory selected in the control either using the button or using text "
+                  wxTRANSLATE("The user changed the directory selected in the control either using the button or using text "
                     "control\n(see wxDIRP_USE_TEXTCTRL; note that in this case the event is fired only if the user's "
                     "input is valid, e.g. an existing directory path)."));
     m_namePattern = wxT("m_dirPicker");

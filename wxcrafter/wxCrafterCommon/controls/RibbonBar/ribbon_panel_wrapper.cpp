@@ -24,7 +24,7 @@ RibbonPanelWrapper::RibbonPanelWrapper()
 
     RegisterEvent("wxEVT_COMMAND_RIBBONPANEL_EXTBUTTON_ACTIVATED",
                   "wxRibbonPanelEvent",
-                  _("Triggered when the user activate the panel extension button"));
+                  wxTRANSLATE("Triggered when the user activate the panel extension button"));
     m_namePattern = "m_ribbonPanel";
 
     SetName(GenerateName());

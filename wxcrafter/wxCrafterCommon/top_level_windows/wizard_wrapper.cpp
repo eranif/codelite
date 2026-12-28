@@ -27,27 +27,27 @@ WizardWrapper::WizardWrapper()
     // Wizard related events
     RegisterEvent(wxT("wxEVT_WIZARD_PAGE_CHANGED"),
                   wxT("wxWizardEvent"),
-                  _("The page has just been changed (this event cannot be vetoed)"));
+                  wxTRANSLATE("The page has just been changed (this event cannot be vetoed)"));
     RegisterEvent(wxT("wxEVT_WIZARD_PAGE_CHANGING"),
                   wxT("wxWizardEvent"),
-                  _("The page is being changed (this event can be vetoed)."));
-    RegisterEvent(wxT("wxEVT_WIZARD_PAGE_SHOWN"), wxT("wxWizardEvent"), _("The page was shown and laid out."));
+                  wxTRANSLATE("The page is being changed (this event can be vetoed)."));
+    RegisterEvent(wxT("wxEVT_WIZARD_PAGE_SHOWN"), wxT("wxWizardEvent"), wxTRANSLATE("The page was shown and laid out."));
     RegisterEvent(wxT("wxEVT_WIZARD_CANCEL"),
                   wxT("wxWizardEvent"),
-                  _("The user attempted to cancel the wizard (this event may also be vetoed)."));
-    RegisterEvent(wxT("wxEVT_WIZARD_HELP"), wxT("wxWizardEvent"), _("The wizard help button was pressed."));
-    RegisterEvent(wxT("wxEVT_WIZARD_FINISHED"), wxT("wxWizardEvent"), _("The wizard finished button was pressed."));
+                  wxTRANSLATE("The user attempted to cancel the wizard (this event may also be vetoed)."));
+    RegisterEvent(wxT("wxEVT_WIZARD_HELP"), wxT("wxWizardEvent"), wxTRANSLATE("The wizard help button was pressed."));
+    RegisterEvent(wxT("wxEVT_WIZARD_FINISHED"), wxT("wxWizardEvent"), wxTRANSLATE("The wizard finished button was pressed."));
 
     // Dialog related events
     RegisterEvent(wxT("wxEVT_INIT_DIALOG"),
                   wxT("wxInitDialogEvent"),
-                  _("A wxInitDialogEvent is sent as a dialog or panel is being initialised. Handlers for this event "
+                  wxTRANSLATE("A wxInitDialogEvent is sent as a dialog or panel is being initialised. Handlers for this event "
                     "can transfer data to the window.\nThe default handler calls wxWindow::TransferDataToWindow"));
     RegisterEvent(wxT("wxEVT_CLOSE_WINDOW"),
                   wxT("wxCloseEvent"),
-                  _("Process a close event. This event applies to wxFrame and wxDialog classes"));
-    RegisterEvent(wxT("wxEVT_ACTIVATE"), wxT("wxActivateEvent"), _("Process a wxEVT_ACTIVATE event"));
-    RegisterEvent(wxT("wxEVT_ACTIVATE_APP"), wxT("wxActivateEvent"), _("Process a wxEVT_ACTIVATE_APP event"));
+                  wxTRANSLATE("Process a close event. This event applies to wxFrame and wxDialog classes"));
+    RegisterEvent(wxT("wxEVT_ACTIVATE"), wxT("wxActivateEvent"), wxTRANSLATE("Process a wxEVT_ACTIVATE event"));
+    RegisterEvent(wxT("wxEVT_ACTIVATE_APP"), wxT("wxActivateEvent"), wxTRANSLATE("Process a wxEVT_ACTIVATE_APP event"));
 
     Add<CategoryProperty>(_("Wizard Icons"));
     Add<BitmapPickerProperty>(PROP_BITMAP_PATH_16, wxT(""), _("Select a 16x16 bitmap"));

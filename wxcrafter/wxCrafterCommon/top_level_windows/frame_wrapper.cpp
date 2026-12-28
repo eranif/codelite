@@ -27,9 +27,9 @@ FrameWrapper::FrameWrapper()
 
     RegisterEvent(wxT("wxEVT_CLOSE_WINDOW"),
                   wxT("wxCloseEvent"),
-                  _("Process a close event. This event applies to wxFrame and wxDialog classes"));
-    RegisterEvent(wxT("wxEVT_ACTIVATE"), wxT("wxActivateEvent"), _("Process a wxEVT_ACTIVATE event"));
-    RegisterEvent(wxT("wxEVT_ACTIVATE_APP"), wxT("wxActivateEvent"), _("Process a wxEVT_ACTIVATE_APP event"));
+                  wxTRANSLATE("Process a close event. This event applies to wxFrame and wxDialog classes"));
+    RegisterEvent(wxT("wxEVT_ACTIVATE"), wxT("wxActivateEvent"), wxTRANSLATE("Process a wxEVT_ACTIVATE event"));
+    RegisterEvent(wxT("wxEVT_ACTIVATE_APP"), wxT("wxActivateEvent"), wxTRANSLATE("Process a wxEVT_ACTIVATE_APP event"));
 
     Add<CategoryProperty>(_("Frame Type"));
     const wxArrayString frameTypes = {

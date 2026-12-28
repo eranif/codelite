@@ -10,12 +10,12 @@ HtmlListBoxWrapper::HtmlListBoxWrapper()
     PREPEND_STYLE(wxHLB_DEFAULT_STYLE, true);
     PREPEND_STYLE(wxHLB_MULTIPLE, false);
 
-    RegisterEvent("wxEVT_HTML_CELL_CLICKED", "wxHtmlCellEvent", _("A wxHtmlCell was clicked. See wxHtmlCellEvent"));
+    RegisterEvent("wxEVT_HTML_CELL_CLICKED", "wxHtmlCellEvent", wxTRANSLATE("A wxHtmlCell was clicked. See wxHtmlCellEvent"));
     RegisterEvent(
-        "wxEVT_HTML_CELL_HOVER", "wxHtmlCellEvent", _("The mouse passed over a wxHtmlCell. See wxHtmlCellEvent"));
+        "wxEVT_HTML_CELL_HOVER", "wxHtmlCellEvent", wxTRANSLATE("The mouse passed over a wxHtmlCell. See wxHtmlCellEvent"));
     RegisterEvent("wxEVT_HTML_LINK_CLICKED",
                   "wxHtmlLinkEvent",
-                  _("A wxHtmlCell which contains an hyperlink was clicked. See wxHtmlLinkEvent"));
+                  wxTRANSLATE("A wxHtmlCell which contains an hyperlink was clicked. See wxHtmlLinkEvent"));
 }
 
 void HtmlListBoxWrapper::GetIncludeFile(wxArrayString& headers) const { headers.Add("#include <wx/htmllbox.h>"); }

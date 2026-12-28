@@ -103,91 +103,111 @@ void EventsDatabase::FillCommonEvents()
     MapEvents_t commonEvents;
     commonEvents.PushBack(
         "wxEVT_KEY_DOWN",
-        ConnectDetails("wxEVT_KEY_DOWN", "wxKeyEvent", _("Process a wxEVT_KEY_DOWN event (any key has been pressed)")));
+        ConnectDetails(
+            "wxEVT_KEY_DOWN", "wxKeyEvent", wxTRANSLATE("Process a wxEVT_KEY_DOWN event (any key has been pressed)")));
     commonEvents.PushBack(
         "wxEVT_KEY_UP",
-        ConnectDetails("wxEVT_KEY_UP", "wxKeyEvent", _("Process a wxEVT_KEY_UP event (any key has been released)")));
-    commonEvents.PushBack("wxEVT_CHAR", ConnectDetails("wxEVT_CHAR", "wxKeyEvent", _("Process a wxEVT_CHAR event")));
+        ConnectDetails(
+            "wxEVT_KEY_UP", "wxKeyEvent", wxTRANSLATE("Process a wxEVT_KEY_UP event (any key has been released)")));
+    commonEvents.PushBack(
+        "wxEVT_CHAR", ConnectDetails("wxEVT_CHAR", "wxKeyEvent", wxTRANSLATE("Process a wxEVT_CHAR event")));
 
     // Menu
     commonEvents.PushBack(
         "wxEVT_CONTEXT_MENU",
-        ConnectDetails("wxEVT_CONTEXT_MENU",
-                       "wxContextMenuEvent",
-                       _("A right click (or other context menu command depending on platform) has been detected")));
+        ConnectDetails(
+            "wxEVT_CONTEXT_MENU",
+            "wxContextMenuEvent",
+            wxTRANSLATE("A right click (or other context menu command depending on platform) has been detected")));
 
     // Mouse Events
     commonEvents.PushBack(
         "wxEVT_LEFT_DOWN",
         ConnectDetails("wxEVT_LEFT_DOWN",
                        "wxMouseEvent",
-                       _("Process a wxEVT_LEFT_DOWN event. The handler of this event should normally "
-                         "call event.Skip() to allow the default processing to take place as otherwise "
-                         "the window under mouse wouldn't get the focus.")));
+                       wxTRANSLATE("Process a wxEVT_LEFT_DOWN event. The handler of this event should normally "
+                                   "call event.Skip() to allow the default processing to take place as otherwise "
+                                   "the window under mouse wouldn't get the focus.")));
     commonEvents.PushBack(
-        "wxEVT_LEFT_UP", ConnectDetails("wxEVT_LEFT_UP", "wxMouseEvent", _("Process a wxEVT_LEFT_UP event.")));
-    commonEvents.PushBack("wxEVT_LEFT_DCLICK",
-                          ConnectDetails("wxEVT_LEFT_DCLICK", "wxMouseEvent", _("Process a wxEVT_LEFT_DCLICK event.")));
-    commonEvents.PushBack("wxEVT_MIDDLE_DOWN",
-                          ConnectDetails("wxEVT_MIDDLE_DOWN", "wxMouseEvent", _("Process a wxEVT_MIDDLE_DOWN event")));
+        "wxEVT_LEFT_UP",
+        ConnectDetails("wxEVT_LEFT_UP", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_LEFT_UP event.")));
     commonEvents.PushBack(
-        "wxEVT_MIDDLE_UP", ConnectDetails("wxEVT_MIDDLE_UP", "wxMouseEvent", _("Process a wxEVT_MIDDLE_UP event")));
+        "wxEVT_LEFT_DCLICK",
+        ConnectDetails("wxEVT_LEFT_DCLICK", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_LEFT_DCLICK event.")));
+    commonEvents.PushBack(
+        "wxEVT_MIDDLE_DOWN",
+        ConnectDetails("wxEVT_MIDDLE_DOWN", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_MIDDLE_DOWN event")));
+    commonEvents.PushBack(
+        "wxEVT_MIDDLE_UP",
+        ConnectDetails("wxEVT_MIDDLE_UP", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_MIDDLE_UP event")));
     commonEvents.PushBack(
         "wxEVT_MIDDLE_DCLICK",
-        ConnectDetails("wxEVT_MIDDLE_DCLICK", "wxMouseEvent", _("Process a wxEVT_MIDDLE_DCLICK event.")));
+        ConnectDetails("wxEVT_MIDDLE_DCLICK", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_MIDDLE_DCLICK event.")));
     commonEvents.PushBack(
-        "wxEVT_RIGHT_DOWN", ConnectDetails("wxEVT_RIGHT_DOWN", "wxMouseEvent", _("Process a wxEVT_RIGHT_DOWN event")));
+        "wxEVT_RIGHT_DOWN",
+        ConnectDetails("wxEVT_RIGHT_DOWN", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_RIGHT_DOWN event")));
     commonEvents.PushBack(
-        "wxEVT_RIGHT_UP", ConnectDetails("wxEVT_RIGHT_UP", "wxMouseEvent", _("Process a wxEVT_RIGHT_UP event")));
+        "wxEVT_RIGHT_UP",
+        ConnectDetails("wxEVT_RIGHT_UP", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_RIGHT_UP event")));
     commonEvents.PushBack(
         "wxEVT_RIGHT_DCLICK",
-        ConnectDetails("wxEVT_RIGHT_DCLICK", "wxMouseEvent", _("Process a wxEVT_RIGHT_DCLICK event")));
+        ConnectDetails("wxEVT_RIGHT_DCLICK", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_RIGHT_DCLICK event")));
     commonEvents.PushBack(
-        "wxEVT_MOTION", ConnectDetails("wxEVT_MOTION", "wxMouseEvent", _("Process a wxEVT_MOTION event")));
+        "wxEVT_MOTION", ConnectDetails("wxEVT_MOTION", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_MOTION event")));
     commonEvents.PushBack(
         "wxEVT_ENTER_WINDOW",
-        ConnectDetails("wxEVT_ENTER_WINDOW", "wxMouseEvent", _("Process a wxEVT_ENTER_WINDOW event")));
+        ConnectDetails("wxEVT_ENTER_WINDOW", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_ENTER_WINDOW event")));
     commonEvents.PushBack(
         "wxEVT_LEAVE_WINDOW",
-        ConnectDetails("wxEVT_LEAVE_WINDOW", "wxMouseEvent", _("Process a wxEVT_LEAVE_WINDOW event.")));
+        ConnectDetails("wxEVT_LEAVE_WINDOW", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_LEAVE_WINDOW event.")));
     commonEvents.PushBack(
-        "wxEVT_MOUSEWHEEL", ConnectDetails("wxEVT_MOUSEWHEEL", "wxMouseEvent", _("Process a wxEVT_MOUSEWHEEL event")));
+        "wxEVT_MOUSEWHEEL",
+        ConnectDetails("wxEVT_MOUSEWHEEL", "wxMouseEvent", wxTRANSLATE("Process a wxEVT_MOUSEWHEEL event")));
     commonEvents.PushBack(
         "wxEVT_MOUSE_CAPTURE_LOST",
-        ConnectDetails("wxEVT_MOUSE_CAPTURE_LOST",
-                       "wxMouseCaptureLostEvent",
-                       _("A mouse capture lost event is sent to a window that had obtained mouse capture, which was "
-                         "subsequently lost due to an \"external\" event (for example, when a dialog box is shown or "
-                         "if another application captures the mouse)")));
+        ConnectDetails(
+            "wxEVT_MOUSE_CAPTURE_LOST",
+            "wxMouseCaptureLostEvent",
+            wxTRANSLATE("A mouse capture lost event is sent to a window that had obtained mouse capture, which was "
+                        "subsequently lost due to an \"external\" event (for example, when a dialog box is shown or "
+                        "if another application captures the mouse)")));
 
     // Focus
     commonEvents.PushBack(
-        "wxEVT_SET_FOCUS", ConnectDetails("wxEVT_SET_FOCUS", "wxFocusEvent", _("Process a wxEVT_SET_FOCUS event")));
+        "wxEVT_SET_FOCUS",
+        ConnectDetails("wxEVT_SET_FOCUS", "wxFocusEvent", wxTRANSLATE("Process a wxEVT_SET_FOCUS event")));
     commonEvents.PushBack(
-        "wxEVT_KILL_FOCUS", ConnectDetails("wxEVT_KILL_FOCUS", "wxFocusEvent", _("Process a wxEVT_KILL_FOCUS event")));
-    commonEvents.PushBack("wxEVT_CHILD_FOCUS",
-                          ConnectDetails("wxEVT_CHILD_FOCUS",
-                                         "wxChildFocusEvent",
-                                         _("A child focus event is sent to a (parent-)window when one of its child "
-                                           "windows gains focus, so that the window could restore the focus back to "
-                                           "its corresponding child if it loses it now and regains later. ")));
+        "wxEVT_KILL_FOCUS",
+        ConnectDetails("wxEVT_KILL_FOCUS", "wxFocusEvent", wxTRANSLATE("Process a wxEVT_KILL_FOCUS event")));
+    commonEvents.PushBack(
+        "wxEVT_CHILD_FOCUS",
+        ConnectDetails("wxEVT_CHILD_FOCUS",
+                       "wxChildFocusEvent",
+                       wxTRANSLATE("A child focus event is sent to a (parent-)window when one of its child "
+                                   "windows gains focus, so that the window could restore the focus back to "
+                                   "its corresponding child if it loses it now and regains later. ")));
 
     // UI
     commonEvents.PushBack(
-        "wxEVT_PAINT", ConnectDetails("wxEVT_PAINT", "wxPaintEvent", _("Process a wxEVT_PAINT event")));
+        "wxEVT_PAINT", ConnectDetails("wxEVT_PAINT", "wxPaintEvent", wxTRANSLATE("Process a wxEVT_PAINT event")));
     commonEvents.PushBack(
         "wxEVT_ERASE_BACKGROUND",
-        ConnectDetails("wxEVT_ERASE_BACKGROUND", "wxEraseEvent", _("Process a wxEVT_ERASE_BACKGROUND event.")));
-    commonEvents.PushBack("wxEVT_SIZE", ConnectDetails("wxEVT_SIZE", "wxSizeEvent", _("Process a wxEVT_SIZE event")));
+        ConnectDetails(
+            "wxEVT_ERASE_BACKGROUND", "wxEraseEvent", wxTRANSLATE("Process a wxEVT_ERASE_BACKGROUND event.")));
+    commonEvents.PushBack(
+        "wxEVT_SIZE", ConnectDetails("wxEVT_SIZE", "wxSizeEvent", wxTRANSLATE("Process a wxEVT_SIZE event")));
     commonEvents.PushBack(
         "wxEVT_MOVE",
-        ConnectDetails(
-            "wxEVT_MOVE", "wxMoveEvent", _("Process a wxEVT_MOVE event, which is generated when a window is moved.")));
+        ConnectDetails("wxEVT_MOVE",
+                       "wxMoveEvent",
+                       wxTRANSLATE("Process a wxEVT_MOVE event, which is generated when a window is moved.")));
     commonEvents.PushBack(
-        "wxEVT_UPDATE_UI", ConnectDetails("wxEVT_UPDATE_UI", "wxUpdateUIEvent", _("Process a wxEVT_UPDATE_UI event")));
+        "wxEVT_UPDATE_UI",
+        ConnectDetails("wxEVT_UPDATE_UI", "wxUpdateUIEvent", wxTRANSLATE("Process a wxEVT_UPDATE_UI event")));
 
     // Misc
-    commonEvents.PushBack("wxEVT_IDLE", ConnectDetails("wxEVT_IDLE", "wxIdleEvent", _("Process a wxEVT_IDLE event")));
+    commonEvents.PushBack(
+        "wxEVT_IDLE", ConnectDetails("wxEVT_IDLE", "wxIdleEvent", wxTRANSLATE("Process a wxEVT_IDLE event")));
 
     // Copy the events - ordered.
     m_events.Clear();

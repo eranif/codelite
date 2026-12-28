@@ -16,61 +16,61 @@ DataViewTreeCtrlWrapper::DataViewTreeCtrlWrapper()
 
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_SELECTION_CHANGED",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_SELECTION_CHANGED event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_SELECTION_CHANGED event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_ACTIVATED",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_ACTIVATED event.\nThis event is triggered by double "
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_ACTIVATED event.\nThis event is triggered by double "
                     "clicking an item or pressing some special key (usually \"Enter\") when it is focused"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_START_EDITING",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_START_EDITING event.\nThis event can be vetoed in order to "
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_START_EDITING event.\nThis event can be vetoed in order to "
                     "prevent editing on an item by item basis"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_EDITING_STARTED",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_EDITING_STARTED event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_EDITING_STARTED event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_EDITING_DONE",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_EDITING_DONE event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_EDITING_DONE event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_COLLAPSING",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_COLLAPSING event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_COLLAPSING event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_COLLAPSED",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_COLLAPSED event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_COLLAPSED event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_EXPANDING",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_EXPANDING event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_EXPANDING event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_EXPANDED",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_EXPANDED event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_EXPANDED event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_VALUE_CHANGED",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_VALUE_CHANGED event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_VALUE_CHANGED event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_CONTEXT_MENU",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_CONTEXT_MENU event generated when the user right clicks "
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_CONTEXT_MENU event generated when the user right clicks "
                     "inside the control.\nNotice that this menu is generated even if the click didn't occur on any "
                     "valid item, in this case wxDataViewEvent::GetItem() simply returns an invalid item."));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_COLUMN_HEADER_CLICK",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_COLUMN_HEADER_CLICK event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_COLUMN_HEADER_CLICK event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_COLUMN_HEADER_RIGHT_CLICK",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_COLUMN_HEADER_RIGHT_CLICK event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_COLUMN_HEADER_RIGHT_CLICK event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_COLUMN_SORTED",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_COLUMN_SORTED event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_COLUMN_SORTED event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_COLUMN_REORDERED",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_COLUMN_REORDERED event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_COLUMN_REORDERED event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_BEGIN_DRAG",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_BEGIN_DRAG event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_BEGIN_DRAG event"));
     RegisterEvent("wxEVT_COMMAND_DATAVIEW_ITEM_DROP_POSSIBLE",
                   "wxDataViewEvent",
-                  _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_DROP_POSSIBLE event"));
+                  wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_DROP_POSSIBLE event"));
     RegisterEvent(
-        "wxEVT_COMMAND_DATAVIEW_ITEM_DROP", "wxDataViewEvent", _("Process a wxEVT_COMMAND_DATAVIEW_ITEM_DROP event"));
+        "wxEVT_COMMAND_DATAVIEW_ITEM_DROP", "wxDataViewEvent", wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_DROP event"));
 
     SetPropertyString(_("Common Settings"), "wxDataViewTreeCtrl");
     DelProperty(_("Control Specific Settings"));

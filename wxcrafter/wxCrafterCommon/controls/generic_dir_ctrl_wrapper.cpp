@@ -26,54 +26,54 @@ GenericDirCtrlWrapper::GenericDirCtrlWrapper()
 
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_BEGIN_DRAG"),
                   wxT("wxTreeEvent"),
-                  _("The user has started dragging an item with the left mouse button.\nThe event handler must call "
+                  wxTRANSLATE("The user has started dragging an item with the left mouse button.\nThe event handler must call "
                     "wxTreeEvent::Allow() for the drag operation to continue."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_BEGIN_RDRAG"),
                   wxT("wxTreeEvent"),
-                  _("The user has started dragging an item with the right mouse button.\nThe event handler must call "
+                  wxTRANSLATE("The user has started dragging an item with the right mouse button.\nThe event handler must call "
                     "wxTreeEvent::Allow() for the drag operation to continue."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_END_DRAG"),
                   wxT("wxTreeEvent"),
-                  _("The user has released the mouse after dragging an item."));
+                  wxTRANSLATE("The user has released the mouse after dragging an item."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_BEGIN_LABEL_EDIT"),
                   wxT("wxTreeEvent"),
-                  _("Begin editing a label. This can be prevented by calling Veto()."));
+                  wxTRANSLATE("Begin editing a label. This can be prevented by calling Veto()."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_END_LABEL_EDIT"),
                   wxT("wxTreeEvent"),
-                  _("The user has finished editing a label. This can be prevented by calling Veto()."));
-    RegisterEvent(wxT("wxEVT_COMMAND_TREE_DELETE_ITEM"), wxT("wxTreeEvent"), _("A tree item has been deleted."));
-    RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_EXPANDED"), wxT("wxTreeEvent"), _("The item has been expanded."));
+                  wxTRANSLATE("The user has finished editing a label. This can be prevented by calling Veto()."));
+    RegisterEvent(wxT("wxEVT_COMMAND_TREE_DELETE_ITEM"), wxT("wxTreeEvent"), wxTRANSLATE("A tree item has been deleted."));
+    RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_EXPANDED"), wxT("wxTreeEvent"), wxTRANSLATE("The item has been expanded."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_EXPANDING"),
                   wxT("wxTreeEvent"),
-                  _("The item is being expanded. This can be prevented by calling Veto()."));
-    RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_COLLAPSED"), wxT("wxTreeEvent"), _("The item has been collapsed."));
+                  wxTRANSLATE("The item is being expanded. This can be prevented by calling Veto()."));
+    RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_COLLAPSED"), wxT("wxTreeEvent"), wxTRANSLATE("The item has been collapsed."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_COLLAPSING"),
                   wxT("wxTreeEvent"),
-                  _("The item is being collapsed. This can be prevented by calling Veto()."));
-    RegisterEvent(wxT("wxEVT_COMMAND_TREE_SEL_CHANGED"), wxT("wxTreeEvent"), _("Selection has changed."));
+                  wxTRANSLATE("The item is being collapsed. This can be prevented by calling Veto()."));
+    RegisterEvent(wxT("wxEVT_COMMAND_TREE_SEL_CHANGED"), wxT("wxTreeEvent"), wxTRANSLATE("Selection has changed."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_SEL_CHANGING"),
                   wxT("wxTreeEvent"),
-                  _("Selection is changing. This can be prevented by calling Veto()."));
-    RegisterEvent(wxT("wxEVT_COMMAND_TREE_KEY_DOWN"), wxT("wxTreeEvent"), _("A key has been pressed."));
+                  wxTRANSLATE("Selection is changing. This can be prevented by calling Veto()."));
+    RegisterEvent(wxT("wxEVT_COMMAND_TREE_KEY_DOWN"), wxT("wxTreeEvent"), wxTRANSLATE("A key has been pressed."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_ACTIVATED"),
                   wxT("wxTreeEvent"),
-                  _("An item has been activated (e.g. double clicked)."));
+                  wxTRANSLATE("An item has been activated (e.g. double clicked)."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_RIGHT_CLICK"),
                   wxT("wxTreeEvent"),
-                  _("The user has clicked the item with the right mouse button."));
+                  wxTRANSLATE("The user has clicked the item with the right mouse button."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_MIDDLE_CLICK"),
                   wxT("wxTreeEvent"),
-                  _("The user has clicked the item with the middle mouse button."));
+                  wxTRANSLATE("The user has clicked the item with the middle mouse button."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_STATE_IMAGE_CLICK"),
                   wxT("wxTreeEvent"),
-                  _("The state image has been clicked. Windows only."));
+                  wxTRANSLATE("The state image has been clicked. Windows only."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_GETTOOLTIP"),
                   wxT("wxTreeEvent"),
-                  _("The opportunity to set the item tooltip is being given to the application\n (call "
+                  wxTRANSLATE("The opportunity to set the item tooltip is being given to the application\n (call "
                     "wxTreeEvent::SetToolTip). Windows only."));
     RegisterEvent(wxT("wxEVT_COMMAND_TREE_ITEM_MENU"),
                   wxT("wxTreeEvent"),
-                  _("The context menu for the selected item has been requested,\neither by a right click or by using "
+                  wxTRANSLATE("The context menu for the selected item has been requested,\neither by a right click or by using "
                     "the menu key."));
 
     m_namePattern = wxT("m_genericDirCtrl");

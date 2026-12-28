@@ -5,16 +5,16 @@ TreeBookWrapper::TreeBookWrapper()
 {
     SetPropertyString(_("Common Settings"), "wxTreebook");
     RegisterEvent(
-        wxT("wxEVT_COMMAND_TREEBOOK_PAGE_CHANGED"), wxT("wxTreebookEvent"), _("The page selection was changed"));
+        wxT("wxEVT_COMMAND_TREEBOOK_PAGE_CHANGED"), wxT("wxTreebookEvent"), wxTRANSLATE("The page selection was changed"));
     RegisterEvent(wxT("wxEVT_COMMAND_TREEBOOK_PAGE_CHANGING"),
                   wxT("wxTreebookEvent"),
-                  _("The page selection is about to be changed. This event can be vetoed"));
+                  wxTRANSLATE("The page selection is about to be changed. This event can be vetoed"));
     RegisterEvent(wxT("wxEVT_COMMAND_TREEBOOK_NODE_COLLAPSED"),
                   wxT("wxTreebookEvent"),
-                  _("The page node is going to be collapsed"));
+                  wxTRANSLATE("The page node is going to be collapsed"));
     RegisterEvent(wxT("wxEVT_COMMAND_TREEBOOK_NODE_EXPANDED"),
                   wxT("wxTreebookEvent"),
-                  _("The page node is going to be expanded"));
+                  wxTRANSLATE("The page node is going to be expanded"));
 
     m_namePattern = wxT("m_treebook");
     SetName(GenerateName());

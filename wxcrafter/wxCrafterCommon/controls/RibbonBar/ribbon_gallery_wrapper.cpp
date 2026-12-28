@@ -6,16 +6,16 @@ RibbonGalleryWrapper::RibbonGalleryWrapper()
     SetPropertyString(_("Common Settings"), "wxRibbonGallery");
     RegisterEvent("wxEVT_COMMAND_RIBBONGALLERY_SELECTED",
                   "wxRibbonGalleryEvent",
-                  _("Triggered when the user selects an item from the gallery. Note that the ID is that of the "
+                  wxTRANSLATE("Triggered when the user selects an item from the gallery. Note that the ID is that of the "
                     "gallery, not of the item."));
     RegisterEvent("wxEVT_COMMAND_RIBBONGALLERY_CLICKED",
                   "wxRibbonGalleryEvent",
-                  _("Similar to EVT_RIBBONGALLERY_SELECTED but triggered every time a gallery item is clicked, even if "
+                  wxTRANSLATE("Similar to EVT_RIBBONGALLERY_SELECTED but triggered every time a gallery item is clicked, even if "
                     "it is already selected. Note that the ID of the event is that of the gallery, not of the item, "
                     "just as above. This event is available since wxWidgets 2.9.2."));
     RegisterEvent("wxEVT_COMMAND_RIBBONGALLERY_HOVER_CHANGED",
                   "wxRibbonGalleryEvent",
-                  _("Triggered when the item being hovered over by the user changes. The item in the event will be the "
+                  wxTRANSLATE("Triggered when the item being hovered over by the user changes. The item in the event will be the "
                     "new item being hovered, or nullptr if there is no longer an item being hovered. Note that the ID is "
                     "that of the gallery, not of the item."));
     RegisterEventCommand(

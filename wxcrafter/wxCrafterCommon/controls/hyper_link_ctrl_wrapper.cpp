@@ -19,7 +19,7 @@ HyperLinkCtrlWrapper::HyperLinkCtrlWrapper()
 
     RegisterEvent(wxT("wxEVT_COMMAND_HYPERLINK"),
                   wxT("wxHyperlinkEvent"),
-                  _("The hyperlink was (left) clicked. If this event is not handled in user's code (or it's skipped; "
+                  wxTRANSLATE("The hyperlink was (left) clicked. If this event is not handled in user's code (or it's skipped; "
                     "see wxEvent::Skip)\nthen a call to wxLaunchDefaultBrowser is done with the hyperlink's URL."));
 
     SetPropertyString(_("Common Settings"), "wxHyperLinkCtrl");

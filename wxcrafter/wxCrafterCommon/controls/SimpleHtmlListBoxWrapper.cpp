@@ -17,12 +17,12 @@ SimpleHtmlListBoxWrapper::SimpleHtmlListBoxWrapper()
     RegisterEventCommand("wxEVT_LISTBOX", _("Process a wxEVT_LISTBOX event, when an item on the list is selected"));
     RegisterEventCommand(
         "wxEVT_LISTBOX_DCLICK", _("Process a wxEVT_LISTBOX_DCLICK event, when the listbox is double-clicked"));
-    RegisterEvent("wxEVT_HTML_CELL_CLICKED", "wxHtmlCellEvent", _("A wxHtmlCell was clicked. See wxHtmlCellEvent"));
+    RegisterEvent("wxEVT_HTML_CELL_CLICKED", "wxHtmlCellEvent", wxTRANSLATE("A wxHtmlCell was clicked. See wxHtmlCellEvent"));
     RegisterEvent(
-        "wxEVT_HTML_CELL_HOVER", "wxHtmlCellEvent", _("The mouse passed over a wxHtmlCell. See wxHtmlCellEvent"));
+        "wxEVT_HTML_CELL_HOVER", "wxHtmlCellEvent", wxTRANSLATE("The mouse passed over a wxHtmlCell. See wxHtmlCellEvent"));
     RegisterEvent("wxEVT_HTML_LINK_CLICKED",
                   "wxHtmlLinkEvent",
-                  _("A wxHtmlCell which contains an hyperlink was clicked. See wxHtmlLinkEvent"));
+                  wxTRANSLATE("A wxHtmlCell which contains an hyperlink was clicked. See wxHtmlLinkEvent"));
     SetPropertyString(_("Common Settings"), "wxSimpleHtmlListBox");
     Add<MultiStringsProperty>(
         PROP_OPTIONS, _("The List Box Items. A semi-colon list of strings. This list may contain HTML fragments"));

@@ -1190,13 +1190,13 @@ void wxcWidget::ImportEventsFromXRC(const wxString& events)
         // The 'FB' isn't a mistake; it's stored there for convenience
         wxString eventType = ImportFromwxFB::GetEventtypeFromHandlerstub(eventName);
         if (!eventType.empty()) {
-            EventsDatabase& edb = GetCommonEvents();
+            const EventsDatabase& edb = GetCommonEvents();
             if (edb.Exists(wxXmlResource::GetXRCID(eventType))) {
                 ConnectDetails eventDetails = edb.Item(wxXmlResource::GetXRCID(eventType));
                 eventDetails.SetFunctionNameAndSignature(eventDetails.GetEventClass() + "Handler");
                 AddEvent(eventDetails);
             } else {
-                EventsDatabase& edb = GetControlEvents();
+                const EventsDatabase& edb = GetControlEvents();
                 if (edb.Exists(wxXmlResource::GetXRCID(eventType))) {
                     ConnectDetails eventDetails = edb.Item(wxXmlResource::GetXRCID(eventType));
                     eventDetails.SetFunctionNameAndSignature(eventDetails.GetEventClass() + "Handler");
@@ -1211,13 +1211,13 @@ void wxcWidget::ImportEventFromwxSmith(const wxString& eventName, const wxString
 {
     if (!eventName.empty()) {
         wxString eventType = ImportFromwxFB::GetEventtypeFromHandlerstub(eventName);
-        EventsDatabase& edb = GetCommonEvents();
+        const EventsDatabase& edb = GetCommonEvents();
         if (edb.Exists(wxXmlResource::GetXRCID(eventType))) {
             ConnectDetails eventDetails = edb.Item(wxXmlResource::GetXRCID(eventType));
             eventDetails.SetFunctionNameAndSignature(handlerStub);
             AddEvent(eventDetails);
         } else {
-            EventsDatabase& edb = GetControlEvents();
+            const EventsDatabase& edb = GetControlEvents();
             if (edb.Exists(wxXmlResource::GetXRCID(eventType))) {
                 ConnectDetails eventDetails = edb.Item(wxXmlResource::GetXRCID(eventType));
                 eventDetails.SetFunctionNameAndSignature(handlerStub);
@@ -1231,13 +1231,13 @@ void wxcWidget::ImportEventFromFB(const wxString& eventName, const wxString& han
 {
     if (!eventName.empty()) {
         wxString eventType = ImportFromwxFB::GetEventtypeFromHandlerstub(eventName);
-        EventsDatabase& edb = GetCommonEvents();
+        const EventsDatabase& edb = GetCommonEvents();
         if (edb.Exists(wxXmlResource::GetXRCID(eventType))) {
             ConnectDetails eventDetails = edb.Item(wxXmlResource::GetXRCID(eventType));
             eventDetails.SetFunctionNameAndSignature(handlerStub);
             AddEvent(eventDetails);
         } else {
-            EventsDatabase& edb = GetControlEvents();
+            const EventsDatabase& edb = GetControlEvents();
             if (edb.Exists(wxXmlResource::GetXRCID(eventType))) {
                 ConnectDetails eventDetails = edb.Item(wxXmlResource::GetXRCID(eventType));
                 eventDetails.SetFunctionNameAndSignature(handlerStub);

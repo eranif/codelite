@@ -17,29 +17,29 @@ ScrolledWindowWrapper::ScrolledWindowWrapper()
 
     RegisterEvent("wxEVT_SCROLLWIN_TOP",
                   "wxScrollWinEvent",
-                  _("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_TOP scroll-to-top events"));
+                  wxTRANSLATE("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_TOP scroll-to-top events"));
     RegisterEvent("wxEVT_SCROLLWIN_BOTTOM",
                   "wxScrollWinEvent",
-                  _("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_BOTTOM scroll-to-bottom events"));
+                  wxTRANSLATE("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_BOTTOM scroll-to-bottom events"));
     RegisterEvent("wxEVT_SCROLLWIN_LINEUP",
                   "wxScrollWinEvent",
-                  _("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_LINEUP line up events."));
+                  wxTRANSLATE("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_LINEUP line up events."));
     RegisterEvent("wxEVT_SCROLLWIN_LINEDOWN",
                   "wxScrollWinEvent",
-                  _("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_LINEDOWN line down events"));
+                  wxTRANSLATE("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_LINEDOWN line down events"));
     RegisterEvent("wxEVT_SCROLLWIN_PAGEUP",
                   "wxScrollWinEvent",
-                  _("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_PAGEUP page up events"));
+                  wxTRANSLATE("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_PAGEUP page up events"));
     RegisterEvent("wxEVT_SCROLLWIN_PAGEDOWN",
                   "wxScrollWinEvent",
-                  _("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_PAGEDOWN page down events"));
+                  wxTRANSLATE("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_PAGEDOWN page down events"));
     RegisterEvent("wxEVT_SCROLLWIN_THUMBTRACK",
                   "wxScrollWinEvent",
-                  _("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_THUMBTRACK thumbtrack events (frequent events sent "
+                  wxTRANSLATE("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_THUMBTRACK thumbtrack events (frequent events sent "
                     "as the user drags the thumbtrack)"));
     RegisterEvent("wxEVT_SCROLLWIN_THUMBRELEASE",
                   "wxScrollWinEvent",
-                  _("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_THUMBRELEASE thumb release events"));
+                  wxTRANSLATE("Since wxWidgets 2.9.X\nProcess wxEVT_SCROLLWIN_THUMBRELEASE thumb release events"));
     m_namePattern = wxT("m_scrollWin");
     SetName(GenerateName());
 }

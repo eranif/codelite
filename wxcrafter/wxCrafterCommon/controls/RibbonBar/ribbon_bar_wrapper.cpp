@@ -11,26 +11,26 @@ RibbonBarWrapper::RibbonBarWrapper()
 {
     RegisterEvent("wxEVT_COMMAND_RIBBONBAR_PAGE_CHANGED",
                   "wxRibbonBarEvent",
-                  _("Triggered after the transition from one page being active to a different page being active."));
+                  wxTRANSLATE("Triggered after the transition from one page being active to a different page being active."));
     RegisterEvent("wxEVT_COMMAND_RIBBONBAR_PAGE_CHANGING",
                   "wxRibbonBarEvent",
-                  _("Triggered prior to the transition from one page being active to a different page being active, "
+                  wxTRANSLATE("Triggered prior to the transition from one page being active to a different page being active, "
                     "and can veto the change."));
     RegisterEvent("wxEVT_COMMAND_RIBBONBAR_TAB_MIDDLE_DOWN",
                   "wxRibbonBarEvent",
-                  _("Triggered when the middle mouse button is pressed on a tab."));
+                  wxTRANSLATE("Triggered when the middle mouse button is pressed on a tab."));
     RegisterEvent("wxEVT_COMMAND_RIBBONBAR_TAB_MIDDLE_UP",
                   "wxRibbonBarEvent",
-                  _("Triggered when the middle mouse button is released on a tab."));
+                  wxTRANSLATE("Triggered when the middle mouse button is released on a tab."));
     RegisterEvent("wxEVT_COMMAND_RIBBONBAR_TAB_RIGHT_DOWN",
                   "wxRibbonBarEvent",
-                  _("Triggered when the right mouse button is pressed on a tab."));
+                  wxTRANSLATE("Triggered when the right mouse button is pressed on a tab."));
     RegisterEvent("wxEVT_COMMAND_RIBBONBAR_TAB_RIGHT_UP",
                   "wxRibbonBarEvent",
-                  _("Triggered when the right mouse button is released on a tab."));
+                  wxTRANSLATE("Triggered when the right mouse button is released on a tab."));
     RegisterEvent("wxEVT_COMMAND_RIBBONBAR_TAB_LEFT_DCLICK",
                   "wxRibbonBarEvent",
-                  _("Triggered when the left mouse button is double clicked on a tab."));
+                  wxTRANSLATE("Triggered when the left mouse button is double clicked on a tab."));
 
     PREPEND_STYLE_TRUE(wxRIBBON_BAR_DEFAULT_STYLE);
     PREPEND_STYLE_FALSE(wxRIBBON_BAR_FOLDBAR_STYLE);

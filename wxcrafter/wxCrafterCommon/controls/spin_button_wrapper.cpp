@@ -15,9 +15,9 @@ SpinButtonWrapper::SpinButtonWrapper()
     PREPEND_STYLE_FALSE(wxSP_ARROW_KEYS);
     PREPEND_STYLE_FALSE(wxSP_WRAP);
 
-    RegisterEvent(wxT("wxEVT_SPIN_UP"), wxT("wxSpinEvent"), _("Generated when left/up arrow is pressed."));
-    RegisterEvent(wxT("wxEVT_SPIN_DOWN"), wxT("wxSpinEvent"), _("Generated when right/down arrow is pressed."));
-    RegisterEvent(wxT("wxEVT_SPIN"), wxT("wxSpinEvent"), _("Generated whenever an arrow is pressed."));
+    RegisterEvent(wxT("wxEVT_SPIN_UP"), wxT("wxSpinEvent"), wxTRANSLATE("Generated when left/up arrow is pressed."));
+    RegisterEvent(wxT("wxEVT_SPIN_DOWN"), wxT("wxSpinEvent"), wxTRANSLATE("Generated when right/down arrow is pressed."));
+    RegisterEvent(wxT("wxEVT_SPIN"), wxT("wxSpinEvent"), wxTRANSLATE("Generated whenever an arrow is pressed."));
 
     SetPropertyString(_("Common Settings"), "wxSpinButton");
     Add<StringProperty>(PROP_VALUE, wxT("0"), _("The initial value"));

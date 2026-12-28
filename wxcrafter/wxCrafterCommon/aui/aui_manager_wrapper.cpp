@@ -62,19 +62,21 @@ AuiManagerWrapper::AuiManagerWrapper()
     PREPEND_STYLE(wxAUI_MGR_NO_VENETIAN_BLINDS_FADE, false);
     PREPEND_STYLE(wxAUI_MGR_LIVE_RESIZE, true);
 
-    RegisterEvent(
-        "wxEVT_AUI_PANE_BUTTON", "wxAuiManagerEvent", _("Triggered when any button is pressed for any docked panes"));
-    RegisterEvent(
-        "wxEVT_AUI_PANE_CLOSE", "wxAuiManagerEvent", _("Triggered when a docked or floating pane is closed."));
-    RegisterEvent("wxEVT_AUI_PANE_MAXIMIZE", "wxAuiManagerEvent", _("Triggered when a pane is maximized."));
-    RegisterEvent("wxEVT_AUI_PANE_RESTORE", "wxAuiManagerEvent", _("Triggered when a pane is restored."));
+    RegisterEvent("wxEVT_AUI_PANE_BUTTON",
+                  "wxAuiManagerEvent",
+                  wxTRANSLATE("Triggered when any button is pressed for any docked panes"));
+    RegisterEvent("wxEVT_AUI_PANE_CLOSE",
+                  "wxAuiManagerEvent",
+                  wxTRANSLATE("Triggered when a docked or floating pane is closed."));
+    RegisterEvent("wxEVT_AUI_PANE_MAXIMIZE", "wxAuiManagerEvent", wxTRANSLATE("Triggered when a pane is maximized."));
+    RegisterEvent("wxEVT_AUI_PANE_RESTORE", "wxAuiManagerEvent", wxTRANSLATE("Triggered when a pane is restored."));
     RegisterEvent("wxEVT_AUI_PANE_ACTIVATED",
                   "wxAuiManagerEvent",
-                  _("Triggered when a pane is made 'active'. This event is new since wxWidgets 2.9.4."));
+                  wxTRANSLATE("Triggered when a pane is made 'active'. This event is new since wxWidgets 2.9.4."));
     RegisterEvent("wxEVT_AUI_RENDER",
                   "wxAuiManagerEvent",
-                  _("This event can be caught to override the default renderer in order "
-                    "to custom draw your wxAuiManager window (not recommended)."));
+                  wxTRANSLATE("This event can be caught to override the default renderer in order "
+                              "to custom draw your wxAuiManager window (not recommended)."));
 
     m_namePattern = "m_auimgr";
     SetName(GenerateName());

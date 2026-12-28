@@ -188,33 +188,33 @@ StyledTextCtrlWrapper::StyledTextCtrlWrapper()
                   "wxStyledTextEvent",
                   wxTRANSLATE("The user deleted a character while auto-completion list was active"));
 
-    SetPropertyString(_("Common Settings"), "wxStyledTextCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxStyledTextCtrl");
     Add<BoolProperty>(PROP_STC_MARGIN_FOLD, true, "");
     Add<BoolProperty>(PROP_STC_MARGIN_LINE_NUMBERS, true, "");
     Add<BoolProperty>(PROP_STC_MARGIN_SEPARATOR, false, "");
     Add<BoolProperty>(PROP_STC_MARGIN_SYMBOL, false, "");
 
-    Add<ChoiceProperty>(PROP_STC_WRAP, m_wrapOptions, 0, _("Wrap text"));
+    Add<ChoiceProperty>(PROP_STC_WRAP, m_wrapOptions, 0, wxTRANSLATE("Wrap text"));
 
-    Add<ChoiceProperty>(PROP_STC_INDENT_GUIDES, m_indentGuides, 0, _("Display indentation guides (vertical lines)"));
+    Add<ChoiceProperty>(PROP_STC_INDENT_GUIDES, m_indentGuides, 0, wxTRANSLATE("Display indentation guides (vertical lines)"));
 
-    Add<ChoiceProperty>(PROP_STC_EOL_MODE, m_eolMode, 3, _("EOL Mode"));
-    Add<BoolProperty>(PROP_STC_VIEW_EOL, false, _("Display the line endings characters"));
+    Add<ChoiceProperty>(PROP_STC_EOL_MODE, m_eolMode, 3, wxTRANSLATE("EOL Mode"));
+    Add<BoolProperty>(PROP_STC_VIEW_EOL, false, wxTRANSLATE("Display the line endings characters"));
 
     wxArrayString lexersArr = GetLexers();
     int sel = lexersArr.Index("wxSTC_LEX_NULL");
     Add<ChoiceProperty>(PROP_STC_LEXER,
                         lexersArr,
                         sel,
-                        _("Set the wxStyledTextCtrl lexer.\nThe lexer affects the syntax highlight of control"));
-    Add<FontProperty>(PROP_FONT, "", _("Set the basic styles font"));
+                        wxTRANSLATE("Set the wxStyledTextCtrl lexer.\nThe lexer affects the syntax highlight of control"));
+    Add<FontProperty>(PROP_FONT, "", wxTRANSLATE("Set the basic styles font"));
 
-    Add<CategoryProperty>(_("Keywords"));
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_1, _("Keywords set 1"), " ");
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_2, _("Keywords set 2"), " ");
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_3, _("Keywords set 3"), " ");
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_4, _("Keywords set 4"), " ");
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_5, _("Keywords set 5"), " ");
+    Add<CategoryProperty>(wxTRANSLATE("Keywords"));
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_1, wxTRANSLATE("Keywords set 1"), " ");
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_2, wxTRANSLATE("Keywords set 2"), " ");
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_3, wxTRANSLATE("Keywords set 3"), " ");
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_4, wxTRANSLATE("Keywords set 4"), " ");
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_5, wxTRANSLATE("Keywords set 5"), " ");
 
     m_namePattern = "m_stc";
     SetName(GenerateName());

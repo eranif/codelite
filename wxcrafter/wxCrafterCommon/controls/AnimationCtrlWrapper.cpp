@@ -14,12 +14,12 @@ AnimationCtrlWrapper::AnimationCtrlWrapper()
     PREPEND_STYLE(wxAC_DEFAULT_STYLE, true);
     PREPEND_STYLE(wxAC_NO_AUTORESIZE, false);
 
-    SetPropertyString(_("Common Settings"), "wxAnimationCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxAnimationCtrl");
 
-    Add<BoolProperty>(PROP_ANIM_AUTO_PLAY, false, _("Load and play animation on creation"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", _("Select the animation file"));
+    Add<BoolProperty>(PROP_ANIM_AUTO_PLAY, false, wxTRANSLATE("Load and play animation on creation"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", wxTRANSLATE("Select the animation file"));
     Add<BitmapPickerProperty>(
-        PROP_DISABLED_BITMAP_PATH, "", _("Sets the bitmap to show on the control when it's not playing an animation"));
+        PROP_DISABLED_BITMAP_PATH, "", wxTRANSLATE("Sets the bitmap to show on the control when it's not playing an animation"));
 
     m_namePattern = "m_animationCtrl";
     SetName(GenerateName());

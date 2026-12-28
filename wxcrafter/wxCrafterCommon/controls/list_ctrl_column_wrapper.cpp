@@ -12,13 +12,13 @@ ListCtrlColumnWrapper::ListCtrlColumnWrapper()
     m_sizerFlags.Clear();
     m_properties.Clear();
 
-    SetPropertyString(_("Common Settings"), "wxListCtrlColumn");
-    Add<CategoryProperty>(_("wxListCtrl Column"));
-    Add<StringProperty>(PROP_NAME, _("My Column"), _("Column caption"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxListCtrlColumn");
+    Add<CategoryProperty>(wxTRANSLATE("wxListCtrl Column"));
+    Add<StringProperty>(PROP_NAME, _("My Column"), wxTRANSLATE("Column caption"));
     Add<StringProperty>(
         PROP_WIDTH,
         wxT("-1"),
-        _("Column Width\nSet it to -1 for auto sizing.\nOr set it to -2 to fit the column width to heading or to "
+        wxTRANSLATE("Column Width\nSet it to -1 for auto sizing.\nOr set it to -2 to fit the column width to heading or to "
           "extend to fill all the remaining space for the last column\nValue > 0 will set the width in pixels"));
 }
 

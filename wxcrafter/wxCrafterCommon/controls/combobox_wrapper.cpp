@@ -9,14 +9,14 @@
 ComboBoxWrapper::ComboBoxWrapper()
     : wxcWidget(ID_WXCOMBOBOX)
 {
-    SetPropertyString(_("Common Settings"), "wxComboBox");
-    Add<MultiStringsProperty>(PROP_CB_CHOICES, _("ComboBox drop down choices"));
-    Add<StringProperty>(PROP_HINT, "", _("Sets a hint shown in an empty unfocused text control"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxComboBox");
+    Add<MultiStringsProperty>(PROP_CB_CHOICES, wxTRANSLATE("ComboBox drop down choices"));
+    Add<StringProperty>(PROP_HINT, "", wxTRANSLATE("Sets a hint shown in an empty unfocused text control"));
     Add<StringProperty>(
         PROP_SELECTION,
         wxT("-1"),
-        _("The zero-based position of any initially selected string, or -1 if none are to be selected"));
-    Add<StringProperty>(PROP_VALUE, "", _("The comboBox initial value"));
+        wxTRANSLATE("The zero-based position of any initially selected string, or -1 if none are to be selected"));
+    Add<StringProperty>(PROP_VALUE, "", wxTRANSLATE("The comboBox initial value"));
 
     RegisterEventCommand(wxT("wxEVT_COMMAND_COMBOBOX_SELECTED"),
                          _("Process a wxEVT_COMMAND_COMBOBOX_SELECTED event, when an item on the list is selected. "

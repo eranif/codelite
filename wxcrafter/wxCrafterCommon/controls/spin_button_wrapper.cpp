@@ -19,10 +19,10 @@ SpinButtonWrapper::SpinButtonWrapper()
     RegisterEvent(wxT("wxEVT_SPIN_DOWN"), wxT("wxSpinEvent"), wxTRANSLATE("Generated when right/down arrow is pressed."));
     RegisterEvent(wxT("wxEVT_SPIN"), wxT("wxSpinEvent"), wxTRANSLATE("Generated whenever an arrow is pressed."));
 
-    SetPropertyString(_("Common Settings"), "wxSpinButton");
-    Add<StringProperty>(PROP_VALUE, wxT("0"), _("The initial value"));
-    Add<StringProperty>(PROP_MINVALUE, wxT("0"), _("Minimal value"));
-    Add<StringProperty>(PROP_MAXVALUE, wxT("100"), _("Maximal value"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxSpinButton");
+    Add<StringProperty>(PROP_VALUE, wxT("0"), wxTRANSLATE("The initial value"));
+    Add<StringProperty>(PROP_MINVALUE, wxT("0"), wxTRANSLATE("Minimal value"));
+    Add<StringProperty>(PROP_MAXVALUE, wxT("100"), wxTRANSLATE("Maximal value"));
 
     m_namePattern = wxT("m_spinButton");
     SetName(GenerateName());

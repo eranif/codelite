@@ -13,13 +13,13 @@ RadioBoxWrapper::RadioBoxWrapper()
     PREPEND_STYLE(wxRA_SPECIFY_ROWS, false);
     PREPEND_STYLE(wxRA_SPECIFY_COLS, false);
 
-    SetPropertyString(_("Common Settings"), "wxRadioBox");
-    Add<StringProperty>(PROP_LABEL, _("My RadioBox"), _("Label"));
-    Add<MultiStringsProperty>(PROP_OPTIONS, _("An array of choices with which to initialize the radiobox"));
-    Add<StringProperty>(PROP_SELECTION, wxT("0"), _("The zero-based position of the selected button"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRadioBox");
+    Add<StringProperty>(PROP_LABEL, _("My RadioBox"), wxTRANSLATE("Label"));
+    Add<MultiStringsProperty>(PROP_OPTIONS, wxTRANSLATE("An array of choices with which to initialize the radiobox"));
+    Add<StringProperty>(PROP_SELECTION, wxT("0"), wxTRANSLATE("The zero-based position of the selected button"));
     Add<StringProperty>(PROP_MAJORDIM,
                         wxT("1"),
-                        _("Specifies the maximum number of rows (if style contains wxRA_SPECIFY_ROWS) or "
+                        wxTRANSLATE("Specifies the maximum number of rows (if style contains wxRA_SPECIFY_ROWS) or "
                           "columns (if style contains wxRA_SPECIFY_COLS) for a two-dimensional radiobox"));
 
     RegisterEventCommand(wxT("wxEVT_COMMAND_RADIOBOX_SELECTED"),

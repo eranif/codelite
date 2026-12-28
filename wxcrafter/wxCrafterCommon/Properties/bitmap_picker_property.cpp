@@ -5,10 +5,6 @@
 BitmapPickerProperty::BitmapPickerProperty(const wxString& label, const wxString& path, const wxString& tooltip)
     : PropertyBase(tooltip)
 {
-    wxString tip;
-    tip << GetTooltip();
-
-    SetTooltip(tip);
     SetLabel(label);
     SetValue(path);
 }

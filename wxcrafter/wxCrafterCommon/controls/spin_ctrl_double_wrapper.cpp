@@ -37,12 +37,12 @@ SpinCtrlDoubleWrapper::SpinCtrlDoubleWrapper()
     RegisterEventCommand(wxT("wxEVT_COMMAND_TEXT_UPDATED"),
                          _("Process a wxEVT_COMMAND_TEXT_UPDATED event, when the spinCtrl text changes."));
 
-    SetPropertyString(_("Common Settings"), "wxSpinCtrlDouble");
-    Add<StringProperty>(PROP_VALUE, wxT("0"), _("The initial value"));
-    Add<StringProperty>(PROP_MINVALUE, wxT("0"), _("Minimal value"));
-    Add<StringProperty>(PROP_MAXVALUE, wxT("100"), _("Maximal value"));
-    Add<StringProperty>(PROP_INCREMENT, wxT("1"), _("The amount by which the value changes with each step"));
-    Add<StringProperty>(PROP_DIGITS, wxT("0"), _("The number of digits shown after the decimal point"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxSpinCtrlDouble");
+    Add<StringProperty>(PROP_VALUE, wxT("0"), wxTRANSLATE("The initial value"));
+    Add<StringProperty>(PROP_MINVALUE, wxT("0"), wxTRANSLATE("Minimal value"));
+    Add<StringProperty>(PROP_MAXVALUE, wxT("100"), wxTRANSLATE("Maximal value"));
+    Add<StringProperty>(PROP_INCREMENT, wxT("1"), wxTRANSLATE("The amount by which the value changes with each step"));
+    Add<StringProperty>(PROP_DIGITS, wxT("0"), wxTRANSLATE("The number of digits shown after the decimal point"));
 
     m_namePattern = wxT("m_spinCtrlDouble");
     SetName(GenerateName());

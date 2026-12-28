@@ -6,7 +6,7 @@ ActivityIndicatorWrapper::ActivityIndicatorWrapper()
     RegisterEventCommand(wxT("wxEVT_COMMAND_BUTTON_CLICKED"),
                          _("Process a wxEVT_COMMAND_BUTTON_CLICKED event, when the button is clicked."));
     m_namePattern = wxT("m_activityCtrl");
-    SetPropertyString(_("Common Settings"), "wxActivityIndicator");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxActivityIndicator");
     SetName(GenerateName());
 }
 

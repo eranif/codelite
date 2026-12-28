@@ -8,7 +8,7 @@
 ToolBookWrapper::ToolBookWrapper()
     : NotebookBaseWrapper(ID_WXTOOLBOOK)
 {
-    SetPropertyString(_("Common Settings"), "wxToolbook");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxToolbook");
 #if wxVERSION_NUMBER > 2900
     PREPEND_STYLE_TRUE(wxTBK_BUTTONBAR);
     PREPEND_STYLE_FALSE(wxTBK_HORZ_LAYOUT);

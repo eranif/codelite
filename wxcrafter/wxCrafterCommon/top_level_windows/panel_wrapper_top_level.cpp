@@ -9,7 +9,7 @@
 PanelWrapperTopLevel::PanelWrapperTopLevel()
     : TopLevelWinWrapper(ID_WXPANEL_TOPLEVEL)
 {
-    SetPropertyString(_("Common Settings"), "wxPanel");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxPanel");
     // Enable the 'wxTAB_TRAVERSAL' style
     EnableStyle(wxT("wxTAB_TRAVERSAL"), true);
 

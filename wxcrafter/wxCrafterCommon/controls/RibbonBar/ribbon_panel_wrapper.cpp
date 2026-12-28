@@ -17,10 +17,10 @@ RibbonPanelWrapper::RibbonPanelWrapper()
     PREPEND_STYLE_FALSE(wxRIBBON_PANEL_STRETCH);
     PREPEND_STYLE_FALSE(wxRIBBON_PANEL_FLEXIBLE);
 
-    SetPropertyString(_("Common Settings"), "wxRibbonPanel");
-    Add<StringProperty>(PROP_LABEL, _("My Label"), _("The Label"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRibbonPanel");
+    Add<StringProperty>(PROP_LABEL, _("My Label"), wxTRANSLATE("The Label"));
     Add<BitmapPickerProperty>(
-        PROP_BITMAP_PATH, "", _("Icon to be used in place of the panel's children when the panel is minimised"));
+        PROP_BITMAP_PATH, "", wxTRANSLATE("Icon to be used in place of the panel's children when the panel is minimised"));
 
     RegisterEvent("wxEVT_COMMAND_RIBBONPANEL_EXTBUTTON_ACTIVATED",
                   "wxRibbonPanelEvent",

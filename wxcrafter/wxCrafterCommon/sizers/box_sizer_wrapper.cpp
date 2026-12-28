@@ -11,8 +11,8 @@ BoxSizerWrapper::BoxSizerWrapper()
 
     const wxArrayString arr = {"wxVERTICAL", "wxHORIZONTAL"};
 
-    SetPropertyString(_("Common Settings"), "wxBoxSizer");
-    Add<ChoiceProperty>(PROP_ORIENTATION, arr, 0, _("Sizer orientation"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxBoxSizer");
+    Add<ChoiceProperty>(PROP_ORIENTATION, arr, 0, wxTRANSLATE("Sizer orientation"));
 
     EnableSizerFlag("wxEXPAND", true);
     m_sizerItem.SetProportion(1);

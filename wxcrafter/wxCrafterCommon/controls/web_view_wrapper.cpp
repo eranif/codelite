@@ -36,10 +36,10 @@ WebViewWrapper::WebViewWrapper()
                   wxTRANSLATE("Process a wxEVT_COMMAND_WEBVIEW_TITLE_CHANGED event, generated when the page title changes. Use "
                     "GetString to get the title."));
 
-    SetPropertyString(_("Common Settings"), "wxWebView");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxWebView");
     Add<StringProperty>(PROP_URL,
-                        _("about:blank"),
-                        _("URL to load by default in the web view.\nNote that the designer will display "
+                        "about:blank",
+                        wxTRANSLATE("URL to load by default in the web view.\nNote that the designer will display "
                           "about:blank. The preview and generated code will use the actual URL"));
 
     EnableSizerFlag("wxEXPAND", true);

@@ -27,17 +27,17 @@ ButtonWrapper::ButtonWrapper()
                          _("Process a wxEVT_COMMAND_BUTTON_CLICKED event, when the button is clicked."));
 
     m_namePattern = wxT("m_button");
-    SetPropertyString(_("Common Settings"), "wxButton");
-    Add<StringProperty>(PROP_LABEL, _("My Button"), _("The button label"));
-    Add<BoolProperty>(PROP_DEFAULT_BUTTON, false, _("Make this button the default button"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, wxT(""), _("Select the bitmap file (wx2.9.X and later)"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxButton");
+    Add<StringProperty>(PROP_LABEL, _("My Button"), wxTRANSLATE("The button label"));
+    Add<BoolProperty>(PROP_DEFAULT_BUTTON, false, wxTRANSLATE("Make this button the default button"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, wxT(""), wxTRANSLATE("Select the bitmap file (wx2.9.X and later)"));
     Add<ChoiceProperty>(PROP_DIRECTION,
                         directions,
                         0,
-                        _("The position of the bitmap inside the button. By default it is positioned to "
+                        wxTRANSLATE("The position of the bitmap inside the button. By default it is positioned to "
                           "the left of the text, near to the left button border. "));
     Add<StringProperty>(
-        PROP_MARGINS, "2,2", _("Sets x/y margins between the bitmap and the button label (wx2.9.X and later)"));
+        PROP_MARGINS, "2,2", wxTRANSLATE("Sets x/y margins between the bitmap and the button label (wx2.9.X and later)"));
 
     // if (wxcWidget::placeHolder16ImageFullPathGetter) {
     //     m_properties.Item(PROP_BITMAP_PATH)->SetValue(wxcWidget::placeHolder16ImageFullPathGetter());

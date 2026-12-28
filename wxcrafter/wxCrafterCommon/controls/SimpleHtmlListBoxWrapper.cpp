@@ -23,13 +23,13 @@ SimpleHtmlListBoxWrapper::SimpleHtmlListBoxWrapper()
     RegisterEvent("wxEVT_HTML_LINK_CLICKED",
                   "wxHtmlLinkEvent",
                   wxTRANSLATE("A wxHtmlCell which contains an hyperlink was clicked. See wxHtmlLinkEvent"));
-    SetPropertyString(_("Common Settings"), "wxSimpleHtmlListBox");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxSimpleHtmlListBox");
     Add<MultiStringsProperty>(
-        PROP_OPTIONS, _("The List Box Items. A semi-colon list of strings. This list may contain HTML fragments"));
+        PROP_OPTIONS, wxTRANSLATE("The List Box Items. A semi-colon list of strings. This list may contain HTML fragments"));
     Add<StringProperty>(
         PROP_SELECTION,
         wxT("-1"),
-        _("The zero-based position of any initially selected string, or -1 if none are to be selected"));
+        wxTRANSLATE("The zero-based position of any initially selected string, or -1 if none are to be selected"));
 
     // Basic name pattern
     m_namePattern = "m_htmlListBox";

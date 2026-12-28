@@ -8,10 +8,10 @@
 SliderWrapper::SliderWrapper()
     : wxcWidget(ID_WXSLIDER)
 {
-    SetPropertyString(_("Common Settings"), "wxSlider");
-    Add<StringProperty>(PROP_VALUE, wxT("50"), _("Value"));
-    Add<StringProperty>(PROP_MINVALUE, wxT("0"), _("Minimum slider value"));
-    Add<StringProperty>(PROP_MAXVALUE, wxT("100"), _("Maximum slider value"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxSlider");
+    Add<StringProperty>(PROP_VALUE, wxT("50"), wxTRANSLATE("Value"));
+    Add<StringProperty>(PROP_MINVALUE, wxT("0"), wxTRANSLATE("Minimum slider value"));
+    Add<StringProperty>(PROP_MAXVALUE, wxT("100"), wxTRANSLATE("Maximum slider value"));
 
     PREPEND_STYLE(wxSL_HORIZONTAL, true);
     PREPEND_STYLE(wxSL_VERTICAL, false);

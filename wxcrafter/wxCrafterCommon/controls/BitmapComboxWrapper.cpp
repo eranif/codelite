@@ -9,13 +9,13 @@
 BitmapComboxWrapper::BitmapComboxWrapper()
     : wxcWidget(ID_WXBITMAPCOMBOBOX)
 {
-    SetPropertyString(_("Common Settings"), "wxBitmapComboBox");
-    Add<BitmapTextArrayProperty>(PROP_CB_CHOICES, "", _("ComboBox drop down choices"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxBitmapComboBox");
+    Add<BitmapTextArrayProperty>(PROP_CB_CHOICES, "", wxTRANSLATE("ComboBox drop down choices"));
     Add<StringProperty>(
         PROP_SELECTION,
         "-1",
-        _("The zero-based position of any initially selected string, or -1 if none are to be selected"));
-    Add<StringProperty>(PROP_VALUE, "", _("The comboBox initial value"));
+        wxTRANSLATE("The zero-based position of any initially selected string, or -1 if none are to be selected"));
+    Add<StringProperty>(PROP_VALUE, "", wxTRANSLATE("The comboBox initial value"));
 
     RegisterEventCommand("wxEVT_COMMAND_COMBOBOX_SELECTED",
                          _("Process a wxEVT_COMMAND_COMBOBOX_SELECTED event, when an item on the list is selected. "

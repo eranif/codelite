@@ -15,11 +15,11 @@
 
 WizardPageWrapper::WizardPageWrapper()
 {
-    SetPropertyString(_("Common Settings"), "wxWizardPage");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxWizardPage");
     m_type = ID_WXWIZARDPAGE;
     m_namePattern = wxT("m_wizardPage");
     Add<BitmapPickerProperty>(
-        PROP_BITMAP_PATH, wxT(""), _("The page-specific bitmap if different from the global one"));
+        PROP_BITMAP_PATH, wxT(""), wxTRANSLATE("The page-specific bitmap if different from the global one"));
     DoSetPropertyStringValue(PROP_SIZE, wxT("500,300"));
     SetName(GenerateName());
 }

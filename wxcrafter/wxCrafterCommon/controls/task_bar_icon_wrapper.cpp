@@ -11,12 +11,12 @@ TaskBarIconWrapper::TaskBarIconWrapper()
     : wxcWidget(ID_WXTASKBARICON)
 {
     m_styles.Clear();
-    Add<StringProperty>(PROP_TOOLTIP, _("Set the wxTaskBarIcon tooltip"));
+    Add<StringProperty>(PROP_TOOLTIP, wxTRANSLATE("Set the wxTaskBarIcon tooltip"));
     const wxArrayString types = {"wxTBI_DEFAULT_TYPE", "wxTBI_DOCK", "wxTBI_CUSTOM_STATUSITEM"};
 
-    SetPropertyString(_("Common Settings"), "wxTaskBarIcon");
-    Add<ChoiceProperty>(PROP_TASKBAR_ICONTYPE, types, 0, _("The iconType is only applicable on wxOSX_Cocoa"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", _("Set the wxTaskBarIcon icon"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxTaskBarIcon");
+    Add<ChoiceProperty>(PROP_TASKBAR_ICONTYPE, types, 0, wxTRANSLATE("The iconType is only applicable on wxOSX_Cocoa"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", wxTRANSLATE("Set the wxTaskBarIcon icon"));
 
     RegisterEvent("wxEVT_TASKBAR_MOVE", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_MOVE event"));
     RegisterEvent("wxEVT_TASKBAR_LEFT_DOWN", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_LEFT_DOWN event"));

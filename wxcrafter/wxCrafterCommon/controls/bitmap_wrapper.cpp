@@ -15,13 +15,13 @@ BitmapWrapper::BitmapWrapper()
     m_styles.Clear();
     m_sizerFlags.Clear();
 
-    Add<CategoryProperty>(_("wxBitmap"));
+    Add<CategoryProperty>(wxTRANSLATE("wxBitmap"));
     Add<StringProperty>(
         PROP_NAME,
         wxT(""),
-        _("A unique name for the bitmap (across your project)\nThis name can be used later to load the bitmap from the "
+        wxTRANSLATE("A unique name for the bitmap (across your project)\nThis name can be used later to load the bitmap from the "
           "generated class\nby simply calling: wxBitmap bmp = myimglist.Bitmap(\"my-bitmap-name\")"));
-    Add<FilePickerProperty>(PROP_BITMAP_PATH, wxT(""), _("Select the bitmap file"));
+    Add<FilePickerProperty>(PROP_BITMAP_PATH, wxT(""), wxTRANSLATE("Select the bitmap file"));
     m_namePattern = "m_bmp";
     SetName(GenerateName());
 }

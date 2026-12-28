@@ -67,8 +67,8 @@ RichTextCtrlWrapper::RichTextCtrlWrapper()
                          _("Respond to a wxEVT_COMMAND_TEXT_ENTER event, generated when enter is pressed in a text "
                            "control\n(which must have wxTE_PROCESS_ENTER style for this event to be generated)."));
 
-    SetPropertyString(_("Common Settings"), "wxRichTextCtrl");
-    Add<StringProperty>(PROP_VALUE, wxT("wxRichTextCtrl!"), _("Value"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRichTextCtrl");
+    Add<StringProperty>(PROP_VALUE, wxT("wxRichTextCtrl!"), wxTRANSLATE("Value"));
 
     m_namePattern = wxT("m_richTextCtrl");
     SetName(GenerateName());

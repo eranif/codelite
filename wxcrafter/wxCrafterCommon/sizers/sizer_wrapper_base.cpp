@@ -7,7 +7,7 @@ SizerWrapperBase::SizerWrapperBase()
     : wxcWidget(-1)
 {
     Add<BoolProperty>(
-        PROP_KEEP_CLASS_MEMBER, false, _("When enabled, this sizer is kept as a class member and become accessible"));
+        PROP_KEEP_CLASS_MEMBER, false, wxTRANSLATE("When enabled, this sizer is kept as a class member and become accessible"));
 
     DelProperty(PROP_WINDOW_ID);
     DelProperty(PROP_SIZE);

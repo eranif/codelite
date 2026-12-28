@@ -8,11 +8,11 @@ GridSizerWrapper::GridSizerWrapper()
     m_type = ID_WXGRIDSIZER;
     m_styles.Clear(); // Sizer has no styles
 
-    SetPropertyString(_("Common Settings"), "wxGridSizer");
-    Add<StringProperty>(PROP_COLS, "2", _("Number of columns in the grid"));
-    Add<StringProperty>(PROP_ROWS, "0", _("Number of rows in the grid"));
-    Add<StringProperty>(PROP_HGAP, "0", _("The horizontal gap between grid cells"));
-    Add<StringProperty>(PROP_VGAP, "0", _("The vertical gap between grid cells"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxGridSizer");
+    Add<StringProperty>(PROP_COLS, "2", wxTRANSLATE("Number of columns in the grid"));
+    Add<StringProperty>(PROP_ROWS, "0", wxTRANSLATE("Number of rows in the grid"));
+    Add<StringProperty>(PROP_HGAP, "0", wxTRANSLATE("The horizontal gap between grid cells"));
+    Add<StringProperty>(PROP_VGAP, "0", wxTRANSLATE("The vertical gap between grid cells"));
 
     EnableSizerFlag("wxEXPAND", true);
     m_sizerItem.SetProportion(1);

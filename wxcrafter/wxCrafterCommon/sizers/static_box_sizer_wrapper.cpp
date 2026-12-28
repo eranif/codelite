@@ -11,9 +11,9 @@ StaticBoxSizerWrapper::StaticBoxSizerWrapper()
 
     const wxArrayString arr = {"Vertical", "Horizontal"};
 
-    SetPropertyString(_("Common Settings"), "wxStaticBoxSizer");
-    Add<ChoiceProperty>(PROP_ORIENTATION, arr, 0, _("Sizer orientation"));
-    Add<StringProperty>(PROP_LABEL, _("My Label"), _("Label"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxStaticBoxSizer");
+    Add<ChoiceProperty>(PROP_ORIENTATION, arr, 0, wxTRANSLATE("Sizer orientation"));
+    Add<StringProperty>(PROP_LABEL, _("My Label"), wxTRANSLATE("Label"));
 
     m_namePattern = "staticBoxSizer";
     SetName(GenerateName());

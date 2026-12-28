@@ -22,7 +22,7 @@ FrameWrapper::FrameWrapper()
     PREPEND_STYLE(wxFRAME_TOOL_WINDOW, false);
     PREPEND_STYLE(wxDEFAULT_FRAME_STYLE, true);
 
-    SetPropertyString(_("Common Settings"), "wxFrame");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxFrame");
     DoSetPropertyStringValue(PROP_TITLE, _("My Frame"));
 
     RegisterEvent(wxT("wxEVT_CLOSE_WINDOW"),
@@ -31,17 +31,17 @@ FrameWrapper::FrameWrapper()
     RegisterEvent(wxT("wxEVT_ACTIVATE"), wxT("wxActivateEvent"), wxTRANSLATE("Process a wxEVT_ACTIVATE event"));
     RegisterEvent(wxT("wxEVT_ACTIVATE_APP"), wxT("wxActivateEvent"), wxTRANSLATE("Process a wxEVT_ACTIVATE_APP event"));
 
-    Add<CategoryProperty>(_("Frame Type"));
+    Add<CategoryProperty>(wxTRANSLATE("Frame Type"));
     const wxArrayString frameTypes = {
         "wxFrame", "wxDocMDIParentFrame", "wxDocMDIChildFrame", "wxDocParentFrame", "wxDocChildFrame", "wxMiniFrame"};
-    Add<ChoiceProperty>(PROP_FRAME_TYPE, frameTypes, 0, _("Select the wxFrame type you want"));
+    Add<ChoiceProperty>(PROP_FRAME_TYPE, frameTypes, 0, wxTRANSLATE("Select the wxFrame type you want"));
 
-    Add<CategoryProperty>(_("Frame Icons"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_16, wxT(""), _("Select a 16x16 bitmap"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_32, wxT(""), _("Select a 32x32 bitmap"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_64, wxT(""), _("Select a 64x64 bitmap"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_128, wxT(""), _("Select a 128x128 bitmap"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_256, wxT(""), _("Select a 256x256 bitmap"));
+    Add<CategoryProperty>(wxTRANSLATE("Frame Icons"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_16, wxT(""), wxTRANSLATE("Select a 16x16 bitmap"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_32, wxT(""), wxTRANSLATE("Select a 32x32 bitmap"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_64, wxT(""), wxTRANSLATE("Select a 64x64 bitmap"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_128, wxT(""), wxTRANSLATE("Select a 128x128 bitmap"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH_256, wxT(""), wxTRANSLATE("Select a 256x256 bitmap"));
 
     m_namePattern = wxT("MyFrame");
     SetName(GenerateName());

@@ -5,7 +5,7 @@
 StaticLineWrapper::StaticLineWrapper()
     : wxcWidget(ID_WXSTATICLINE)
 {
-    SetPropertyString(_("Common Settings"), "wxStaticLine");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxStaticLine");
     PREPEND_STYLE(wxLI_HORIZONTAL, true);
     PREPEND_STYLE(wxLI_VERTICAL, false);
 

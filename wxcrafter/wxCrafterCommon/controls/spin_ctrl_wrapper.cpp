@@ -19,10 +19,10 @@ SpinCtrlWrapper::SpinCtrlWrapper()
     RegisterEventCommand(wxT("wxEVT_COMMAND_TEXT_UPDATED"),
                          _("Process a wxEVT_COMMAND_TEXT_UPDATED event, when the spinCtrl text changes."));
 
-    SetPropertyString(_("Common Settings"), "wxSpinCtrl");
-    Add<StringProperty>(PROP_VALUE, wxT("0"), _("The initial value"));
-    Add<StringProperty>(PROP_MINVALUE, wxT("0"), _("Minimal value"));
-    Add<StringProperty>(PROP_MAXVALUE, wxT("100"), _("Maximal value"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxSpinCtrl");
+    Add<StringProperty>(PROP_VALUE, wxT("0"), wxTRANSLATE("The initial value"));
+    Add<StringProperty>(PROP_MINVALUE, wxT("0"), wxTRANSLATE("Minimal value"));
+    Add<StringProperty>(PROP_MAXVALUE, wxT("100"), wxTRANSLATE("Maximal value"));
 
     m_namePattern = wxT("m_spinCtrl");
     SetName(GenerateName());

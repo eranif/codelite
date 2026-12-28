@@ -10,7 +10,7 @@ wxCollapsiblePanePaneWrapper::wxCollapsiblePanePaneWrapper()
     m_styles.Clear();
     m_sizerFlags.Clear();
 
-    Add<StringProperty>(PROP_NAME, _("Name"), _("Name"));
+    Add<StringProperty>(PROP_NAME, _("Name"), wxTRANSLATE("Name"));
     m_namePattern = "m_collpaneWin";
     SetName(GenerateName());
 }

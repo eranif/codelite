@@ -9,7 +9,7 @@ ChoiceBookWrapper::ChoiceBookWrapper()
                   wxT("wxChoicebookEvent"),
                   wxTRANSLATE("The page selection is about to be changed. This event can be vetoed"));
 
-    SetPropertyString(_("Common Settings"), "wxChoicebook");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxChoicebook");
     m_namePattern = wxT("m_choicebook");
     SetName(GenerateName());
 }

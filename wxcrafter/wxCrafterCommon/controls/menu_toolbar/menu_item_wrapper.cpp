@@ -27,22 +27,22 @@ MenuItemWrapper::MenuItemWrapper()
     m_sizerFlags.Clear();
     m_properties.Clear();
 
-    SetPropertyString(_("Common Settings"), "wxMenuItem");
-    Add<CategoryProperty>(_("Common Settings"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxMenuItem");
+    Add<CategoryProperty>(wxTRANSLATE("Common Settings"));
     Add<WinIdProperty>();
-    Add<StringProperty>(PROP_NAME, "", _("C++ variable name"));
-    Add<CategoryProperty>(_("Menu Item"));
-    Add<StringProperty>(PROP_LABEL, label, _("The menu item label"));
-    Add<StringProperty>(PROP_ACCELERATOR, "", _("Keyboard Shortcut"));
-    Add<StringProperty>(PROP_HELP, "", _("Short help string"));
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", _("Menu item image"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("C++ variable name"));
+    Add<CategoryProperty>(wxTRANSLATE("Menu Item"));
+    Add<StringProperty>(PROP_LABEL, label, wxTRANSLATE("The menu item label"));
+    Add<StringProperty>(PROP_ACCELERATOR, "", wxTRANSLATE("Keyboard Shortcut"));
+    Add<StringProperty>(PROP_HELP, "", wxTRANSLATE("Short help string"));
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", wxTRANSLATE("Menu item image"));
 
     m_namePattern = wxT("m_menuItem");
     SetName(GenerateName());
 
     Add<ChoiceProperty>(
-        PROP_KIND, wxCrafter::GetToolTypes(), 0, _("The type of menu item: normal, radio, checkable or separator"));
-    Add<BoolProperty>(PROP_CHECKED, false, _("For a checkable menu item, should this be checked"));
+        PROP_KIND, wxCrafter::GetToolTypes(), 0, wxTRANSLATE("The type of menu item: normal, radio, checkable or separator"));
+    Add<BoolProperty>(PROP_CHECKED, false, wxTRANSLATE("For a checkable menu item, should this be checked"));
 }
 
 wxcWidget* MenuItemWrapper::Clone() const { return new MenuItemWrapper(); }

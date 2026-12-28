@@ -71,7 +71,7 @@ DataViewListCtrlWrapper::DataViewListCtrlWrapper()
     RegisterEvent(
         "wxEVT_COMMAND_DATAVIEW_ITEM_DROP", "wxDataViewEvent", wxTRANSLATE("Process a wxEVT_COMMAND_DATAVIEW_ITEM_DROP event"));
 
-    SetPropertyString(_("Common Settings"), "wxDataViewListCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxDataViewListCtrl");
     m_namePattern = "m_dvListCtrl";
     DelProperty(_("Control Specific Settings"));
     SetName(GenerateName());

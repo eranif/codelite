@@ -3,7 +3,7 @@
 InfoBarWrapper::InfoBarWrapper()
     : wxcWidget(ID_WXINFOBAR)
 {
-    SetPropertyString(_("Common Settings"), "wxInfoBar");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxInfoBar");
     m_styles.Clear();
     m_namePattern = "m_infobar";
     SetName(GenerateName());

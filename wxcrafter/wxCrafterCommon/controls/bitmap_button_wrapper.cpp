@@ -21,9 +21,9 @@ BitmapButtonWrapper::BitmapButtonWrapper()
                          _("Process a wxEVT_COMMAND_BUTTON_CLICKED event, when the button is clicked."));
 
     m_namePattern = wxT("m_bmpButton");
-    SetPropertyString(_("Common Settings"), "wxBitmapButton");
-    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, wxT(""), _("Select the bitmap file"));
-    Add<BoolProperty>(PROP_DEFAULT_BUTTON, false, _("Make this button the default button"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxBitmapButton");
+    Add<BitmapPickerProperty>(PROP_BITMAP_PATH, wxT(""), wxTRANSLATE("Select the bitmap file"));
+    Add<BoolProperty>(PROP_DEFAULT_BUTTON, false, wxTRANSLATE("Make this button the default button"));
 
     if (wxcWidget::placeHolder16ImageFullPathGetter) {
         m_properties.Item(PROP_BITMAP_PATH)->SetValue(wxcWidget::placeHolder16ImageFullPathGetter());

@@ -12,7 +12,7 @@ CategoryProperty::CategoryProperty(const wxString& name, const wxString& label)
 
 PropertyeType CategoryProperty::GetType() { return PT_CATEGORY; }
 
-wxString CategoryProperty::GetValue() const { return m_value; }
+wxString CategoryProperty::GetValue() const { return wxGetTranslation(m_value); }
 
 JSONItem CategoryProperty::Serialize() const { return JSONItem(nullptr); }
 

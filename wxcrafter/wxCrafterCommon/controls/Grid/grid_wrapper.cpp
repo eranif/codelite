@@ -17,25 +17,25 @@ GridWrapper::GridWrapper()
     const wxArrayString vOpts = {"wxALIGN_TOP", "wxALIGN_CENTRE", "wxALIGN_BOTTOM"};
     const wxArrayString hOpts = {"wxALIGN_LEFT", "wxALIGN_CENTRE", "wxALIGN_RIGHT"};
 
-    SetPropertyString(_("Common Settings"), "wxGrid");
-    Add<CategoryProperty>(_("wxGrid Header"));
-    Add<BoolProperty>(PROP_AUTOSIZE_COL, true, _("Auto size column content to fit the column header"));
-    Add<BoolProperty>(PROP_GRID_NATIVE_LOOK, true, _("Enable the use of native header window for column labels"));
-    // Add<BoolProperty>(PROP_GRID_NATIVE_COL_LABELS, true, _("Call this in order to make the column labels use a native
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxGrid");
+    Add<CategoryProperty>(wxTRANSLATE("wxGrid Header"));
+    Add<BoolProperty>(PROP_AUTOSIZE_COL, true, wxTRANSLATE("Auto size column content to fit the column header"));
+    Add<BoolProperty>(PROP_GRID_NATIVE_LOOK, true, wxTRANSLATE("Enable the use of native header window for column labels"));
+    // Add<BoolProperty>(PROP_GRID_NATIVE_COL_LABELS, true, wxTRANSLATE("Call this in order to make the column labels use a native
     // look"));
 
-    Add<CategoryProperty>(_("wxGrid Columns Labels"));
-    Add<IntProperty>(PROP_HEIGHT, -1, _("Sets the height of the column label"));
-    Add<ChoiceProperty>(PROP_COL_LABEL_H_ALIGN, hOpts, 1, _("Sets the horizontal alignment of the label"));
-    Add<ChoiceProperty>(PROP_COL_LABEL_V_ALIGN, vOpts, 1, _("Sets the vertical alignment of the label"));
+    Add<CategoryProperty>(wxTRANSLATE("wxGrid Columns Labels"));
+    Add<IntProperty>(PROP_HEIGHT, -1, wxTRANSLATE("Sets the height of the column label"));
+    Add<ChoiceProperty>(PROP_COL_LABEL_H_ALIGN, hOpts, 1, wxTRANSLATE("Sets the horizontal alignment of the label"));
+    Add<ChoiceProperty>(PROP_COL_LABEL_V_ALIGN, vOpts, 1, wxTRANSLATE("Sets the vertical alignment of the label"));
 
-    Add<CategoryProperty>(_("wxGrid Rows Labels"));
-    Add<IntProperty>(PROP_WIDTH, -1, _("Sets the width of the row labels"));
-    Add<ChoiceProperty>(PROP_ROW_LABEL_H_ALIGN, hOpts, 2, _("Sets the horizontal alignment of the label"));
-    Add<ChoiceProperty>(PROP_ROW_LABEL_V_ALIGN, vOpts, 1, _("Sets the vertical alignment of the label"));
+    Add<CategoryProperty>(wxTRANSLATE("wxGrid Rows Labels"));
+    Add<IntProperty>(PROP_WIDTH, -1, wxTRANSLATE("Sets the width of the row labels"));
+    Add<ChoiceProperty>(PROP_ROW_LABEL_H_ALIGN, hOpts, 2, wxTRANSLATE("Sets the horizontal alignment of the label"));
+    Add<ChoiceProperty>(PROP_ROW_LABEL_V_ALIGN, vOpts, 1, wxTRANSLATE("Sets the vertical alignment of the label"));
 
-    Add<CategoryProperty>(_("wxGrid Cells"));
-    Add<BoolProperty>(PROP_ALLOW_EDITING, true, _("Allow editing grid content"));
+    Add<CategoryProperty>(wxTRANSLATE("wxGrid Cells"));
+    Add<BoolProperty>(PROP_ALLOW_EDITING, true, wxTRANSLATE("Allow editing grid content"));
 
     RegisterEvent(wxT("wxEVT_GRID_CELL_CHANGING"),
                   wxT("wxGridEvent"),

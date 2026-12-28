@@ -12,10 +12,10 @@ GridRowWrapper::GridRowWrapper()
     m_sizerFlags.Clear();
     m_properties.Clear();
 
-    SetPropertyString(_("Common Settings"), "wxGridRow");
-    Add<CategoryProperty>(_("wxGrid Row"));
-    Add<StringProperty>(PROP_NAME, _("My Row"), _("The Row Label"));
-    Add<IntProperty>(PROP_HEIGHT, -1, _("Sets the height of the row\nDefault -1 fits to the label height"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxGridRow");
+    Add<CategoryProperty>(wxTRANSLATE("wxGrid Row"));
+    Add<StringProperty>(PROP_NAME, _("My Row"), wxTRANSLATE("The Row Label"));
+    Add<IntProperty>(PROP_HEIGHT, -1, wxTRANSLATE("Sets the height of the row\nDefault -1 fits to the label height"));
 
     m_namePattern = "Row";
     SetName(GenerateName());

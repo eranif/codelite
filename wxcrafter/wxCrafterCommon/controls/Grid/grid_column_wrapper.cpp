@@ -13,13 +13,13 @@ GridColumnWrapper::GridColumnWrapper()
     m_sizerFlags.Clear();
     m_properties.Clear();
 
-    SetPropertyString(_("Common Settings"), "wxGridColumn");
-    Add<CategoryProperty>(_("wxGrid Column"));
-    Add<StringProperty>(PROP_NAME, _("My Column"), _("The Column Label"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxGridColumn");
+    Add<CategoryProperty>(wxTRANSLATE("wxGrid Column"));
+    Add<StringProperty>(PROP_NAME, _("My Column"), wxTRANSLATE("The Column Label"));
     Add<IntProperty>(
         PROP_WIDTH,
         -1,
-        _("Sets the width of the specified column.\nThe new column width in pixels, 0 to hide the column or -1 "
+        wxTRANSLATE("Sets the width of the specified column.\nThe new column width in pixels, 0 to hide the column or -1 "
           "to fit the column width to its label width"));
 
     m_namePattern = "Column";

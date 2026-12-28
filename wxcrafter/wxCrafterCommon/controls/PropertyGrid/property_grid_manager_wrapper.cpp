@@ -6,7 +6,7 @@
 PropertyGridManagerWrapper::PropertyGridManagerWrapper()
     : wxcWidget(ID_WXPROPERTYGRIDMANAGER)
 {
-    SetPropertyString(_("Common Settings"), "wxPropertyGridManager");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxPropertyGridManager");
     PREPEND_STYLE_FALSE(wxPG_AUTO_SORT);
     PREPEND_STYLE_FALSE(wxPG_HIDE_CATEGORIES);
     PREPEND_STYLE_FALSE(wxPG_ALPHABETIC_MODE);
@@ -76,10 +76,10 @@ PropertyGridManagerWrapper::PropertyGridManagerWrapper()
                   "wxCommandEvent",
                   wxTRANSLATE("Process a wxEVT_COMMAND_BUTTON_CLICKED event, when the custom editor button is clicked."));
 
-    Add<IntProperty>(PROP_SASH_POS, -1, _("Sets x coordinate of the splitter"));
+    Add<IntProperty>(PROP_SASH_POS, -1, wxTRANSLATE("Sets x coordinate of the splitter"));
     Add<BoolProperty>(PROP_SPLITTER_LEFT,
                       false,
-                      _("Moves splitter as left as possible, while still allowing all labels to be shown in full"));
+                      wxTRANSLATE("Moves splitter as left as possible, while still allowing all labels to be shown in full"));
 
     m_namePattern = "m_pgMgr";
     SetName(GenerateName());

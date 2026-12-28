@@ -26,8 +26,8 @@ CheckListBoxWrapper::CheckListBoxWrapper()
                          _("Process a wxEVT_COMMAND_CHECKLISTBOX_TOGGLED event\nwhen an item in the check list box "
                            "is checked or unchecked."));
 
-    SetPropertyString(_("Common Settings"), "wxCheckListBox");
-    Add<MultiStringsProperty>(PROP_OPTIONS, _("The List Box Items. A semi-colon list of strings"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxCheckListBox");
+    Add<MultiStringsProperty>(PROP_OPTIONS, wxTRANSLATE("The List Box Items. A semi-colon list of strings"));
 
     m_namePattern = wxT("m_checkListBox");
     SetName(GenerateName());

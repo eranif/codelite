@@ -22,21 +22,21 @@ HyperLinkCtrlWrapper::HyperLinkCtrlWrapper()
                   wxTRANSLATE("The hyperlink was (left) clicked. If this event is not handled in user's code (or it's skipped; "
                     "see wxEvent::Skip)\nthen a call to wxLaunchDefaultBrowser is done with the hyperlink's URL."));
 
-    SetPropertyString(_("Common Settings"), "wxHyperLinkCtrl");
-    Add<StringProperty>(PROP_LABEL, wxT("CodeLite IDE"), _("The label of the hyperlink"));
-    Add<StringProperty>(PROP_URL, wxT("http://www.codelite.org"), _("The URL associated with the given label"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxHyperLinkCtrl");
+    Add<StringProperty>(PROP_LABEL, wxT("CodeLite IDE"), wxTRANSLATE("The label of the hyperlink"));
+    Add<StringProperty>(PROP_URL, wxT("http://www.codelite.org"), wxTRANSLATE("The URL associated with the given label"));
     Add<ColorProperty>(PROP_NORMAL_COLOR,
                        wxT("#0000FF"),
-                       _("Sets the colour used to print the label when the link has never been clicked "
+                       wxTRANSLATE("Sets the colour used to print the label when the link has never been clicked "
                          "before\n(i.e. the link has not been visited) and the mouse is not over the control."));
     Add<ColorProperty>(PROP_VISITED_COLOR,
                        wxT("#FF0000"),
-                       _("Sets the colour used to print the label when the mouse is not over the control "
+                       wxTRANSLATE("Sets the colour used to print the label when the mouse is not over the control "
                          "and the link has already been clicked before\n(i.e. the link has been visited)"));
     Add<ColorProperty>(
         PROP_HOVER_COLOR,
         wxT("#0000FF"),
-        _("Sets the colour used to print the label of the hyperlink when the mouse is over the control"));
+        wxTRANSLATE("Sets the colour used to print the label of the hyperlink when the mouse is over the control"));
 
     m_namePattern = wxT("m_hyperLink");
     SetName(GenerateName());

@@ -7,7 +7,7 @@
 ListCtrlWrapper::ListCtrlWrapper()
     : wxcWidget(ID_WXLISTCTRL)
 {
-    SetPropertyString(_("Common Settings"), "wxListCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxListCtrl");
 
     PREPEND_STYLE(wxLC_LIST, false);
     PREPEND_STYLE(wxLC_REPORT, true);

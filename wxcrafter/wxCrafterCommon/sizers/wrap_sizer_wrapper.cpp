@@ -12,14 +12,14 @@ WrapSizerWrapper::WrapSizerWrapper()
 
     const wxArrayString arr = {"wxVERTICAL", "wxHORIZONTAL"};
 
-    SetPropertyString(_("Common Settings"), "wxWrapSizer");
-    Add<ChoiceProperty>(PROP_ORIENTATION, arr, 1, _("Sizer orientation"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxWrapSizer");
+    Add<ChoiceProperty>(PROP_ORIENTATION, arr, 1, wxTRANSLATE("Sizer orientation"));
     Add<BoolProperty>(PROP_WRAP_EXTEND_LAST,
                       true,
-                      _("Extend the last item on each line to fill the remaining space (wxEXTEND_LAST_ON_EACH_LINE)"));
+                      wxTRANSLATE("Extend the last item on each line to fill the remaining space (wxEXTEND_LAST_ON_EACH_LINE)"));
     Add<BoolProperty>(PROP_WRAP_REMOVE_LEADING,
                       true,
-                      _("Remove the space items at the start of each line (wxREMOVE_LEADING_SPACES)"));
+                      wxTRANSLATE("Remove the space items at the start of each line (wxREMOVE_LEADING_SPACES)"));
 
     EnableSizerFlag("wxEXPAND", true);
     m_sizerItem.SetProportion(1);

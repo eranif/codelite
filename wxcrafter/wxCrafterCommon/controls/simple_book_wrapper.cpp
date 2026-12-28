@@ -30,8 +30,8 @@ SimpleBookWrapper::SimpleBookWrapper()
                                    "wxSHOW_EFFECT_SLIDE_TO_BOTTOM",
                                    "wxSHOW_EFFECT_BLEND",
                                    "wxSHOW_EFFECT_EXPAND"};
-    SetPropertyString(_("Common Settings"), "wxSimplebook");
-    Add<ChoiceProperty>(PROP_EFFECT, effects, 0, _("Set the same effect to use for both showing and hiding the pages"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxSimplebook");
+    Add<ChoiceProperty>(PROP_EFFECT, effects, 0, wxTRANSLATE("Set the same effect to use for both showing and hiding the pages"));
     m_namePattern = wxT("m_simpleBook");
     SetName(GenerateName());
 }

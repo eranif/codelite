@@ -15,10 +15,10 @@ SearchCtrlWrapper::SearchCtrlWrapper()
     PREPEND_STYLE(wxTE_RIGHT, false);
     PREPEND_STYLE(wxTE_CAPITALIZE, false);
 
-    SetPropertyString(_("Common Settings"), "wxSearchCtrl");
-    Add<StringProperty>(PROP_VALUE, wxT(""), _("Default text value."));
-    Add<BoolProperty>(PROP_SHOW_CANCEL_BTN, false, _("Show the 'Cancel' button"));
-    Add<BoolProperty>(PROP_SHOW_SEARCH_BTN, true, _("Show the 'Search' button"));
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxSearchCtrl");
+    Add<StringProperty>(PROP_VALUE, wxT(""), wxTRANSLATE("Default text value."));
+    Add<BoolProperty>(PROP_SHOW_CANCEL_BTN, false, wxTRANSLATE("Show the 'Cancel' button"));
+    Add<BoolProperty>(PROP_SHOW_SEARCH_BTN, true, wxTRANSLATE("Show the 'Search' button"));
 
     RegisterEventCommand(wxT("wxEVT_COMMAND_TEXT_UPDATED"),
                          _("Respond to a wxEVT_COMMAND_TEXT_UPDATED event, generated when the text changes.\nNotice "

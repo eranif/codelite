@@ -30,22 +30,22 @@ ToolBarItemWrapper::ToolBarItemWrapper(int type)
     m_sizerFlags.Clear();
     m_properties.Clear();
 
-    Add<CategoryProperty>(_("Common Settings"), "wxToolBarItem");
+    Add<CategoryProperty>(wxTRANSLATE("Common Settings"), "wxToolBarItem");
     Add<WinIdProperty>();
-    Add<StringProperty>(PROP_NAME, "", _("C++ variable name"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("C++ variable name"));
 
-    Add<CategoryProperty>(_("ToolBar Item"));
-    Add<StringProperty>(PROP_LABEL, _("Tool Label"), _("The tool label"));
+    Add<CategoryProperty>(wxTRANSLATE("ToolBar Item"));
+    Add<StringProperty>(PROP_LABEL, _("Tool Label"), wxTRANSLATE("The tool label"));
     Add<MultiStringsProperty>(
-        PROP_TOOLTIP, _("Tooltip"), wxT("\\n"), _("Short help string. This will appear as the tool's tooltip"));
-    Add<StringProperty>(PROP_HELP, "", _("Long help string. This will be displayed in the statusbar"));
+        PROP_TOOLTIP, wxTRANSLATE("Tooltip"), wxT("\\n"), wxTRANSLATE("Short help string. This will appear as the tool's tooltip"));
+    Add<StringProperty>(PROP_HELP, "", wxTRANSLATE("Long help string. This will be displayed in the statusbar"));
     Add<BitmapPickerProperty>(
         PROP_BITMAP_PATH,
         wxcWidget::placeHolder16ImageFullPathGetter ? wxcWidget::placeHolder16ImageFullPathGetter() : "",
-        _("Bitmap"));
-    Add<FilePickerProperty>(PROP_DISABLED_BITMAP_PATH, "", _("Disabled bitmap"));
-    Add<ChoiceProperty>(PROP_KIND, wxCrafter::GetToolTypes(true), 0, _("The tool kind"));
-    Add<BoolProperty>(PROP_DROPDOWN_MENU, true, _("Use wxCrafter to construct the menu called by the dropdown"));
+        wxTRANSLATE("Bitmap"));
+    Add<FilePickerProperty>(PROP_DISABLED_BITMAP_PATH, "", wxTRANSLATE("Disabled bitmap"));
+    Add<ChoiceProperty>(PROP_KIND, wxCrafter::GetToolTypes(true), 0, wxTRANSLATE("The tool kind"));
+    Add<BoolProperty>(PROP_DROPDOWN_MENU, true, wxTRANSLATE("Use wxCrafter to construct the menu called by the dropdown"));
 
     m_namePattern = wxT("m_toolbarItem");
     SetName(GenerateName());
@@ -399,9 +399,9 @@ ToolBarItemSeparatorWrapper::ToolBarItemSeparatorWrapper()
     wxArrayString kinds;
     kinds.Add(ITEM_SEPARATOR);
 
-    Add<CategoryProperty>(_("ToolBar Item Separator"));
+    Add<CategoryProperty>(wxTRANSLATE("ToolBar Item Separator"));
     Add<StringProperty>(PROP_NAME, "", "Name");
-    Add<ChoiceProperty>(PROP_KIND, kinds, 0, _("The tool kind"));
+    Add<ChoiceProperty>(PROP_KIND, kinds, 0, wxTRANSLATE("The tool kind"));
 
     m_namePattern = "m_tbSeparator";
     SetName(GenerateName());
@@ -425,9 +425,9 @@ ToolBarItemSpaceWrapper::ToolBarItemSpaceWrapper()
     wxArrayString kinds;
     kinds.Add(ITEM_SPACE);
 
-    Add<CategoryProperty>(_("ToolBar Item Space"));
+    Add<CategoryProperty>(wxTRANSLATE("ToolBar Item Space"));
     Add<StringProperty>(PROP_NAME, "", "Name");
-    Add<ChoiceProperty>(PROP_KIND, kinds, 0, _("The tool kind"));
+    Add<ChoiceProperty>(PROP_KIND, kinds, 0, wxTRANSLATE("The tool kind"));
 
     m_namePattern = "m_toolbarSpacer";
     SetName(GenerateName());
@@ -448,9 +448,9 @@ AuiToolBarItemNonStretchSpaceWrapper::AuiToolBarItemNonStretchSpaceWrapper()
     m_properties.Clear();
     m_sizerFlags.Clear();
 
-    Add<CategoryProperty>(_("AuiToolBar Item Space"));
+    Add<CategoryProperty>(wxTRANSLATE("AuiToolBar Item Space"));
     Add<StringProperty>(PROP_NAME, "", "Name");
-    Add<StringProperty>(PROP_WIDTH, "0", _("The width of the space in pixels"));
+    Add<StringProperty>(PROP_WIDTH, "0", wxTRANSLATE("The width of the space in pixels"));
 
     m_namePattern = "m_auitbarNonstretchSpace";
     SetName(GenerateName());
@@ -477,9 +477,9 @@ AuiToolBarItemSpaceWrapper::AuiToolBarItemSpaceWrapper()
     m_properties.Clear();
     m_sizerFlags.Clear();
 
-    Add<CategoryProperty>(_("ToolBar Item Space"));
+    Add<CategoryProperty>(wxTRANSLATE("ToolBar Item Space"));
     Add<StringProperty>(PROP_NAME, "", "Name");
-    Add<StringProperty>(PROP_PROPORTION, "1", _("How stretchable the space is. The normal value is 1."));
+    Add<StringProperty>(PROP_PROPORTION, "1", wxTRANSLATE("How stretchable the space is. The normal value is 1."));
 
     m_namePattern = "m_auitbarStretchSpace";
     SetName(GenerateName());
@@ -506,11 +506,11 @@ AuiToolBarLabelWrapper::AuiToolBarLabelWrapper(int type)
     m_sizerFlags.Clear();
     m_properties.Clear();
 
-    Add<CategoryProperty>(_("wxAuiToolBar Label"));
+    Add<CategoryProperty>(wxTRANSLATE("wxAuiToolBar Label"));
     Add<WinIdProperty>();
-    Add<StringProperty>(PROP_NAME, "", _("C++ variable name"));
-    Add<StringProperty>(PROP_LABEL, _("My toolbar label"), _("The label's text"));
-    Add<StringProperty>(PROP_WIDTH, "-1", _("Optionally, specify the label's width"));
+    Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("C++ variable name"));
+    Add<StringProperty>(PROP_LABEL, _("My toolbar label"), wxTRANSLATE("The label's text"));
+    Add<StringProperty>(PROP_WIDTH, "-1", wxTRANSLATE("Optionally, specify the label's width"));
 
     m_namePattern = wxT("m_auitbarLabel");
     SetName(GenerateName());

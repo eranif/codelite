@@ -27,31 +27,31 @@ ToolbarBaseWrapper::ToolbarBaseWrapper(int type)
     PREPEND_STYLE_FALSE(wxTB_HORZ_TEXT);
 
     m_properties.Clear();
-    Add<CategoryProperty>(_("Common Settings"), "wxToolBar");
+    Add<CategoryProperty>(wxTRANSLATE("Common Settings"), "wxToolBar");
     Add<WinIdProperty>();
     Add<StringProperty>(PROP_SIZE,
                         wxT("-1,-1"),
-                        _("The control size. It is recommended to leave it as -1,-1 and let\n"
+                        wxTRANSLATE("The control size. It is recommended to leave it as -1,-1 and let\n"
                           "the sizers calculate the best size for the window"));
-    Add<StringProperty>(PROP_NAME, wxT(""), _("C++ member name"));
-    Add<StringProperty>(PROP_TOOLTIP, wxT(""), _("Tooltip"));
+    Add<StringProperty>(PROP_NAME, wxT(""), wxTRANSLATE("C++ member name"));
+    Add<StringProperty>(PROP_TOOLTIP, wxT(""), wxTRANSLATE("Tooltip"));
 
-    Add<CategoryProperty>(_("ToolBar"));
-    Add<StringProperty>(PROP_BITMAP_SIZE, wxT("16,16"), _("Sets the default size of each tool bitmap"));
-    Add<StringProperty>(PROP_MARGINS, wxT("-1,-1"), _("Sets the values to be used as margins for the toolbar."));
-    Add<StringProperty>(PROP_PADDING, wxT("1"), _("Sets the space between tools."));
-    Add<StringProperty>(PROP_SEPARATOR_SIZE, wxT("5"), _("Sets the width of separators."));
+    Add<CategoryProperty>(wxTRANSLATE("ToolBar"));
+    Add<StringProperty>(PROP_BITMAP_SIZE, wxT("16,16"), wxTRANSLATE("Sets the default size of each tool bitmap"));
+    Add<StringProperty>(PROP_MARGINS, wxT("-1,-1"), wxTRANSLATE("Sets the values to be used as margins for the toolbar."));
+    Add<StringProperty>(PROP_PADDING, wxT("1"), wxTRANSLATE("Sets the space between tools."));
+    Add<StringProperty>(PROP_SEPARATOR_SIZE, wxT("5"), wxTRANSLATE("Sets the width of separators."));
 
-    Add<CategoryProperty>(_("Subclass"));
+    Add<CategoryProperty>(wxTRANSLATE("Subclass"));
     Add<StringProperty>(
-        PROP_SUBCLASS_NAME, wxT(""), _("The name of the derived class. Used both for C++ and XRC generated code."));
+        PROP_SUBCLASS_NAME, wxT(""), wxTRANSLATE("The name of the derived class. Used both for C++ and XRC generated code."));
     Add<StringProperty>(PROP_SUBCLASS_INCLUDE,
                         wxT(""),
-                        _("(C++ only) The name of any extra header file to be #included e.g. mydialog.hpp"));
+                        wxTRANSLATE("(C++ only) The name of any extra header file to be #included e.g. mydialog.hpp"));
     Add<StringProperty>(
         PROP_SUBCLASS_STYLE,
         "",
-        _("Override the default class style with the content of this field.\nThe style should be | separated"));
+        wxTRANSLATE("Override the default class style with the content of this field.\nThe style should be | separated"));
     m_namePattern = wxT("m_toolbar");
     SetName(GenerateName());
 }
@@ -204,18 +204,18 @@ AuiToolbarWrapper::AuiToolbarWrapper()
     m_properties.Clear();
     EnableSizerFlag(wxT("wxEXPAND"), true);
 
-    Add<CategoryProperty>(_("Common Settings"));
+    Add<CategoryProperty>(wxTRANSLATE("Common Settings"));
     Add<WinIdProperty>();
     Add<StringProperty>(PROP_SIZE,
                         wxT("-1,-1"),
-                        _("The control size. It is recommended to leave it as -1,-1 and let\n"
+                        wxTRANSLATE("The control size. It is recommended to leave it as -1,-1 and let\n"
                           "the sizers calculate the best size for the window"));
-    Add<StringProperty>(PROP_NAME, wxT(""), _("C++ member name"));
-    Add<StringProperty>(PROP_TOOLTIP, wxT(""), _("Tooltip"));
+    Add<StringProperty>(PROP_NAME, wxT(""), wxTRANSLATE("C++ member name"));
+    Add<StringProperty>(PROP_TOOLTIP, wxT(""), wxTRANSLATE("Tooltip"));
 
-    Add<CategoryProperty>(_("wxAuiToolBar"));
-    Add<StringProperty>(PROP_BITMAP_SIZE, wxT("16,16"), _("Sets the default size of each tool bitmap"));
-    Add<StringProperty>(PROP_MARGINS, wxT("-1,-1"), _("Set the values to be used as margins for the toolbar."));
+    Add<CategoryProperty>(wxTRANSLATE("wxAuiToolBar"));
+    Add<StringProperty>(PROP_BITMAP_SIZE, wxT("16,16"), wxTRANSLATE("Sets the default size of each tool bitmap"));
+    Add<StringProperty>(PROP_MARGINS, wxT("-1,-1"), wxTRANSLATE("Set the values to be used as margins for the toolbar."));
 
     PREPEND_STYLE_FALSE(wxAUI_TB_TEXT);
     PREPEND_STYLE_FALSE(wxAUI_TB_NO_TOOLTIPS);

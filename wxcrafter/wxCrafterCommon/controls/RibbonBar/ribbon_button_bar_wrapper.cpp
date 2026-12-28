@@ -3,7 +3,7 @@
 RibbonButtonBarWrapper::RibbonButtonBarWrapper()
     : wxcWidget(ID_WXRIBBONBUTTONBAR)
 {
-    SetPropertyString(_("Common Settings"), "wxRibbonButtonBar");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxRibbonButtonBar");
     m_namePattern = "m_ribbonButtonBar";
     SetName(GenerateName());
 }

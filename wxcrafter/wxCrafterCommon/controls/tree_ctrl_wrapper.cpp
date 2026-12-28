@@ -7,7 +7,7 @@
 TreeCtrlWrapper::TreeCtrlWrapper()
     : wxcWidget(ID_WXTREECTRL)
 {
-    SetPropertyString(_("Common Settings"), "wxTreeCtrl");
+    SetPropertyString(wxTRANSLATE("Common Settings"), "wxTreeCtrl");
     PREPEND_STYLE(wxTR_EDIT_LABELS, false);
     PREPEND_STYLE(wxTR_NO_BUTTONS, false);
     PREPEND_STYLE(wxTR_HAS_BUTTONS, false);

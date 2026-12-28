@@ -15,10 +15,10 @@ ListBookWrapper::ListBookWrapper()
     PREPEND_STYLE_FALSE(wxLB_BOTTOM);
 
     RegisterEvent(
-        wxT("wxEVT_COMMAND_LISTBOOK_PAGE_CHANGED"), wxT("wxListbookEvent"), _("The page selection was changed"));
+        wxT("wxEVT_COMMAND_LISTBOOK_PAGE_CHANGED"), wxT("wxListbookEvent"), wxTRANSLATE("The page selection was changed"));
     RegisterEvent(wxT("wxEVT_COMMAND_LISTBOOK_PAGE_CHANGING"),
                   wxT("wxListbookEvent"),
-                  _("The page selection is about to be changed. This event can be vetoed"));
+                  wxTRANSLATE("The page selection is about to be changed. This event can be vetoed"));
     m_namePattern = wxT("m_listbook");
     SetName(GenerateName());
 }

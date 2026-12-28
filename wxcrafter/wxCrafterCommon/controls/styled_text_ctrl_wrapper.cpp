@@ -128,65 +128,65 @@ StyledTextCtrlWrapper::StyledTextCtrlWrapper()
     RegisterEvent(
         "wxEVT_STC_STYLENEEDED",
         "wxStyledTextEvent",
-        _("If you used SCI_SETLEXER(SCLEX_CONTAINER) to make the container act as the lexer\nyou will receive this "
+        wxTRANSLATE("If you used SCI_SETLEXER(SCLEX_CONTAINER) to make the container act as the lexer\nyou will receive this "
           "notification when Scintilla is about to display or print text that requires styling"));
-    RegisterEvent("wxEVT_STC_CHARADDED", "wxStyledTextEvent", _("A char was added"));
+    RegisterEvent("wxEVT_STC_CHARADDED", "wxStyledTextEvent", wxTRANSLATE("A char was added"));
     RegisterEvent("wxEVT_STC_SAVEPOINTREACHED",
                   "wxStyledTextEvent",
-                  _("Sent to the container when the save point is entered\nallowing the container to display a "
+                  wxTRANSLATE("Sent to the container when the save point is entered\nallowing the container to display a "
                     "\"document saved\" indicator and change its menus"));
     RegisterEvent("wxEVT_STC_SAVEPOINTLEFT",
                   "wxStyledTextEvent",
-                  _("Sent to the container when the save point is left\nallowing the container to display a \"document "
+                  wxTRANSLATE("Sent to the container when the save point is left\nallowing the container to display a \"document "
                     "dirty\" indicator and change its menus"));
     RegisterEvent(
-        "wxEVT_STC_ROMODIFYATTEMPT", "wxStyledTextEvent", _("An attempt to modify a read-only document was made"));
-    RegisterEvent("wxEVT_STC_KEY", "wxStyledTextEvent", _("Key was pressed"));
-    RegisterEvent("wxEVT_STC_DOUBLECLICK", "wxStyledTextEvent", _("Double-click"));
-    RegisterEvent("wxEVT_STC_UPDATEUI", "wxStyledTextEvent", _("Update UI"));
-    RegisterEvent("wxEVT_STC_MODIFIED", "wxStyledTextEvent", _("Document modified"));
-    RegisterEvent("wxEVT_STC_MACRORECORD", "wxStyledTextEvent", _("Macro record started/stopped"));
-    RegisterEvent("wxEVT_STC_MARGINCLICK", "wxStyledTextEvent", _("One of margins was left clicked with the mouse"));
+        "wxEVT_STC_ROMODIFYATTEMPT", "wxStyledTextEvent", wxTRANSLATE("An attempt to modify a read-only document was made"));
+    RegisterEvent("wxEVT_STC_KEY", "wxStyledTextEvent", wxTRANSLATE("Key was pressed"));
+    RegisterEvent("wxEVT_STC_DOUBLECLICK", "wxStyledTextEvent", wxTRANSLATE("Double-click"));
+    RegisterEvent("wxEVT_STC_UPDATEUI", "wxStyledTextEvent", wxTRANSLATE("Update UI"));
+    RegisterEvent("wxEVT_STC_MODIFIED", "wxStyledTextEvent", wxTRANSLATE("Document modified"));
+    RegisterEvent("wxEVT_STC_MACRORECORD", "wxStyledTextEvent", wxTRANSLATE("Macro record started/stopped"));
+    RegisterEvent("wxEVT_STC_MARGINCLICK", "wxStyledTextEvent", wxTRANSLATE("One of margins was left clicked with the mouse"));
     RegisterEvent(
         "wxEVT_STC_NEEDSHOWN",
         "wxStyledTextEvent",
-        _("Scintilla has determined that a range of lines that is currently invisible should be made visible"));
+        wxTRANSLATE("Scintilla has determined that a range of lines that is currently invisible should be made visible"));
     RegisterEvent("wxEVT_STC_PAINTED",
                   "wxStyledTextEvent",
-                  _("Painting has just been done.\nUseful when you want to update some other widgets based on a change "
+                  wxTRANSLATE("Painting has just been done.\nUseful when you want to update some other widgets based on a change "
                     "in Scintilla\nbut want to have the paint occur first to appear more responsive"));
     RegisterEvent(
-        "wxEVT_STC_USERLISTSELECTION", "wxStyledTextEvent", _("The user has selected an item in a user list."));
+        "wxEVT_STC_USERLISTSELECTION", "wxStyledTextEvent", wxTRANSLATE("The user has selected an item in a user list."));
     RegisterEvent("wxEVT_STC_URIDROPPED",
                   "wxStyledTextEvent",
-                  _("Only on the GTK+ version. Indicates that the user has dragged a URI such as a file name or Web "
+                  wxTRANSLATE("Only on the GTK+ version. Indicates that the user has dragged a URI such as a file name or Web "
                     "address onto Scintilla"));
     RegisterEvent("wxEVT_STC_DWELLSTART",
                   "wxStyledTextEvent",
-                  _("Generated when the user keeps the mouse in one position for the dwell period"));
+                  wxTRANSLATE("Generated when the user keeps the mouse in one position for the dwell period"));
     RegisterEvent("wxEVT_STC_DWELLEND",
                   "wxStyledTextEvent",
-                  _("Generated after a wxEVT_STC_DWELLSTART and the mouse is moved or other activity such as key press "
+                  wxTRANSLATE("Generated after a wxEVT_STC_DWELLSTART and the mouse is moved or other activity such as key press "
                     "indicates the dwell is over"));
-    RegisterEvent("wxEVT_STC_START_DRAG", "wxStyledTextEvent", _("Drag and Drop start event"));
-    RegisterEvent("wxEVT_STC_DRAG_OVER", "wxStyledTextEvent", _("Drag and Drop over event"));
-    RegisterEvent("wxEVT_STC_DO_DROP", "wxStyledTextEvent", _("Drag and Drop drop event"));
+    RegisterEvent("wxEVT_STC_START_DRAG", "wxStyledTextEvent", wxTRANSLATE("Drag and Drop start event"));
+    RegisterEvent("wxEVT_STC_DRAG_OVER", "wxStyledTextEvent", wxTRANSLATE("Drag and Drop over event"));
+    RegisterEvent("wxEVT_STC_DO_DROP", "wxStyledTextEvent", wxTRANSLATE("Drag and Drop drop event"));
     RegisterEvent("wxEVT_STC_ZOOM",
                   "wxStyledTextEvent",
-                  _("This event is generated when the user zooms the display using the keyboard"));
-    RegisterEvent("wxEVT_STC_HOTSPOT_CLICK", "wxStyledTextEvent", _("A hotspot was clicked"));
-    RegisterEvent("wxEVT_STC_HOTSPOT_DCLICK", "wxStyledTextEvent", _("A hotspot was double clicked"));
-    RegisterEvent("wxEVT_STC_CALLTIP_CLICK", "wxStyledTextEvent", _("The calltip window was clicked"));
-    RegisterEvent("wxEVT_STC_AUTOCOMP_SELECTION", "wxStyledTextEvent", _("Auto-completion list selection was made"));
+                  wxTRANSLATE("This event is generated when the user zooms the display using the keyboard"));
+    RegisterEvent("wxEVT_STC_HOTSPOT_CLICK", "wxStyledTextEvent", wxTRANSLATE("A hotspot was clicked"));
+    RegisterEvent("wxEVT_STC_HOTSPOT_DCLICK", "wxStyledTextEvent", wxTRANSLATE("A hotspot was double clicked"));
+    RegisterEvent("wxEVT_STC_CALLTIP_CLICK", "wxStyledTextEvent", wxTRANSLATE("The calltip window was clicked"));
+    RegisterEvent("wxEVT_STC_AUTOCOMP_SELECTION", "wxStyledTextEvent", wxTRANSLATE("Auto-completion list selection was made"));
     RegisterEvent(
-        "wxEVT_STC_INDICATOR_CLICK", "wxStyledTextEvent", _("User clicked the mouse on a text that has an indicator"));
+        "wxEVT_STC_INDICATOR_CLICK", "wxStyledTextEvent", wxTRANSLATE("User clicked the mouse on a text that has an indicator"));
     RegisterEvent("wxEVT_STC_INDICATOR_RELEASE",
                   "wxStyledTextEvent",
-                  _("User released the mouse on a text that has an indicator"));
-    RegisterEvent("wxEVT_STC_AUTOCOMP_CANCELLED", "wxStyledTextEvent", _("Auto completion list was cancelled"));
+                  wxTRANSLATE("User released the mouse on a text that has an indicator"));
+    RegisterEvent("wxEVT_STC_AUTOCOMP_CANCELLED", "wxStyledTextEvent", wxTRANSLATE("Auto completion list was cancelled"));
     RegisterEvent("wxEVT_STC_AUTOCOMP_CHAR_DELETED",
                   "wxStyledTextEvent",
-                  _("The user deleted a character while auto-completion list was active"));
+                  wxTRANSLATE("The user deleted a character while auto-completion list was active"));
 
     SetPropertyString(_("Common Settings"), "wxStyledTextCtrl");
     Add<BoolProperty>(PROP_STC_MARGIN_FOLD, true, "");

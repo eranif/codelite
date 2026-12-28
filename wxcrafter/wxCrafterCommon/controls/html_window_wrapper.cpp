@@ -18,12 +18,12 @@ HtmlWindowWrapper::HtmlWindowWrapper()
     Add<StringProperty>(PROP_HTMLCODE, wxT("<b>wxHtmlWindow control!</b>"), _("HTML code to load"));
     Add<StringProperty>(PROP_URL, wxT(""), _("URL to load"));
 
-    RegisterEvent(wxT("wxEVT_COMMAND_HTML_CELL_CLICKED"), wxT("wxHtmlCellEvent"), _("A wxHtmlCell was clicked."));
+    RegisterEvent(wxT("wxEVT_COMMAND_HTML_CELL_CLICKED"), wxT("wxHtmlCellEvent"), wxTRANSLATE("A wxHtmlCell was clicked."));
     RegisterEvent(
-        wxT("wxEVT_COMMAND_HTML_CELL_HOVER"), wxT("wxHtmlCellEvent"), _("The mouse passed over a wxHtmlCell."));
+        wxT("wxEVT_COMMAND_HTML_CELL_HOVER"), wxT("wxHtmlCellEvent"), wxTRANSLATE("The mouse passed over a wxHtmlCell."));
     RegisterEvent(wxT("wxEVT_COMMAND_HTML_LINK_CLICKED"),
                   wxT("wxHtmlLinkEvent"),
-                  _("A wxHtmlCell which contains an hyperlink was clicked."));
+                  wxTRANSLATE("A wxHtmlCell which contains an hyperlink was clicked."));
 
     m_namePattern = wxT("m_htmlWin");
     SetName(GenerateName());

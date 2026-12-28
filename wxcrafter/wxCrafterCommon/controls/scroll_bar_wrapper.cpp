@@ -13,26 +13,26 @@ ScrollBarWrapper::ScrollBarWrapper()
 
     RegisterEvent(wxT("wxEVT_SCROLL_TOP"),
                   wxT("wxScrollEvent"),
-                  _("Process wxEVT_SCROLL_TOP scroll-to-top events (minimum position)"));
+                  wxTRANSLATE("Process wxEVT_SCROLL_TOP scroll-to-top events (minimum position)"));
     RegisterEvent(wxT("wxEVT_SCROLL_BOTTOM"),
                   wxT("wxScrollEvent"),
-                  _("Process wxEVT_SCROLL_BOTTOM scroll-to-bottom events (maximum position)."));
-    RegisterEvent(wxT("wxEVT_SCROLL_LINEUP"), wxT("wxScrollEvent"), _("Process wxEVT_SCROLL_LINEUP line up events."));
+                  wxTRANSLATE("Process wxEVT_SCROLL_BOTTOM scroll-to-bottom events (maximum position)."));
+    RegisterEvent(wxT("wxEVT_SCROLL_LINEUP"), wxT("wxScrollEvent"), wxTRANSLATE("Process wxEVT_SCROLL_LINEUP line up events."));
     RegisterEvent(
-        wxT("wxEVT_SCROLL_LINEDOWN"), wxT("wxScrollEvent"), _("Process wxEVT_SCROLL_LINEDOWN line down events."));
-    RegisterEvent(wxT("wxEVT_SCROLL_PAGEUP"), wxT("wxScrollEvent"), _("Process wxEVT_SCROLL_PAGEUP page up events."));
+        wxT("wxEVT_SCROLL_LINEDOWN"), wxT("wxScrollEvent"), wxTRANSLATE("Process wxEVT_SCROLL_LINEDOWN line down events."));
+    RegisterEvent(wxT("wxEVT_SCROLL_PAGEUP"), wxT("wxScrollEvent"), wxTRANSLATE("Process wxEVT_SCROLL_PAGEUP page up events."));
     RegisterEvent(
-        wxT("wxEVT_SCROLL_PAGEDOWN"), wxT("wxScrollEvent"), _("Process wxEVT_SCROLL_PAGEDOWN page down events"));
+        wxT("wxEVT_SCROLL_PAGEDOWN"), wxT("wxScrollEvent"), wxTRANSLATE("Process wxEVT_SCROLL_PAGEDOWN page down events"));
     RegisterEvent(wxT("wxEVT_SCROLL_THUMBTRACK"),
                   wxT("wxScrollEvent"),
-                  _("Process wxEVT_SCROLL_THUMBTRACK thumbtrack events (frequent events sent as the user drags the "
+                  wxTRANSLATE("Process wxEVT_SCROLL_THUMBTRACK thumbtrack events (frequent events sent as the user drags the "
                     "thumbtrack)."));
     RegisterEvent(wxT("wxEVT_SCROLL_THUMBRELEASE"),
                   wxT("wxScrollEvent"),
-                  _("Process wxEVT_SCROLL_THUMBRELEASE thumb release events."));
+                  wxTRANSLATE("Process wxEVT_SCROLL_THUMBRELEASE thumb release events."));
     RegisterEvent(wxT("wxEVT_SCROLL_CHANGED"),
                   wxT("wxScrollEvent"),
-                  _("Process wxEVT_SCROLL_CHANGED end of scrolling events (MSW only)."));
+                  wxTRANSLATE("Process wxEVT_SCROLL_CHANGED end of scrolling events (MSW only)."));
 
     SetPropertyString(_("Common Settings"), "wxScrollBar");
     Add<StringProperty>(PROP_VALUE, wxT("0"), _("The position of the scrollbar in scroll units."));

@@ -24,45 +24,45 @@ ListCtrlWrapper::ListCtrlWrapper()
     PREPEND_STYLE(wxLC_HRULES, false);
     PREPEND_STYLE(wxLC_VRULES, false);
 
-    RegisterEvent(wxT("wxEVT_COMMAND_LIST_ITEM_SELECTED"), wxT("wxListEvent"), _("The item has been selected"));
-    RegisterEvent(wxT("wxEVT_COMMAND_LIST_ITEM_DESELECTED"), wxT("wxListEvent"), _("The item has been deselected"));
+    RegisterEvent(wxT("wxEVT_COMMAND_LIST_ITEM_SELECTED"), wxT("wxListEvent"), wxTRANSLATE("The item has been selected"));
+    RegisterEvent(wxT("wxEVT_COMMAND_LIST_ITEM_DESELECTED"), wxT("wxListEvent"), wxTRANSLATE("The item has been deselected"));
     RegisterEvent(wxT("wxEVT_COMMAND_LIST_ITEM_RIGHT_CLICK"),
                   wxT("wxListEvent"),
-                  _("The right mouse button has been clicked on an item"));
+                  wxTRANSLATE("The right mouse button has been clicked on an item"));
     RegisterEvent(wxT("wxEVT_COMMAND_LIST_ITEM_MIDDLE_CLICK"),
                   wxT("wxListEvent"),
-                  _("The middle mouse button has been clicked on an item"));
+                  wxTRANSLATE("The middle mouse button has been clicked on an item"));
     RegisterEvent(wxT("wxEVT_COMMAND_LIST_ITEM_ACTIVATED"),
                   wxT("wxListEvent"),
-                  _("The item has been activated (ENTER or double click)"));
+                  wxTRANSLATE("The item has been activated (ENTER or double click)"));
     RegisterEvent(
-        wxT("wxEVT_COMMAND_LIST_ITEM_FOCUSED"), wxT("wxListEvent"), _("The currently focused item has changed"));
-    RegisterEvent(wxT("wxEVT_COMMAND_LIST_KEY_DOWN"), wxT("wxListEvent"), _("A key has been pressed"));
+        wxT("wxEVT_COMMAND_LIST_ITEM_FOCUSED"), wxT("wxListEvent"), wxTRANSLATE("The currently focused item has changed"));
+    RegisterEvent(wxT("wxEVT_COMMAND_LIST_KEY_DOWN"), wxT("wxListEvent"), wxTRANSLATE("A key has been pressed"));
 
-    RegisterEvent(wxT("wxEVT_COMMAND_LIST_COL_CLICK"), wxT("wxListEvent"), _("A column (m_col) has been left-clicked"));
+    RegisterEvent(wxT("wxEVT_COMMAND_LIST_COL_CLICK"), wxT("wxListEvent"), wxTRANSLATE("A column (m_col) has been left-clicked"));
     RegisterEvent(
-        wxT("wxEVT_COMMAND_LIST_COL_RIGHT_CLICK"), wxT("wxListEvent"), _("A column (m_col) has been right-clicked"));
+        wxT("wxEVT_COMMAND_LIST_COL_RIGHT_CLICK"), wxT("wxListEvent"), wxTRANSLATE("A column (m_col) has been right-clicked"));
     RegisterEvent(wxT("wxEVT_COMMAND_LIST_COL_BEGIN_DRAG"),
                   wxT("wxListEvent"),
-                  _("The user started resizing a column - can be vetoed"));
+                  wxTRANSLATE("The user started resizing a column - can be vetoed"));
     RegisterEvent(
-        wxT("wxEVT_COMMAND_LIST_COL_DRAGGING"), wxT("wxListEvent"), _("The divider between columns is being dragged"));
+        wxT("wxEVT_COMMAND_LIST_COL_DRAGGING"), wxT("wxListEvent"), wxTRANSLATE("The divider between columns is being dragged"));
     RegisterEvent(
-        wxT("wxEVT_COMMAND_LIST_COL_END_DRAG"), wxT("wxListEvent"), _("A column has been resized by the user"));
+        wxT("wxEVT_COMMAND_LIST_COL_END_DRAG"), wxT("wxListEvent"), wxTRANSLATE("A column has been resized by the user"));
 
     RegisterEvent(
-        wxT("wxEVT_COMMAND_LIST_BEGIN_DRAG"), wxT("wxListEvent"), _("Begin dragging with the left mouse button"));
+        wxT("wxEVT_COMMAND_LIST_BEGIN_DRAG"), wxT("wxListEvent"), wxTRANSLATE("Begin dragging with the left mouse button"));
     RegisterEvent(
-        wxT("wxEVT_COMMAND_LIST_BEGIN_RDRAG"), wxT("wxListEvent"), _("Begin dragging with the right mouse button."));
+        wxT("wxEVT_COMMAND_LIST_BEGIN_RDRAG"), wxT("wxListEvent"), wxTRANSLATE("Begin dragging with the right mouse button."));
     RegisterEvent(wxT("wxEVT_COMMAND_LIST_BEGIN_LABEL_EDIT"),
                   wxT("wxListEvent"),
-                  _("Begin editing a label. This can be prevented by calling Veto()"));
+                  wxTRANSLATE("Begin editing a label. This can be prevented by calling Veto()"));
     RegisterEvent(wxT("wxEVT_COMMAND_LIST_END_LABEL_EDIT"),
                   wxT("wxListEvent"),
-                  _("Finish editing a label. This can be prevented by calling Veto()"));
-    RegisterEvent(wxT("wxEVT_COMMAND_LIST_DELETE_ITEM"), wxT("wxListEvent"), _("Delete an item"));
-    RegisterEvent(wxT("wxEVT_COMMAND_LIST_DELETE_ALL_ITEMS"), wxT("wxListEvent"), _("Delete all items"));
-    RegisterEvent(wxT("wxEVT_COMMAND_LIST_INSERT_ITEM"), wxT("wxListEvent"), _("An item has been inserted"));
+                  wxTRANSLATE("Finish editing a label. This can be prevented by calling Veto()"));
+    RegisterEvent(wxT("wxEVT_COMMAND_LIST_DELETE_ITEM"), wxT("wxListEvent"), wxTRANSLATE("Delete an item"));
+    RegisterEvent(wxT("wxEVT_COMMAND_LIST_DELETE_ALL_ITEMS"), wxT("wxListEvent"), wxTRANSLATE("Delete all items"));
+    RegisterEvent(wxT("wxEVT_COMMAND_LIST_INSERT_ITEM"), wxT("wxListEvent"), wxTRANSLATE("An item has been inserted"));
 
     m_namePattern = wxT("m_listCtrl");
     SetName(GenerateName());

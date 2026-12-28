@@ -18,13 +18,13 @@ TaskBarIconWrapper::TaskBarIconWrapper()
     Add<ChoiceProperty>(PROP_TASKBAR_ICONTYPE, types, 0, _("The iconType is only applicable on wxOSX_Cocoa"));
     Add<BitmapPickerProperty>(PROP_BITMAP_PATH, "", _("Set the wxTaskBarIcon icon"));
 
-    RegisterEvent("wxEVT_TASKBAR_MOVE", "wxTaskBarIconEvent", _("Process a wxEVT_TASKBAR_MOVE event"));
-    RegisterEvent("wxEVT_TASKBAR_LEFT_DOWN", "wxTaskBarIconEvent", _("Process a wxEVT_TASKBAR_LEFT_DOWN event"));
-    RegisterEvent("wxEVT_TASKBAR_LEFT_UP", "wxTaskBarIconEvent", _("Process a wxEVT_TASKBAR_LEFT_UP event"));
-    RegisterEvent("wxEVT_TASKBAR_RIGHT_DOWN", "wxTaskBarIconEvent", _("Process a wxEVT_TASKBAR_RIGHT_DOWN event"));
-    RegisterEvent("wxEVT_TASKBAR_RIGHT_UP", "wxTaskBarIconEvent", _("Process a wxEVT_TASKBAR_RIGHT_UP event"));
-    RegisterEvent("wxEVT_TASKBAR_LEFT_DCLICK", "wxTaskBarIconEvent", _("Process a wxEVT_TASKBAR_LEFT_DCLICK event"));
-    RegisterEvent("wxEVT_TASKBAR_RIGHT_DCLICK", "wxTaskBarIconEvent", _("Process a wxEVT_TASKBAR_RIGHT_DCLICK event"));
+    RegisterEvent("wxEVT_TASKBAR_MOVE", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_MOVE event"));
+    RegisterEvent("wxEVT_TASKBAR_LEFT_DOWN", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_LEFT_DOWN event"));
+    RegisterEvent("wxEVT_TASKBAR_LEFT_UP", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_LEFT_UP event"));
+    RegisterEvent("wxEVT_TASKBAR_RIGHT_DOWN", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_RIGHT_DOWN event"));
+    RegisterEvent("wxEVT_TASKBAR_RIGHT_UP", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_RIGHT_UP event"));
+    RegisterEvent("wxEVT_TASKBAR_LEFT_DCLICK", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_LEFT_DCLICK event"));
+    RegisterEvent("wxEVT_TASKBAR_RIGHT_DCLICK", "wxTaskBarIconEvent", wxTRANSLATE("Process a wxEVT_TASKBAR_RIGHT_DCLICK event"));
 
     m_namePattern = "m_taskBarIcon";
     SetName(GenerateName());

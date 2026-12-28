@@ -362,7 +362,7 @@ void ToolBarItemWrapper::UpdateRegisteredEventsIfNeeded()
         m_controlEvents.Clear();
         RegisterEvent(wxT("wxEVT_COMMAND_AUITOOLBAR_TOOL_DROPDOWN"),
                       "wxAuiToolBarEvent",
-                      _("Process a wxEVT_COMMAND_AUITOOLBAR_TOOL_DROPDOWN event"));
+                      wxTRANSLATE("Process a wxEVT_COMMAND_AUITOOLBAR_TOOL_DROPDOWN event"));
 
     } else if (isAuiItem) {
         /// Not a dropdown but a wxAuiItem - show only 'Click' event

@@ -32,18 +32,18 @@ TopLevelWinWrapper::TopLevelWinWrapper(int type)
     if (type == ID_WXFRAME || type == ID_WXDIALOG) {
         // a real top level windows
         // add support for wxTopLevelWindow events
-        RegisterEvent("wxEVT_MAXIMIZE", "wxMaximizeEvent", _("Process a wxEVT_MAXIMIZE event"));
+        RegisterEvent("wxEVT_MAXIMIZE", "wxMaximizeEvent", wxTRANSLATE("Process a wxEVT_MAXIMIZE event"));
         RegisterEvent(
-            "wxEVT_MOVE", "wxMoveEvent", _("Process a wxEVT_MOVE event, which is generated when a window is moved"));
+            "wxEVT_MOVE", "wxMoveEvent", wxTRANSLATE("Process a wxEVT_MOVE event, which is generated when a window is moved"));
         RegisterEvent("wxEVT_MOVE_START",
                       "wxMoveEvent",
-                      _("Process a wxEVT_MOVE_START event, which is generated when the "
+                      wxTRANSLATE("Process a wxEVT_MOVE_START event, which is generated when the "
                         "user starts to move or size a window. Windows only"));
         RegisterEvent("wxEVT_MOVE_END",
                       "wxMoveEvent",
-                      _("Process a wxEVT_MOVE_END event, which is generated when "
+                      wxTRANSLATE("Process a wxEVT_MOVE_END event, which is generated when "
                         "the user stops moving or sizing a window. Windows only"));
-        RegisterEvent("wxEVT_SHOW", "wxShowEvent", _("Process a wxEVT_SHOW event"));
+        RegisterEvent("wxEVT_SHOW", "wxShowEvent", wxTRANSLATE("Process a wxEVT_SHOW event"));
     }
 
     // Default size for top level windows

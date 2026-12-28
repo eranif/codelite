@@ -45,10 +45,10 @@ RibbonButtonBase::RibbonButtonBase(int type)
     if (m_isButtonBar) {
         RegisterEvent("wxEVT_COMMAND_RIBBONBUTTON_CLICKED",
                       "wxRibbonButtonBarEvent",
-                      _("Triggered when the normal (non-dropdown) region of a button on the button bar is clicked."));
+                      wxTRANSLATE("Triggered when the normal (non-dropdown) region of a button on the button bar is clicked."));
         RegisterEvent("wxEVT_COMMAND_RIBBONBUTTON_DROPDOWN_CLICKED",
                       "wxRibbonButtonBarEvent",
-                      _("Triggered when the dropdown region of a button on the button bar is clicked. "
+                      wxTRANSLATE("Triggered when the dropdown region of a button on the button bar is clicked. "
                         "wxRibbonButtonBarEvent::PopupMenu() should be called by the event handler if it wants to "
                         "display a popup menu (which is what most dropdown buttons should be doing)."));
         m_namePattern = "m_ribbonButton";
@@ -57,10 +57,10 @@ RibbonButtonBase::RibbonButtonBase(int type)
         DelProperty(PROP_LABEL);
         RegisterEvent("wxEVT_COMMAND_RIBBONTOOL_CLICKED",
                       "wxRibbonToolBarEvent",
-                      _("Triggered when the normal (non-dropdown) region of a tool on the toolbar is clicked."));
+                      wxTRANSLATE("Triggered when the normal (non-dropdown) region of a tool on the toolbar is clicked."));
         RegisterEvent("wxEVT_COMMAND_RIBBONTOOL_DROPDOWN_CLICKED",
                       "wxRibbonToolBarEvent",
-                      _("Triggered when the dropdown region of a tool on the toolbar is clicked. "
+                      wxTRANSLATE("Triggered when the dropdown region of a tool on the toolbar is clicked. "
                         "wxRibbonToolBarEvent::PopupMenu() should be called by the event handler if it wants to "
                         "display a popup menu (which is what most dropdown buttons should be doing)."));
         m_namePattern = "m_ribbonTool";

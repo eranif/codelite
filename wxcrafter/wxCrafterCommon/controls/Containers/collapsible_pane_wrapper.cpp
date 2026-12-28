@@ -11,8 +11,8 @@ CollapsiblePaneWrapper::CollapsiblePaneWrapper()
 {
     RegisterEvent("wxEVT_COMMAND_COLLPANE_CHANGED",
                   "wxCollapsiblePaneEvent",
-                  _("The user expanded or collapsed the collapsible pane"));
-    RegisterEvent("wxEVT_NAVIGATION_KEY", "wxNavigationKeyEvent", _("Process a navigation key event"));
+                  wxTRANSLATE("The user expanded or collapsed the collapsible pane"));
+    RegisterEvent("wxEVT_NAVIGATION_KEY", "wxNavigationKeyEvent", wxTRANSLATE("Process a navigation key event"));
 
     PREPEND_STYLE(wxCP_DEFAULT_STYLE, true);
     PREPEND_STYLE(wxCP_NO_TLW_RESIZE, false);

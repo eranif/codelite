@@ -39,56 +39,56 @@ GridWrapper::GridWrapper()
 
     RegisterEvent(wxT("wxEVT_GRID_CELL_CHANGING"),
                   wxT("wxGridEvent"),
-                  _("The user is about to change the data in a cell. The new cell value as string is available from "
+                  wxTRANSLATE("The user is about to change the data in a cell. The new cell value as string is available from "
                     "GetString() event object method. This event can be vetoed if the change is not allowed. "
                     "Processes a wxEVT_GRID_CELL_CHANGING event type"));
     RegisterEvent(wxT("wxEVT_GRID_CELL_CHANGED"),
                   wxT("wxGridEvent"),
-                  _("The user changed the data in a cell. The old cell value as string is available from GetString() "
+                  wxTRANSLATE("The user changed the data in a cell. The old cell value as string is available from GetString() "
                     "event object method. Notice that vetoing this event still works for backwards compatibility "
                     "reasons but any new code should only veto EVT_GRID_CELL_CHANGING event and not this one. "
                     "Processes a wxEVT_GRID_CELL_CHANGED event type."));
     RegisterEvent(wxT("wxEVT_GRID_CELL_LEFT_CLICK"),
                   wxT("wxGridEvent"),
-                  _("The user clicked a cell with the left mouse button. Processes a wxEVT_GRID_CELL_LEFT_CLICK."));
+                  wxTRANSLATE("The user clicked a cell with the left mouse button. Processes a wxEVT_GRID_CELL_LEFT_CLICK."));
     RegisterEvent(
         wxT("wxEVT_GRID_CELL_LEFT_DCLICK"),
         wxT("wxGridEvent"),
-        _("The user double-clicked a cell with the left mouse button. Processes a wxEVT_GRID_CELL_LEFT_DCLICK"));
+        wxTRANSLATE("The user double-clicked a cell with the left mouse button. Processes a wxEVT_GRID_CELL_LEFT_DCLICK"));
     RegisterEvent(wxT("wxEVT_GRID_CELL_RIGHT_CLICK"),
                   wxT("wxGridEvent"),
-                  _("The user clicked a cell with the right mouse button. Processes a wxEVT_GRID_CELL_RIGHT_CLICK."));
+                  wxTRANSLATE("The user clicked a cell with the right mouse button. Processes a wxEVT_GRID_CELL_RIGHT_CLICK."));
     RegisterEvent(
         wxT("wxEVT_GRID_CELL_RIGHT_DCLICK"),
         wxT("wxGridEvent"),
-        _("The user double-clicked a cell with the right mouse button. Processes a wxEVT_GRID_CELL_RIGHT_DCLICK."));
+        wxTRANSLATE("The user double-clicked a cell with the right mouse button. Processes a wxEVT_GRID_CELL_RIGHT_DCLICK."));
     RegisterEvent(wxT("wxEVT_GRID_EDITOR_HIDDEN"),
                   wxT("wxGridEvent"),
-                  _("The editor for a cell was hidden. Processes a wxEVT_GRID_EDITOR_HIDDEN event type."));
+                  wxTRANSLATE("The editor for a cell was hidden. Processes a wxEVT_GRID_EDITOR_HIDDEN event type."));
     RegisterEvent(wxT("wxEVT_GRID_EDITOR_SHOWN"),
                   wxT("wxGridEvent"),
-                  _("The editor for a cell was shown. Processes a wxEVT_GRID_EDITOR_SHOWN event type"));
+                  wxTRANSLATE("The editor for a cell was shown. Processes a wxEVT_GRID_EDITOR_SHOWN event type"));
     RegisterEvent(wxT("wxEVT_GRID_LABEL_LEFT_CLICK"),
                   wxT("wxGridEvent"),
-                  _("The user clicked a label with the left mouse button. Processes a wxEVT_GRID_LABEL_LEFT_CLICK."));
+                  wxTRANSLATE("The user clicked a label with the left mouse button. Processes a wxEVT_GRID_LABEL_LEFT_CLICK."));
     RegisterEvent(
         wxT("wxEVT_GRID_LABEL_LEFT_DCLICK"),
         wxT("wxGridEvent"),
-        _("The user double-clicked a label with the left mouse button. Processes a wxEVT_GRID_LABEL_LEFT_DCLICK."));
+        wxTRANSLATE("The user double-clicked a label with the left mouse button. Processes a wxEVT_GRID_LABEL_LEFT_DCLICK."));
     RegisterEvent(wxT("wxEVT_GRID_LABEL_RIGHT_CLICK"),
                   wxT("wxGridEvent"),
-                  _("The user clicked a label with the right mouse button. Processes a wxEVT_GRID_LABEL_RIGHT_CLICK."));
+                  wxTRANSLATE("The user clicked a label with the right mouse button. Processes a wxEVT_GRID_LABEL_RIGHT_CLICK."));
     RegisterEvent(
         wxT("wxEVT_GRID_LABEL_RIGHT_DCLICK"),
         wxT("wxGridEvent"),
-        _("The user double-clicked a label with the right mouse button. Processes a wxEVT_GRID_LABEL_RIGHT_DCLICK."));
+        wxTRANSLATE("The user double-clicked a label with the right mouse button. Processes a wxEVT_GRID_LABEL_RIGHT_DCLICK."));
     RegisterEvent(wxT("wxEVT_GRID_SELECT_CELL"),
                   wxT("wxGridEvent"),
-                  _("The user moved to, and selected a cell. Processes a wxEVT_GRID_SELECT_CELL."));
+                  wxTRANSLATE("The user moved to, and selected a cell. Processes a wxEVT_GRID_SELECT_CELL."));
     RegisterEvent(
         wxT("wxEVT_GRID_COL_MOVE"),
         wxT("wxGridEvent"),
-        _("The user tries to change the order of the columns in the grid by dragging the column specified by GetCol(). "
+        wxTRANSLATE("The user tries to change the order of the columns in the grid by dragging the column specified by GetCol(). "
           "This event can be vetoed to either prevent the user from reordering the column change completely (but "
           "notice "
           "that if you don't want to allow it at all, you simply shouldn't call wxGrid::EnableDragColMove() in the "
@@ -103,7 +103,7 @@ GridWrapper::GridWrapper()
     RegisterEvent(
         wxT("wxEVT_GRID_COL_SORT"),
         wxT("wxGridEvent"),
-        _("This event is generated when a column is clicked by the user and its name is explained by the fact "
+        wxTRANSLATE("This event is generated when a column is clicked by the user and its name is explained by the fact "
           "that the custom reaction to a "
           "click on a column is to sort the grid contents by this column. However the grid itself has no "
           "special support for sorting and it's "
@@ -114,7 +114,7 @@ GridWrapper::GridWrapper()
           "to wxEVT_GRID_COL_SORT event type."));
     RegisterEvent(wxT("wxEVT_GRID_TABBING"),
                   wxT("wxGridEvent"),
-                  _("This event is generated when the user presses TAB or Shift-TAB in the grid. It can be used to "
+                  wxTRANSLATE("This event is generated when the user presses TAB or Shift-TAB in the grid. It can be used to "
                     "customize the simple default TAB handling "
                     "logic, e.g. to go to the next non-empty cell instead of just the next cell. See also "
                     "wxGrid::SetTabBehaviour()."

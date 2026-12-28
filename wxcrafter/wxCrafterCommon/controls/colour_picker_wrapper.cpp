@@ -19,7 +19,7 @@ ColourPickerWrapper::ColourPickerWrapper()
     Add<ColorProperty>(PROP_VALUE, wxT("<Default>"), _("Colour"));
     RegisterEvent(wxT("wxEVT_COMMAND_COLOURPICKER_CHANGED"),
                   wxT("wxColourPickerEvent"),
-                  _("The user changed the colour selected in the control either using the button or using text "
+                  wxTRANSLATE("The user changed the colour selected in the control either using the button or using text "
                     "control\n(see wxCLRP_USE_TEXTCTRL; note that in this case the event is fired only if the user's "
                     "input is valid, i.e. recognizable)."));
 

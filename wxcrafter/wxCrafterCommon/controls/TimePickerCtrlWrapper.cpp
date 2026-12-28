@@ -5,7 +5,7 @@ TimePickerCtrlWrapper::TimePickerCtrlWrapper()
 {
     RegisterEvent(wxT("wxEVT_TIME_CHANGED"),
                   wxT("wxDateEvent"),
-                  _("This event fires when the user changes the current selection in the control"));
+                  wxTRANSLATE("This event fires when the user changes the current selection in the control"));
     m_namePattern = wxT("m_timePickerCtrl");
     SetPropertyString(_("Common Settings"), "wxTimePickerCtrl");
     SetName(GenerateName());

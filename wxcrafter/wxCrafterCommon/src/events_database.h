@@ -12,7 +12,7 @@ class ConnectDetails
 protected:
     wxString m_eventName;
     wxString m_eventClass;
-    wxString m_description;
+    wxString m_description; // untranslated description of the event, for use in the events editor
     wxString m_functionNameAndSignature;
     wxString m_ifBlock; // In case this event should be wrapped with #if / #endif block, mark it here
 
@@ -46,7 +46,7 @@ public:
         m_functionNameAndSignature = json.namedObject(wxT("m_functionNameAndSignature")).toString();
     }
 
-    const wxString& GetDescription() const { return m_description; }
+    const wxString& GetDescription() const { return wxGetTranslation(m_description); }
     const wxString& GetEventClass() const { return m_eventClass; }
 
     void SetEventName(const wxString& eventName) { this->m_eventName = eventName; }

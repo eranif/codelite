@@ -28,7 +28,7 @@ StdButtonWrapper::StdButtonWrapper()
     Add<CategoryProperty>(wxTRANSLATE("Standard wxButton"));
     Add<ChoiceProperty>(PROP_WINDOW_ID, ids, 0, wxTRANSLATE("Button ID"));
     Add<StringProperty>(PROP_NAME, wxT(""), wxTRANSLATE("C++ member name"));
-    Add<MultiStringsProperty>(PROP_TOOLTIP, wxTRANSLATE("Tooltip"), wxT("\\n"), wxTRANSLATE("Tooltip text:"));
+    Add<MultiStringsProperty>(PROP_TOOLTIP, wxTRANSLATE("Tooltip"));
     Add<BoolProperty>(PROP_DEFAULT_BUTTON, false, wxT("Make this button the default button"));
     m_namePattern = "m_button";
     SetName(GenerateName());

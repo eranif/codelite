@@ -4,17 +4,12 @@
 
 class MultiStringsProperty : public PropertyBase
 {
-    wxString m_delim;
-    wxString m_msg;
-
 protected:
     wxString m_value;
 
 public:
     MultiStringsProperty(const wxString& label,
-                         const wxString& tooltip,
-                         const wxString& delim = wxT(";"),
-                         const wxString& msg = wxT(""));
+                         const wxString& tooltip);
     ~MultiStringsProperty() override = default;
 
 public:

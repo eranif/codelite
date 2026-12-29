@@ -199,7 +199,7 @@ wxcWidget::wxcWidget(int type)
                         wxTRANSLATE("The control's minimum size, to indicate to the sizer layout "
                           "mechanism that this is the minimum required size"));
     Add<StringProperty>(PROP_NAME, "", wxTRANSLATE("C++ member name"));
-    Add<MultiStringsProperty>(PROP_TOOLTIP, wxTRANSLATE("Tooltip"), "\\n", wxTRANSLATE("Tooltip text:"));
+    Add<MultiStringsProperty>(PROP_TOOLTIP, wxTRANSLATE("Tooltip"));
     Add<ColorProperty>(PROP_BG, "<Default>", wxTRANSLATE("Set the control's background colour"));
     Add<ColorProperty>(PROP_FG, "<Default>", wxTRANSLATE("Set the control's foreground colour"));
     Add<FontProperty>(PROP_FONT, "", wxTRANSLATE("Set the control's font"));

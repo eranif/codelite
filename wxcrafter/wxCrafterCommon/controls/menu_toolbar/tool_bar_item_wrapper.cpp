@@ -36,8 +36,7 @@ ToolBarItemWrapper::ToolBarItemWrapper(int type)
 
     Add<CategoryProperty>(wxTRANSLATE("ToolBar Item"));
     Add<StringProperty>(PROP_LABEL, _("Tool Label"), wxTRANSLATE("The tool label"));
-    Add<MultiStringsProperty>(
-        PROP_TOOLTIP, wxTRANSLATE("Tooltip"), wxT("\\n"), wxTRANSLATE("Short help string. This will appear as the tool's tooltip"));
+    Add<MultiStringsProperty>(PROP_TOOLTIP, wxTRANSLATE("Short help string. This will appear as the tool's tooltip"));
     Add<StringProperty>(PROP_HELP, "", wxTRANSLATE("Long help string. This will be displayed in the statusbar"));
     Add<BitmapPickerProperty>(
         PROP_BITMAP_PATH,

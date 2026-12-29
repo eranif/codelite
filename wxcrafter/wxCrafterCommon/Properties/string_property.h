@@ -7,13 +7,13 @@ class StringProperty : public MultiStringsProperty
 {
 public:
     StringProperty(const wxString& label, const wxString& value, const wxString& tooltip)
-        : MultiStringsProperty(label, tooltip, "\n", "")
+        : MultiStringsProperty(label, tooltip)
     {
         m_value = value;
     }
 
     StringProperty(const wxString& label, const wxString& tooltip)
-        : MultiStringsProperty(label, tooltip, "\n", "")
+        : MultiStringsProperty(label, tooltip)
     {
     }
 

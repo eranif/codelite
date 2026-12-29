@@ -25,8 +25,7 @@ DataViewListCtrlColumn::DataViewListCtrlColumn()
                         wxTRANSLATE("Column Width (in pixels)\n-1 - special value for column width meaning "
                           "unspecified/default\n-2 - size the column automatically to fit all values"));
     Add<ChoiceProperty>(PROP_DV_LISTCTRL_COL_TYPES, coltype, 2, wxTRANSLATE("Column Type"));
-    Add<MultiStringsProperty>(
-        PROP_OPTIONS, wxTRANSLATE("Choices strings\nRelevant only for column of type 'choice'"), ";", "Enter choices");
+    Add<MultiStringsProperty>(PROP_OPTIONS, wxTRANSLATE("Choices strings\nRelevant only for column of type 'choice'"));
     Add<ChoiceProperty>(PROP_DV_LISTCTRL_COL_ALIGN, alignment, 0, wxTRANSLATE("Cell Alignment"));
     Add<ChoiceProperty>(PROP_DV_CELLMODE, cellType, 0, wxTRANSLATE("Cell mode (can be editable, activatable or inert)"));
     Add<ColHeaderFlagsProperty>(

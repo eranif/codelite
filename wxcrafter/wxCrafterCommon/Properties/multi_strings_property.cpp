@@ -1,12 +1,8 @@
 #include "multi_strings_property.h"
 
 MultiStringsProperty::MultiStringsProperty(const wxString& label,
-                                           const wxString& tooltip,
-                                           const wxString& delim,
-                                           const wxString& msg)
+                                           const wxString& tooltip)
     : PropertyBase(tooltip)
-    , m_delim(delim)
-    , m_msg(msg)
 {
     SetLabel(label);
 }

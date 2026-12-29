@@ -16,12 +16,10 @@ BannerWindowWrapper::BannerWindowWrapper()
 
     SetPropertyString(wxTRANSLATE("Common Settings"), "wxBannerWindow");
     Add<MultiStringsProperty>(
-        PROP_TITLE, wxTRANSLATE("The Title\nTitle is rendered in bold and should be single line"), "\\n", "");
+        PROP_TITLE, wxTRANSLATE("The Title\nTitle is rendered in bold and should be single line"));
     Add<MultiStringsProperty>(PROP_MESSAGE,
                               wxTRANSLATE("Message can have multiple lines but is not wrapped automatically\ninclude "
-                                "explicit line breaks in the string if you want to have multiple lines"),
-                              "\\n",
-                              "");
+                                "explicit line breaks in the string if you want to have multiple lines"));
     Add<ChoiceProperty>(PROP_ORIENTATION,
                         options,
                         2,

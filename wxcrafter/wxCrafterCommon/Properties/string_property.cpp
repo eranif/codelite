@@ -1,7 +1,7 @@
 #include "string_property.h"
 
 StringProperty::StringProperty()
-    : MultiStringsProperty("", "", "\n", "")
+    : MultiStringsProperty("", "")
 {
 }
 

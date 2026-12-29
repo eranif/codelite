@@ -210,11 +210,11 @@ StyledTextCtrlWrapper::StyledTextCtrlWrapper()
     Add<FontProperty>(PROP_FONT, "", wxTRANSLATE("Set the basic styles font"));
 
     Add<CategoryProperty>(wxTRANSLATE("Keywords"));
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_1, wxTRANSLATE("Keywords set 1"), " ");
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_2, wxTRANSLATE("Keywords set 2"), " ");
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_3, wxTRANSLATE("Keywords set 3"), " ");
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_4, wxTRANSLATE("Keywords set 4"), " ");
-    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_5, wxTRANSLATE("Keywords set 5"), " ");
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_1, wxTRANSLATE("Keywords set 1"));
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_2, wxTRANSLATE("Keywords set 2"));
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_3, wxTRANSLATE("Keywords set 3"));
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_4, wxTRANSLATE("Keywords set 4"));
+    Add<MultiStringsProperty>(PROP_KEYWORDS_SET_5, wxTRANSLATE("Keywords set 5"));
 
     m_namePattern = "m_stc";
     SetName(GenerateName());

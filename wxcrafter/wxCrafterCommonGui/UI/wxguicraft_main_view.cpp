@@ -813,7 +813,8 @@ GUICraftMainPanel::GUICraftMainPanel(wxWindow* parent, MainFrame* mainFrame, clT
     wxCrafter::ResourceLoader bmps;
     wxLog::EnableLogging(false);
 
-    m_panelToolBox->GetSizer()->Add(new ToolBoxPanel(m_panelToolBox, this), 0, wxEXPAND);
+    m_toolBox = new ToolBoxPanel(m_panelToolBox, this);
+    m_panelToolBox->GetSizer()->Add(m_toolBox, 0, wxEXPAND);
 
     auto* toolBarItem_generate_code = m_toolbar->FindTool(ID_GENERATE_CODE);
     toolBarItem_generate_code->SetHasDropDown(true);
@@ -952,6 +953,14 @@ GUICraftMainPanel::GUICraftMainPanel(wxWindow* parent, MainFrame* mainFrame, clT
         clCommandEvent focus_event{wxEVT_STC_GOT_FOCUS};
         EventNotifier::Get()->AddPendingEvent(focus_event);
     });
+}
+
+void GUICraftMainPanel::Retranslate()
+{
+    GUICraftMainPanelBase::Retranslate();
+    m_propertiesPage->Retranslate();
+    m_toolBox->Retranslate();
+    Layout();
 }
 
 GUICraftMainPanel::~GUICraftMainPanel()

@@ -17,6 +17,8 @@ public:
     ToolBoxPanel(wxWindow* parent, GUICraftMainPanel* mainView);
     ~ToolBoxPanel() override;
 
+    void Retranslate();
+
 protected:
     /// The colours or the fonts of the editor changed: update the tab art
     void OnEditorColoursUpdated(clCommandEvent& event);

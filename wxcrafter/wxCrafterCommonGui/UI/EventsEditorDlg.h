@@ -22,6 +22,7 @@ protected:
 public:
     EventsEditorPane(wxWindow* parent, wxcWidget* control);
     ~EventsEditorPane() override;
+    void Retranslate() override;
     void Save();
     void InitEventsForWidget(wxcWidget* control);
     void Clear();

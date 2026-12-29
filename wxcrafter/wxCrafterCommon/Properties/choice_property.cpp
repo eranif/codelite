@@ -52,7 +52,6 @@ void ChoiceProperty::Add(const wxString& value)
 JSONItem ChoiceProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("choice"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_selection"), m_selection);
     json.addProperty(wxT("m_options"), m_options);

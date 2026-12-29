@@ -129,7 +129,6 @@ WinIdProperty::WinIdProperty()
 JSONItem WinIdProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("winid"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_winid"), m_winid);
     return json;

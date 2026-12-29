@@ -35,7 +35,6 @@ void BoolProperty::SetValue(const wxString& value)
 JSONItem BoolProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("bool"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_value"), m_value);
     return json;

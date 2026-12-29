@@ -12,7 +12,6 @@ wxString VirtualFolderProperty::GetValue() const { return m_path; }
 JSONItem VirtualFolderProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("virtualFolderPicker"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_path"), m_path);
     return json;

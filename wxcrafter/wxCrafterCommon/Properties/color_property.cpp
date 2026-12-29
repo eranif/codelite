@@ -16,7 +16,6 @@ wxString ColorProperty::GetValue() const { return m_colourName; }
 JSONItem ColorProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("colour"));
     DoBaseSerialize(json);
     json.addProperty(wxT("colour"), m_colourName);
     return json;

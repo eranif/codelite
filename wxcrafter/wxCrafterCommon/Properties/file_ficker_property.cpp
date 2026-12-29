@@ -21,7 +21,6 @@ wxString FilePickerProperty::GetValue() const { return m_path; }
 JSONItem FilePickerProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("filePicker"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_path"), m_path);
     return json;

@@ -22,6 +22,8 @@ enum PropertyeType {
     PT_BITMAPTEXT_TABLE,
 };
 
+wxString PropertyTypeToString(PropertyeType type);
+
 const extern wxEventType wxEVT_WXC_PROPERTY_CHANGED;
 class PropertyBase : public wxEvtHandler
 {

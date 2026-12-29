@@ -33,87 +33,70 @@
       ],
       "m_properties": [
         {
-          "type": "string",
           "m_label": "Size:",
           "m_value": "300,200"
         },
         {
-          "type": "string",
           "m_label": "Minimum Size:",
           "m_value": "-1,-1"
         },
         {
-          "type": "string",
           "m_label": "Name:",
           "m_value": "clResizableTooltipBase"
         },
         {
-          "type": "multi-string",
           "m_label": "Tooltip:",
           "m_value": ""
         },
         {
-          "type": "colour",
           "m_label": "Bg Colour:",
           "colour": "<Default>"
         },
         {
-          "type": "colour",
           "m_label": "Fg Colour:",
           "colour": "<Default>"
         },
         {
-          "type": "font",
           "m_label": "Font:",
           "m_value": ""
         },
         {
-          "type": "bool",
           "m_label": "Hidden",
           "m_value": false
         },
         {
-          "type": "bool",
           "m_label": "Disabled",
           "m_value": false
         },
         {
-          "type": "bool",
           "m_label": "Focused",
           "m_value": false
         },
         {
-          "type": "string",
           "m_label": "Class Name:",
           "m_value": "wxMiniFrame"
         },
         {
-          "type": "string",
           "m_label": "Include File:",
           "m_value": "wx/frame.h"
         },
         {
-          "type": "string",
           "m_label": "Style:",
           "m_value": "wxRESIZE_BORDER|wxFRAME_NO_TASKBAR"
         },
         {
-          "type": "bool",
           "m_label": "Enable Window Persistency:",
           "m_value": false
         },
         {
-          "type": "string",
           "m_label": "Title:",
           "m_value": "Inspect Variable"
         },
         {
-          "type": "virtualFolderPicker",
           "m_label": "Virtual Folder:",
           "m_path": "plugin_sdk:wxcrafter"
         },
         {
-          "type": "choice",
           "m_label": "Centre:",
           "m_selection": 1,
           "m_options": [
@@ -124,22 +107,18 @@
           ]
         },
         {
-          "type": "string",
           "m_label": "Inherited Class",
           "m_value": "clResizableTooltip"
         },
         {
-          "type": "string",
           "m_label": "File:",
           "m_value": "clResizableTooltip"
         },
         {
-          "type": "string",
           "m_label": "Class Decorator",
           "m_value": "WXDLLIMPEXP_SDK"
         },
         {
-          "type": "choice",
           "m_label": "wxFrame Type",
           "m_selection": 5,
           "m_options": [
@@ -152,27 +131,22 @@
           ]
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (16x16)  :",
           "m_path": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (32x32)  :",
           "m_path": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (64x64)  :",
           "m_path": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (128x128):",
           "m_path": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (256x256):",
           "m_path": ""
         }
@@ -196,27 +170,22 @@
           ],
           "m_properties": [
             {
-              "type": "string",
               "m_label": "Minimum Size:",
               "m_value": "-1,-1"
             },
             {
-              "type": "string",
               "m_label": "Name:",
               "m_value": "boxSizer21"
             },
             {
-              "type": "string",
               "m_label": "Style:",
               "m_value": ""
             },
             {
-              "type": "bool",
               "m_label": "Keep as a class member",
               "m_value": false
             },
             {
-              "type": "choice",
               "m_label": "Orientation:",
               "m_selection": 0,
               "m_options": [
@@ -239,72 +208,58 @@
               ],
               "m_properties": [
                 {
-                  "type": "winid",
                   "m_label": "ID:",
                   "m_winid": "wxID_ANY"
                 },
                 {
-                  "type": "string",
                   "m_label": "Size:",
                   "m_value": "-1,-1"
                 },
                 {
-                  "type": "string",
                   "m_label": "Minimum Size:",
                   "m_value": "-1,-1"
                 },
                 {
-                  "type": "string",
                   "m_label": "Name:",
                   "m_value": "m_treeCtrl"
                 },
                 {
-                  "type": "multi-string",
                   "m_label": "Tooltip:",
                   "m_value": ""
                 },
                 {
-                  "type": "colour",
                   "m_label": "Bg Colour:",
                   "colour": "<Default>"
                 },
                 {
-                  "type": "colour",
                   "m_label": "Fg Colour:",
                   "colour": "<Default>"
                 },
                 {
-                  "type": "font",
                   "m_label": "Font:",
                   "m_value": ""
                 },
                 {
-                  "type": "bool",
                   "m_label": "Hidden",
                   "m_value": false
                 },
                 {
-                  "type": "bool",
                   "m_label": "Disabled",
                   "m_value": false
                 },
                 {
-                  "type": "bool",
                   "m_label": "Focused",
                   "m_value": false
                 },
                 {
-                  "type": "string",
                   "m_label": "Class Name:",
                   "m_value": "clThemedTreeCtrl"
                 },
                 {
-                  "type": "string",
                   "m_label": "Include File:",
                   "m_value": "clThemedTreeCtrl.h"
                 },
                 {
-                  "type": "string",
                   "m_label": "Style:",
                   "m_value": ""
                 }

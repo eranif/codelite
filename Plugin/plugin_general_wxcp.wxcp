@@ -25,32 +25,26 @@
       "m_sizerFlags": [],
       "m_properties": [
         {
-          "type": "string",
           "m_label": "Name:",
           "m_value": "GeneralImages"
         },
         {
-          "type": "string",
           "m_label": "File:",
           "m_value": ""
         },
         {
-          "type": "virtualFolderPicker",
           "m_label": "Virtual Folder:",
           "m_path": "plugin_sdk:Images"
         },
         {
-          "type": "string",
           "m_label": "Class Decorator",
           "m_value": "WXDLLIMPEXP_SDK"
         },
         {
-          "type": "integer",
           "m_label": "Bitmap Size:",
           "m_value": 16
         },
         {
-          "type": "bool",
           "m_label": "Bitmap Mask",
           "m_value": true
         }
@@ -67,12 +61,10 @@
           "m_sizerFlags": [],
           "m_properties": [
             {
-              "type": "string",
               "m_label": "Name:",
               "m_value": "dbgAsm"
             },
             {
-              "type": "filePicker",
               "m_label": "Bitmap File:",
               "m_path": "../icons/asm.png"
             }
@@ -90,12 +82,10 @@
           "m_sizerFlags": [],
           "m_properties": [
             {
-              "type": "string",
               "m_label": "Name:",
               "m_value": "tabClose"
             },
             {
-              "type": "filePicker",
               "m_label": "Bitmap File:",
               "m_path": "../icons/close.png"
             }

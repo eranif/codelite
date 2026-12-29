@@ -26,87 +26,70 @@
       "m_sizerFlags": [],
       "m_properties": [
         {
-          "type": "string",
           "m_label": "Size:",
           "m_value": "-1,-1"
         },
         {
-          "type": "string",
           "m_label": "Minimum Size:",
           "m_value": ""
         },
         {
-          "type": "string",
           "m_label": "Name:",
           "m_value": "AbbreviationsSettingsBase"
         },
         {
-          "type": "multi-string",
           "m_label": "Tooltip:",
           "m_value": ""
         },
         {
-          "type": "colour",
           "m_label": "Bg Colour:",
           "colour": "<Default>"
         },
         {
-          "type": "colour",
           "m_label": "Fg Colour:",
           "colour": "<Default>"
         },
         {
-          "type": "font",
           "m_label": "Font:",
           "m_value": ""
         },
         {
-          "type": "bool",
           "m_label": "Hidden",
           "m_value": false
         },
         {
-          "type": "bool",
           "m_label": "Disabled",
           "m_value": false
         },
         {
-          "type": "bool",
           "m_label": "Focused",
           "m_value": false
         },
         {
-          "type": "string",
           "m_label": "Class Name:",
           "m_value": ""
         },
         {
-          "type": "string",
           "m_label": "Include File:",
           "m_value": ""
         },
         {
-          "type": "string",
           "m_label": "Style:",
           "m_value": ""
         },
         {
-          "type": "bool",
           "m_label": "Enable Window Persistency:",
           "m_value": true
         },
         {
-          "type": "string",
           "m_label": "Title:",
           "m_value": "Abbreviations Settings..."
         },
         {
-          "type": "virtualFolderPicker",
           "m_label": "Virtual Folder:",
           "m_path": ""
         },
         {
-          "type": "choice",
           "m_label": "Centre:",
           "m_selection": 1,
           "m_options": [
@@ -117,42 +100,34 @@
           ]
         },
         {
-          "type": "string",
           "m_label": "Inherited Class",
           "m_value": "AbbreviationsSettingsDlg"
         },
         {
-          "type": "string",
           "m_label": "File:",
           "m_value": "abbreviationssettingsdlg"
         },
         {
-          "type": "string",
           "m_label": "Class Decorator",
           "m_value": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (16x16)  :",
           "m_path": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (32x32)  :",
           "m_path": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (64x64)  :",
           "m_path": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (128x128):",
           "m_path": ""
         },
         {
-          "type": "bitmapPicker",
           "m_label": "Bitmap File (256x256):",
           "m_path": ""
         }
@@ -169,27 +144,22 @@
           "m_sizerFlags": [],
           "m_properties": [
             {
-              "type": "string",
               "m_label": "Minimum Size:",
               "m_value": "-1,-1"
             },
             {
-              "type": "string",
               "m_label": "Name:",
               "m_value": "mainSizer"
             },
             {
-              "type": "string",
               "m_label": "Style:",
               "m_value": ""
             },
             {
-              "type": "bool",
               "m_label": "Keep as a class member",
               "m_value": false
             },
             {
-              "type": "choice",
               "m_label": "Orientation:",
               "m_selection": 0,
               "m_options": [
@@ -219,87 +189,70 @@
               ],
               "m_properties": [
                 {
-                  "type": "winid",
                   "m_label": "ID:",
                   "m_winid": "wxID_ANY"
                 },
                 {
-                  "type": "string",
                   "m_label": "Size:",
                   "m_value": "-1,-1"
                 },
                 {
-                  "type": "string",
                   "m_label": "Minimum Size:",
                   "m_value": "-1,-1"
                 },
                 {
-                  "type": "string",
                   "m_label": "Name:",
                   "m_value": "m_banner4"
                 },
                 {
-                  "type": "multi-string",
                   "m_label": "Tooltip:",
                   "m_value": ""
                 },
                 {
-                  "type": "colour",
                   "m_label": "Bg Colour:",
                   "colour": "<Default>"
                 },
                 {
-                  "type": "colour",
                   "m_label": "Fg Colour:",
                   "colour": "TooltipText"
                 },
                 {
-                  "type": "font",
                   "m_label": "Font:",
                   "m_value": ""
                 },
                 {
-                  "type": "bool",
                   "m_label": "Hidden",
                   "m_value": false
                 },
                 {
-                  "type": "bool",
                   "m_label": "Disabled",
                   "m_value": false
                 },
                 {
-                  "type": "bool",
                   "m_label": "Focused",
                   "m_value": false
                 },
                 {
-                  "type": "string",
                   "m_label": "Class Name:",
                   "m_value": ""
                 },
                 {
-                  "type": "string",
                   "m_label": "Include File:",
                   "m_value": ""
                 },
                 {
-                  "type": "string",
                   "m_label": "Style:",
                   "m_value": ""
                 },
                 {
-                  "type": "multi-string",
                   "m_label": "Title:",
                   "m_value": ""
                 },
                 {
-                  "type": "multi-string",
                   "m_label": "Message:",
                   "m_value": "You can use the '|' (pipe) character to set the caret position\\nYou may also use any of the known macros to CodeLite (click the 'Help' button)"
                 },
                 {
-                  "type": "choice",
                   "m_label": "Orientation:",
                   "m_selection": 0,
                   "m_options": [
@@ -310,17 +263,14 @@
                   ]
                 },
                 {
-                  "type": "bitmapPicker",
                   "m_label": "Bitmap File:",
                   "m_path": ""
                 },
                 {
-                  "type": "colour",
                   "m_label": "Gradient Start",
                   "colour": "Tooltip"
                 },
                 {
-                  "type": "colour",
                   "m_label": "Gradient End",
                   "colour": "Tooltip"
                 }
@@ -343,32 +293,26 @@
               ],
               "m_properties": [
                 {
-                  "type": "winid",
                   "m_label": "ID:",
                   "m_winid": "wxID_ANY"
                 },
                 {
-                  "type": "string",
                   "m_label": "Size:",
                   "m_value": "-1,-1"
                 },
                 {
-                  "type": "string",
                   "m_label": "Name:",
                   "m_value": "m_auibar9"
                 },
                 {
-                  "type": "string",
                   "m_label": "Tooltip:",
                   "m_value": ""
                 },
                 {
-                  "type": "string",
                   "m_label": "Bitmap Size:",
                   "m_value": "16,16"
                 },
                 {
-                  "type": "string",
                   "m_label": "Margins:",
                   "m_value": "-1,-1"
                 }
@@ -385,42 +329,34 @@
                   "m_sizerFlags": [],
                   "m_properties": [
                     {
-                      "type": "winid",
                       "m_label": "ID:",
                       "m_winid": "ID_TOOL_NEW"
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_toolbarItemAdd"
                     },
                     {
-                      "type": "string",
                       "m_label": "Label:",
                       "m_value": "New..."
                     },
                     {
-                      "type": "multi-string",
                       "m_label": "Tooltip:",
                       "m_value": "Create a new abbreviation"
                     },
                     {
-                      "type": "string",
                       "m_label": "Help String:",
                       "m_value": "Create a new abbreviation"
                     },
                     {
-                      "type": "bitmapPicker",
                       "m_label": "Bitmap File:",
                       "m_path": "images/16-plus.png"
                     },
                     {
-                      "type": "filePicker",
                       "m_label": "Disabled-Bitmap File",
                       "m_path": ""
                     },
                     {
-                      "type": "choice",
                       "m_label": "Kind:",
                       "m_selection": 0,
                       "m_options": [
@@ -432,7 +368,6 @@
                       ]
                     },
                     {
-                      "type": "bool",
                       "m_label": "Construct the Dropdown Menu:",
                       "m_value": true
                     }
@@ -456,42 +391,34 @@
                   "m_sizerFlags": [],
                   "m_properties": [
                     {
-                      "type": "winid",
                       "m_label": "ID:",
                       "m_winid": "ID_TOOL_DELETE"
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_toolbarItemDelete"
                     },
                     {
-                      "type": "string",
                       "m_label": "Label:",
                       "m_value": "Delete"
                     },
                     {
-                      "type": "multi-string",
                       "m_label": "Tooltip:",
                       "m_value": "Delete the currently selected abbreviation"
                     },
                     {
-                      "type": "string",
                       "m_label": "Help String:",
                       "m_value": "Delete the currently selected abbreviation"
                     },
                     {
-                      "type": "bitmapPicker",
                       "m_label": "Bitmap File:",
                       "m_path": "images/16-minus.png"
                     },
                     {
-                      "type": "filePicker",
                       "m_label": "Disabled-Bitmap File",
                       "m_path": ""
                     },
                     {
-                      "type": "choice",
                       "m_label": "Kind:",
                       "m_selection": 0,
                       "m_options": [
@@ -503,7 +430,6 @@
                       ]
                     },
                     {
-                      "type": "bool",
                       "m_label": "Construct the Dropdown Menu:",
                       "m_value": true
                     }
@@ -532,12 +458,10 @@
                   "m_sizerFlags": [],
                   "m_properties": [
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_tbSeparator18"
                     },
                     {
-                      "type": "choice",
                       "m_label": "Kind:",
                       "m_selection": 0,
                       "m_options": [
@@ -558,42 +482,34 @@
                   "m_sizerFlags": [],
                   "m_properties": [
                     {
-                      "type": "winid",
                       "m_label": "ID:",
                       "m_winid": "ID_TOOL_IMPORT"
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_toolbarItemImport"
                     },
                     {
-                      "type": "string",
                       "m_label": "Label:",
                       "m_value": "Import"
                     },
                     {
-                      "type": "multi-string",
                       "m_label": "Tooltip:",
                       "m_value": "Import abbreviations from the file system..."
                     },
                     {
-                      "type": "string",
                       "m_label": "Help String:",
                       "m_value": "Import abbreviations from the file system..."
                     },
                     {
-                      "type": "bitmapPicker",
                       "m_label": "Bitmap File:",
                       "m_path": "images/16-down.png"
                     },
                     {
-                      "type": "filePicker",
                       "m_label": "Disabled-Bitmap File",
                       "m_path": ""
                     },
                     {
-                      "type": "choice",
                       "m_label": "Kind:",
                       "m_selection": 0,
                       "m_options": [
@@ -605,7 +521,6 @@
                       ]
                     },
                     {
-                      "type": "bool",
                       "m_label": "Construct the Dropdown Menu:",
                       "m_value": true
                     }
@@ -629,42 +544,34 @@
                   "m_sizerFlags": [],
                   "m_properties": [
                     {
-                      "type": "winid",
                       "m_label": "ID:",
                       "m_winid": "ID_TOOL_EXPORT"
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_toolbarItemExport"
                     },
                     {
-                      "type": "string",
                       "m_label": "Label:",
                       "m_value": "Export"
                     },
                     {
-                      "type": "multi-string",
                       "m_label": "Tooltip:",
                       "m_value": "Export abbreviations to the file system..."
                     },
                     {
-                      "type": "string",
                       "m_label": "Help String:",
                       "m_value": "Export abbreviations to the file system..."
                     },
                     {
-                      "type": "bitmapPicker",
                       "m_label": "Bitmap File:",
                       "m_path": "images/16-file_save.png"
                     },
                     {
-                      "type": "filePicker",
                       "m_label": "Disabled-Bitmap File",
                       "m_path": ""
                     },
                     {
-                      "type": "choice",
                       "m_label": "Kind:",
                       "m_selection": 0,
                       "m_options": [
@@ -676,7 +583,6 @@
                       ]
                     },
                     {
-                      "type": "bool",
                       "m_label": "Construct the Dropdown Menu:",
                       "m_value": true
                     }
@@ -704,27 +610,22 @@
               ],
               "m_properties": [
                 {
-                  "type": "string",
                   "m_label": "Minimum Size:",
                   "m_value": "-1,-1"
                 },
                 {
-                  "type": "string",
                   "m_label": "Name:",
                   "m_value": "mainSizer_Inner"
                 },
                 {
-                  "type": "string",
                   "m_label": "Style:",
                   "m_value": ""
                 },
                 {
-                  "type": "bool",
                   "m_label": "Keep as a class member",
                   "m_value": false
                 },
                 {
-                  "type": "choice",
                   "m_label": "Orientation:",
                   "m_selection": 1,
                   "m_options": [
@@ -747,27 +648,22 @@
                   ],
                   "m_properties": [
                     {
-                      "type": "string",
                       "m_label": "Minimum Size:",
                       "m_value": "-1,-1"
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "bSizer3"
                     },
                     {
-                      "type": "string",
                       "m_label": "Style:",
                       "m_value": ""
                     },
                     {
-                      "type": "bool",
                       "m_label": "Keep as a class member",
                       "m_value": false
                     },
                     {
-                      "type": "choice",
                       "m_label": "Orientation:",
                       "m_selection": 1,
                       "m_options": [
@@ -795,82 +691,66 @@
                       ],
                       "m_properties": [
                         {
-                          "type": "winid",
                           "m_label": "ID:",
                           "m_winid": "wxID_ANY"
                         },
                         {
-                          "type": "string",
                           "m_label": "Size:",
                           "m_value": ""
                         },
                         {
-                          "type": "string",
                           "m_label": "Minimum Size:",
                           "m_value": "150,-1"
                         },
                         {
-                          "type": "string",
                           "m_label": "Name:",
                           "m_value": "m_listBoxAbbreviations"
                         },
                         {
-                          "type": "multi-string",
                           "m_label": "Tooltip:",
                           "m_value": ""
                         },
                         {
-                          "type": "colour",
                           "m_label": "Bg Colour:",
                           "colour": "<Default>"
                         },
                         {
-                          "type": "colour",
                           "m_label": "Fg Colour:",
                           "colour": "<Default>"
                         },
                         {
-                          "type": "font",
                           "m_label": "Font:",
                           "m_value": ""
                         },
                         {
-                          "type": "bool",
                           "m_label": "Hidden",
                           "m_value": false
                         },
                         {
-                          "type": "bool",
                           "m_label": "Disabled",
                           "m_value": false
                         },
                         {
-                          "type": "bool",
                           "m_label": "Focused",
                           "m_value": true
                         },
                         {
-                          "type": "string",
                           "m_label": "Class Name:",
                           "m_value": ""
                         },
                         {
-                          "type": "string",
                           "m_label": "Include File:",
                           "m_value": ""
                         },
                         {
-                          "type": "string",
                           "m_label": "Style:",
                           "m_value": ""
                         },
                         {
-                          "type": "multi-string",
                           "m_label": "Choices:",
                           "m_value": ""
                         },
                         {
-                          "type": "string",
                           "m_label": "Selection:",
                           "m_value": "-1"
                         }
@@ -896,27 +776,22 @@
                       ],
                       "m_properties": [
                         {
-                          "type": "string",
                           "m_label": "Minimum Size:",
                           "m_value": "-1,-1"
                         },
                         {
-                          "type": "string",
                           "m_label": "Name:",
                           "m_value": "bSizer4"
                         },
                         {
-                          "type": "string",
                           "m_label": "Style:",
                           "m_value": ""
                         },
                         {
-                          "type": "bool",
                           "m_label": "Keep as a class member",
                           "m_value": false
                         },
                         {
-                          "type": "choice",
                           "m_label": "Orientation:",
                           "m_selection": 0,
                           "m_options": [
@@ -939,27 +814,22 @@
                           ],
                           "m_properties": [
                             {
-                              "type": "string",
                               "m_label": "Minimum Size:",
                               "m_value": "-1,-1"
                             },
                             {
-                              "type": "string",
                               "m_label": "Name:",
                               "m_value": "bSizer5"
                             },
                             {
-                              "type": "string",
                               "m_label": "Style:",
                               "m_value": ""
                             },
                             {
-                              "type": "bool",
                               "m_label": "Keep as a class member",
                               "m_value": false
                             },
                             {
-                              "type": "choice",
                               "m_label": "Orientation:",
                               "m_selection": 1,
                               "m_options": [
@@ -987,82 +857,66 @@
                               ],
                               "m_properties": [
                                 {
-                                  "type": "winid",
                                   "m_label": "ID:",
                                   "m_winid": "wxID_ANY"
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Size:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Minimum Size:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Name:",
                                   "m_value": "m_staticText1"
                                 },
                                 {
-                                  "type": "multi-string",
                                   "m_label": "Tooltip:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "colour",
                                   "m_label": "Bg Colour:",
                                   "colour": "<Default>"
                                 },
                                 {
-                                  "type": "colour",
                                   "m_label": "Fg Colour:",
                                   "colour": "<Default>"
                                 },
                                 {
-                                  "type": "font",
                                   "m_label": "Font:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Hidden",
                                   "m_value": false
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Disabled",
                                   "m_value": false
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Focused",
                                   "m_value": false
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Class Name:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Include File:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Style:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "multi-string",
                                   "m_label": "Label:",
                                   "m_value": "Name:"
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Wrap:",
                                   "m_value": "-1"
                                 }
@@ -1087,102 +941,82 @@
                               ],
                               "m_properties": [
                                 {
-                                  "type": "winid",
                                   "m_label": "ID:",
                                   "m_winid": "wxID_ANY"
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Size:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Minimum Size:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Name:",
                                   "m_value": "m_textCtrlName"
                                 },
                                 {
-                                  "type": "multi-string",
                                   "m_label": "Tooltip:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "colour",
                                   "m_label": "Bg Colour:",
                                   "colour": "<Default>"
                                 },
                                 {
-                                  "type": "colour",
                                   "m_label": "Fg Colour:",
                                   "colour": "<Default>"
                                 },
                                 {
-                                  "type": "font",
                                   "m_label": "Font:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Hidden",
                                   "m_value": false
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Disabled",
                                   "m_value": false
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Focused",
                                   "m_value": false
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Class Name:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Include File:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Style:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Value:",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Text Hint",
                                   "m_value": ""
                                 },
                                 {
-                                  "type": "string",
                                   "m_label": "Max Length:",
                                   "m_value": "0"
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Enable Spell Checking",
                                   "m_value": false
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Auto Complete Directories:",
                                   "m_value": false
                                 },
                                 {
-                                  "type": "bool",
                                   "m_label": "Auto Complete Files:",
                                   "m_value": false
                                 }
@@ -1209,82 +1043,66 @@
                           ],
                           "m_properties": [
                             {
-                              "type": "winid",
                               "m_label": "ID:",
                               "m_winid": "wxID_ANY"
                             },
                             {
-                              "type": "string",
                               "m_label": "Size:",
                               "m_value": "-1,-1"
                             },
                             {
-                              "type": "string",
                               "m_label": "Minimum Size:",
                               "m_value": "-1,-1"
                             },
                             {
-                              "type": "string",
                               "m_label": "Name:",
                               "m_value": "m_stc"
                             },
                             {
-                              "type": "multi-string",
                               "m_label": "Tooltip:",
                               "m_value": ""
                             },
                             {
-                              "type": "bool",
                               "m_label": "Hidden",
                               "m_value": false
                             },
                             {
-                              "type": "bool",
                               "m_label": "Disabled",
                               "m_value": false
                             },
                             {
-                              "type": "bool",
                               "m_label": "Focused",
                               "m_value": false
                             },
                             {
-                              "type": "string",
                               "m_label": "Class Name:",
                               "m_value": ""
                             },
                             {
-                              "type": "string",
                               "m_label": "Include File:",
                               "m_value": ""
                             },
                             {
-                              "type": "string",
                               "m_label": "Style:",
                               "m_value": ""
                             },
                             {
-                              "type": "bool",
                               "m_label": "Fold Margin",
                               "m_value": false
                             },
                             {
-                              "type": "bool",
                               "m_label": "Line Number Margin",
                               "m_value": false
                             },
                             {
-                              "type": "bool",
                               "m_label": "Separator Margin",
                               "m_value": false
                             },
                             {
-                              "type": "bool",
                               "m_label": "Symbol Margin",
                               "m_value": true
                             },
                             {
-                              "type": "choice",
                               "m_label": "Wrap Text",
                               "m_selection": 0,
                               "m_options": [
@@ -1294,7 +1112,6 @@
                               ]
                             },
                             {
-                              "type": "choice",
                               "m_label": "Indentation Guides",
                               "m_selection": 0,
                               "m_options": [
@@ -1305,7 +1122,6 @@
                               ]
                             },
                             {
-                              "type": "choice",
                               "m_label": "EOL Mode",
                               "m_selection": 2,
                               "m_options": [
@@ -1316,12 +1132,10 @@
                               ]
                             },
                             {
-                              "type": "bool",
                               "m_label": "Display EOL Markers",
                               "m_value": false
                             },
                             {
-                              "type": "choice",
                               "m_label": "Lexer",
                               "m_selection": 20,
                               "m_options": [
@@ -1425,32 +1239,26 @@
                               ]
                             },
                             {
-                              "type": "font",
                               "m_label": "Font:",
                               "m_value": "wxSYS_ANSI_FIXED_FONT,normal,normal,normal"
                             },
                             {
-                              "type": "multi-string",
                               "m_label": "Keywords Set 1",
                               "m_value": ""
                             },
                             {
-                              "type": "multi-string",
                               "m_label": "Keywords Set 2",
                               "m_value": ""
                             },
                             {
-                              "type": "multi-string",
                               "m_label": "Keywords Set 3",
                               "m_value": ""
                             },
                             {
-                              "type": "multi-string",
                               "m_label": "Keywords Set 4",
                               "m_value": ""
                             },
                             {
-                              "type": "multi-string",
                               "m_label": "Keywords Set 5",
                               "m_value": ""
                             }
@@ -1487,72 +1295,58 @@
                   ],
                   "m_properties": [
                     {
-                      "type": "winid",
                       "m_label": "ID:",
                       "m_winid": "wxID_ANY"
                     },
                     {
-                      "type": "string",
                       "m_label": "Size:",
                       "m_value": ""
                     },
                     {
-                      "type": "string",
                       "m_label": "Minimum Size:",
                       "m_value": ""
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_staticline1"
                     },
                     {
-                      "type": "multi-string",
                       "m_label": "Tooltip:",
                       "m_value": ""
                     },
                     {
-                      "type": "colour",
                       "m_label": "Bg Colour:",
                       "colour": "<Default>"
                     },
                     {
-                      "type": "colour",
                       "m_label": "Fg Colour:",
                       "colour": "<Default>"
                     },
                     {
-                      "type": "font",
                       "m_label": "Font:",
                       "m_value": ""
                     },
                     {
-                      "type": "bool",
                       "m_label": "Hidden",
                       "m_value": false
                     },
                     {
-                      "type": "bool",
                       "m_label": "Disabled",
                       "m_value": false
                     },
                     {
-                      "type": "bool",
                       "m_label": "Focused",
                       "m_value": false
                     },
                     {
-                      "type": "string",
                       "m_label": "Class Name:",
                       "m_value": ""
                     },
                     {
-                      "type": "string",
                       "m_label": "Include File:",
                       "m_value": ""
                     },
                     {
-                      "type": "string",
                       "m_label": "Style:",
                       "m_value": ""
                     }
@@ -1579,72 +1373,58 @@
               ],
               "m_properties": [
                 {
-                  "type": "winid",
                   "m_label": "ID:",
                   "m_winid": "wxID_ANY"
                 },
                 {
-                  "type": "string",
                   "m_label": "Size:",
                   "m_value": "-1,-1"
                 },
                 {
-                  "type": "string",
                   "m_label": "Minimum Size:",
                   "m_value": "-1,-1"
                 },
                 {
-                  "type": "string",
                   "m_label": "Name:",
                   "m_value": "m_stdBtnSizer24"
                 },
                 {
-                  "type": "multi-string",
                   "m_label": "Tooltip:",
                   "m_value": ""
                 },
                 {
-                  "type": "colour",
                   "m_label": "Bg Colour:",
                   "colour": "<Default>"
                 },
                 {
-                  "type": "colour",
                   "m_label": "Fg Colour:",
                   "colour": "<Default>"
                 },
                 {
-                  "type": "font",
                   "m_label": "Font:",
                   "m_value": ""
                 },
                 {
-                  "type": "bool",
                   "m_label": "Hidden",
                   "m_value": false
                 },
                 {
-                  "type": "bool",
                   "m_label": "Disabled",
                   "m_value": false
                 },
                 {
-                  "type": "bool",
                   "m_label": "Focused",
                   "m_value": false
                 },
                 {
-                  "type": "string",
                   "m_label": "Class Name:",
                   "m_value": ""
                 },
                 {
-                  "type": "string",
                   "m_label": "Include File:",
                   "m_value": ""
                 },
                 {
-                  "type": "string",
                   "m_label": "Style:",
                   "m_value": ""
                 }
@@ -1667,7 +1447,6 @@
                   ],
                   "m_properties": [
                     {
-                      "type": "choice",
                       "m_label": "ID:",
                       "m_selection": 2,
                       "m_options": [
@@ -1683,17 +1462,14 @@
                       ]
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_buttonSave"
                     },
                     {
-                      "type": "multi-string",
                       "m_label": "Tooltip:",
                       "m_value": "Save changes"
                     },
                     {
-                      "type": "bool",
                       "m_label": "Default Button",
                       "m_value": true
                     }
@@ -1728,7 +1504,6 @@
                   ],
                   "m_properties": [
                     {
-                      "type": "choice",
                       "m_label": "ID:",
                       "m_selection": 6,
                       "m_options": [
@@ -1744,17 +1519,14 @@
                       ]
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_buttonCancel"
                     },
                     {
-                      "type": "multi-string",
                       "m_label": "Tooltip:",
                       "m_value": ""
                     },
                     {
-                      "type": "bool",
                       "m_label": "Default Button",
                       "m_value": false
                     }
@@ -1778,7 +1550,6 @@
                   ],
                   "m_properties": [
                     {
-                      "type": "choice",
                       "m_label": "ID:",
                       "m_selection": 7,
                       "m_options": [
@@ -1794,17 +1565,14 @@
                       ]
                     },
                     {
-                      "type": "string",
                       "m_label": "Name:",
                       "m_value": "m_buttonHelp"
                     },
                     {
-                      "type": "multi-string",
                       "m_label": "Tooltip:",
                       "m_value": "Show available macros"
                     },
                     {
-                      "type": "bool",
                       "m_label": "Default Button",
                       "m_value": false
                     }

@@ -2,6 +2,7 @@
 
 #include "JSON.h"
 #include "Properties/property_base.h"
+#include "StringUtils.h"
 #include "events_database.h"
 #include "wxc_widget.h"
 #include "wxgui_defs.h"
@@ -213,16 +214,10 @@ ControlInfo Collect(int id, wxcWidget& w, std::map<wxString, wxString>& shapes)
 
         PropInfo pi;
         pi.label = prop->GetLabel();
-        pi.jsonType = json.namedObject("type").toString();
+        pi.jsonType = PropertyTypeToString(prop->GetType());
         pi.def = prop->GetValue();
         if (pi.jsonType == "choice") {
-            const wxArrayString options = prop->GetOptions();
-            for (size_t i = 0; i < options.GetCount(); ++i) {
-                if (i != 0) {
-                    pi.options << ", ";
-                }
-                pi.options << options[i];
-            }
+            pi.options = StringUtils::Join(prop->GetOptions(), ", ");
         }
         if (shapes.count(pi.jsonType) == 0) {
             shapes.emplace(pi.jsonType, json.format(false));
@@ -443,23 +438,23 @@ from the control's file, including a trailing `:` when there is one. The shapes,
       "m_type": @DIALOG@, "proportion": 0, "border": 5, "gbSpan": "1,1", "gbPosition": "0,0",
       "m_styles": ["wxDEFAULT_DIALOG_STYLE"], "m_sizerFlags": [],
       "m_properties": [
-        { "type": "string", "m_label": "Name:",  "m_value": "MyDialogBase" },
-        { "type": "string", "m_label": "Title:", "m_value": "My dialog" }
+        { "m_label": "Name:",  "m_value": "MyDialogBase" },
+        { "m_label": "Title:", "m_value": "My dialog" }
       ],
       "m_events": [],
       "m_children": [
         {
           "m_type": @BOXSIZER@, "proportion": 0, "border": 5, "gbSpan": "1,1", "gbPosition": "0,0",
           "m_styles": [], "m_sizerFlags": ["wxEXPAND"],
-          "m_properties": [ { "type": "string", "m_label": "Name:", "m_value": "boxSizer1" } ],
+          "m_properties": [ { "m_label": "Name:", "m_value": "boxSizer1" } ],
           "m_events": [],
           "m_children": [
             {
               "m_type": @BUTTON@, "proportion": 0, "border": 5, "gbSpan": "1,1", "gbPosition": "0,0",
               "m_styles": [], "m_sizerFlags": ["wxALL"],
               "m_properties": [
-                { "type": "string", "m_label": "Name:",  "m_value": "m_buttonOk" },
-                { "type": "string", "m_label": "Label:", "m_value": "OK" }
+                { "m_label": "Name:",  "m_value": "m_buttonOk" },
+                { "m_label": "Label:", "m_value": "OK" }
               ],
               "m_events": [
                 { "m_eventName": "wxEVT_COMMAND_BUTTON_CLICKED", "m_eventClass": "wxCommandEvent",

@@ -16,7 +16,6 @@ wxString BitmapTextArrayProperty::GetValue() const { return m_value; }
 JSONItem BitmapTextArrayProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("BitmapTextArray"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_value"), m_value);
     return json;

@@ -74,7 +74,6 @@ void ColHeaderFlagsProperty::SetValue(const wxString& value)
 JSONItem ColHeaderFlagsProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("colHeaderFlags"));
     DoBaseSerialize(json);
     json.addProperty("stringValue", GetValue());
     return json;

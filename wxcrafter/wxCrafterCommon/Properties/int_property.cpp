@@ -28,7 +28,6 @@ wxString IntProperty::GetValue() const
 JSONItem IntProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("integer"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_value"), m_value);
     return json;

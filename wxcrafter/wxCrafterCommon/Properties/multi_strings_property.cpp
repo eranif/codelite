@@ -12,7 +12,6 @@ wxString MultiStringsProperty::GetValue() const { return m_value; }
 JSONItem MultiStringsProperty::Serialize() const
 {
     JSONItem element = JSONItem::createObject();
-    element.addProperty(wxT("type"), wxT("multi-string"));
     DoBaseSerialize(element);
     element.addProperty(wxT("m_value"), m_value);
     return element;

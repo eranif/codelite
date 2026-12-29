@@ -14,7 +14,6 @@ wxString FontProperty::GetValue() const { return m_value; }
 JSONItem FontProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("font"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_value"), m_value);
     return json;

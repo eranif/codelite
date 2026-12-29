@@ -12,7 +12,6 @@ void StringProperty::SetValue(const wxString& value) { m_value = value; }
 JSONItem StringProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("string"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_value"), m_value);
     return json;

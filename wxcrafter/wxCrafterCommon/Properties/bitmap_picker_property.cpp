@@ -16,7 +16,6 @@ wxString BitmapPickerProperty::GetValue() const { return m_path; }
 JSONItem BitmapPickerProperty::Serialize() const
 {
     JSONItem json = JSONItem::createObject();
-    json.addProperty(wxT("type"), wxT("bitmapPicker"));
     DoBaseSerialize(json);
     json.addProperty(wxT("m_path"), m_path);
     return json;

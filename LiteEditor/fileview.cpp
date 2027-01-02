@@ -66,6 +66,7 @@
 #include <wx/choicdlg.h>
 #include <wx/colordlg.h>
 #include <wx/filedlg.h>
+#include <wx/filename.h>
 #include <wx/imaglist.h>
 #include <wx/mimetype.h>
 #include <wx/msgdlg.h>
@@ -374,24 +375,54 @@ void FileViewTree::ShowFileContextMenu()
     }
 
     wxMenu* menu = clXmlResource::Get().LoadMenu("cpp_tree_view_file_menu");
+    wxArrayString files;
+    for (size_t i = 0; i < items.GetCount(); ++i) {
+        FilewViewTreeItemData* data = static_cast<FilewViewTreeItemData*>(GetItemData(items.Item(i)));
+        if (data->GetData().GetKind() == ProjectItem::TypeFile) {
+            files.Add(data->GetData().GetFile());
+        }
+    }
+
     if (!ManagerST::Get()->IsBuildInProgress()) {
         // Let the plugins alter it
         clContextMenuEvent event(wxEVT_CONTEXT_MENU_FILE);
         event.SetMenu(menu);
-
-        wxArrayString files;
-        for (size_t i = 0; i < items.GetCount(); ++i) {
-            FilewViewTreeItemData* data = static_cast<FilewViewTreeItemData*>(GetItemData(items.Item(i)));
-            if (data->GetData().GetKind() == ProjectItem::TypeFile) {
-                files.Add(data->GetData().GetFile());
-            }
-        }
         event.SetStrings(files);
         EventNotifier::Get()->ProcessEvent(event);
 
         // Let the plugin hook their content (using the deprecated way)
         PluginManager::Get()->HookPopupMenu(menu, MenuTypeFileView_File);
     }
+
+    auto copyFiles = [files](int pathKind) {
+        wxString copiedText;
+        for (const wxString& file : files) {
+            wxFileName fileName(file);
+            wxString value;
+            switch (pathKind) {
+            case 0:
+                value = file;
+                break;
+            case 1:
+                value = fileName.GetFullName();
+                break;
+            case 2:
+                value = fileName.GetPath();
+                break;
+            }
+
+            if (!copiedText.IsEmpty()) {
+                copiedText << '\n';
+            }
+            copiedText << value;
+        }
+        ::CopyToClipboard(copiedText);
+        clGetManager()->SetStatusMessage(_("Copied to clipboard"));
+    };
+
+    menu->Bind(wxEVT_MENU, [copyFiles](wxCommandEvent&) { copyFiles(0); }, XRCID("workspace_copy_full_path"));
+    menu->Bind(wxEVT_MENU, [copyFiles](wxCommandEvent&) { copyFiles(1); }, XRCID("workspace_copy_file_name"));
+    menu->Bind(wxEVT_MENU, [copyFiles](wxCommandEvent&) { copyFiles(2); }, XRCID("workspace_copy_directory"));
 
     PopupMenu(menu);
     wxDELETE(menu);

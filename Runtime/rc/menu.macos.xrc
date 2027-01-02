@@ -1029,6 +1029,18 @@
     <object class="wxMenuItem" name="cxx_fileview_open_file_explorer">
       <label>Open Containing Folder</label>
     </object>
+    <object class="wxMenu" name="workspace_copy_options">
+      <label>Copy File Name</label>
+      <object class="wxMenuItem" name="workspace_copy_full_path">
+        <label>Copy Full Path to Clipboard</label>
+      </object>
+      <object class="wxMenuItem" name="workspace_copy_file_name">
+        <label>Copy File Name to Clipboard</label>
+      </object>
+      <object class="wxMenuItem" name="workspace_copy_directory">
+        <label>Copy Directory Path to Clipboard</label>
+      </object>
+    </object>
     <object class="wxMenuItem" name="wxID_SEPARATOR"/>
     <object class="wxMenuItem" name="compile_item">
       <label>Compile</label>
